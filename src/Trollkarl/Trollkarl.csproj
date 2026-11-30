@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+    <Description>Tool to create and configure simple overviews of Vaesen Mysteries.</Description>
   </PropertyGroup>
 
   <ItemGroup>
