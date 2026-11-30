@@ -1,0 +1,16 @@
+<label for="@Id">@Label</label>
+@if (Rows is null)
+{
+    <input id="@Id"
+           @bind:get="Value"
+           @bind:set="OnInput"
+           @bind:event="oninput"/>
+}
+else
+{
+    <textarea id="@Id"
+              @bind:get="Value"
+              @bind:set="OnInput"
+              @bind:event="oninput"
+              rows="@Rows"></textarea>
+}

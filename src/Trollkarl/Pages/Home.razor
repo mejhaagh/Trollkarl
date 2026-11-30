@@ -1,0 +1,16 @@
+@page "/"
+
+<PageTitle>@TabTitle</PageTitle>
+
+<main class="mystery">
+    <TextField Id="title"
+               Label="Title"
+               @bind-Value:get="_mystery.Title"
+               @bind-Value:set="SetTitle"/>
+
+    <TextField Id="description"
+               Label="Description"
+               Rows="8"
+               @bind-Value:get="_mystery.Description"
+               @bind-Value:set="SetDescription"/>
+</main>
