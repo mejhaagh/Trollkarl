@@ -13,12 +13,6 @@ public partial class TextField
     [Parameter]
     public int? Rows { get; set; }
 
-    [Parameter]
-    public string Value { get; set; } = string.Empty;
-
-    [Parameter]
-    public EventCallback<string> ValueChanged { get; set; }
-
     private Task OnInput(string? value)
-        => ValueChanged.InvokeAsync(value ?? string.Empty);
+        => Change(value ?? string.Empty);
 }

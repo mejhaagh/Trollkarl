@@ -1,16 +1,9 @@
-using Microsoft.AspNetCore.Components;
 using Trollkarl.Models;
 
 namespace Trollkarl.Components.Domain;
 
 public partial class SecretsAndClues
 {
-    [Parameter, EditorRequired]
-    public Models.SecretsAndClues Value { get; set; } = Models.SecretsAndClues.Empty;
-
-    [Parameter]
-    public EventCallback<Models.SecretsAndClues> ValueChanged { get; set; }
-
     private static string SecretLabel(int index)
         => $"Secret {index + 1}";
 
@@ -42,13 +35,13 @@ public partial class SecretsAndClues
         });
 
     private Task UpdateSecret(int index, Func<Secret, Secret> update)
-        => ValueChanged.InvokeAsync(Value with
+        => Change(Value with
         {
             Secrets = Value.Secrets.SetItem(index, update(Value.Secrets[index]))
         });
 
     private Task UpdateClue(int index, Func<Clue, Clue> update)
-        => ValueChanged.InvokeAsync(Value with
+        => Change(Value with
         {
             Clues = Value.Clues.SetItem(index, update(Value.Clues[index]))
         });
