@@ -16,6 +16,9 @@ public partial class Home
     private static string SecretLabel(int index)
         => $"Secret {index + 1}";
 
+    private static string ClueLabel(int index)
+        => $"Clue {index + 1}";
+
     private void SetTitle(string title)
         => _mystery = _mystery with
         {
@@ -44,5 +47,23 @@ public partial class Home
         => _mystery = _mystery with
         {
             Secrets = _mystery.Secrets.SetItem(index, update(_mystery.Secrets[index]))
+        };
+
+    private void SetClueText(int index, string text)
+        => UpdateClue(index, clue => clue with
+        {
+            Text = text
+        });
+
+    private void SetClueCentral(int index, bool isCentral)
+        => UpdateClue(index, clue => clue with
+        {
+            IsCentral = isCentral
+        });
+
+    private void UpdateClue(int index, Func<Clue, Clue> update)
+        => _mystery = _mystery with
+        {
+            Clues = _mystery.Clues.SetItem(index, update(_mystery.Clues[index]))
         };
 }
