@@ -3,17 +3,9 @@
 <PageTitle>@TabTitle</PageTitle>
 
 <main class="mystery">
-    <TextField Id="title"
-               Label="Title"
-               @bind-Value:get="_mystery.Title"
-               @bind-Value:set="SetTitle"/>
+    <Mystery @bind-Value:get="_document.Mystery"
+             @bind-Value:set="SetMystery"/>
 
-    <TextField Id="description"
-               Label="Description"
-               Rows="8"
-               @bind-Value:get="_mystery.Description"
-               @bind-Value:set="SetDescription"/>
-
-    <SecretsAndClues @bind-Value:get="_mystery.SecretsAndClues"
+    <SecretsAndClues @bind-Value:get="_document.SecretsAndClues"
                      @bind-Value:set="SetSecretsAndClues"/>
 </main>

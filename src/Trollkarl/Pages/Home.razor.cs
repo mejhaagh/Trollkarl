@@ -6,27 +6,21 @@ namespace Trollkarl.Pages;
 [UsedImplicitly]
 public partial class Home
 {
-    private Mystery _mystery = Mystery.Empty;
+    private Document _document = Document.Empty;
 
     private string TabTitle
-        => string.IsNullOrWhiteSpace(_mystery.Title)
+        => string.IsNullOrWhiteSpace(_document.Mystery.Title)
             ? "Unnamed mystery"
-            : _mystery.Title;
+            : _document.Mystery.Title;
 
-    private void SetTitle(string title)
-        => _mystery = _mystery with
+    private void SetMystery(Mystery mystery)
+        => _document = _document with
         {
-            Title = title
-        };
-
-    private void SetDescription(string description)
-        => _mystery = _mystery with
-        {
-            Description = description
+            Mystery = mystery
         };
 
     private void SetSecretsAndClues(SecretsAndClues secretsAndClues)
-        => _mystery = _mystery with
+        => _document = _document with
         {
             SecretsAndClues = secretsAndClues
         };
