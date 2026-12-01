@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Components;
 
-namespace Trollkarl.Components;
+namespace Trollkarl.Components.Platform;
 
 public partial class TextField
 {
