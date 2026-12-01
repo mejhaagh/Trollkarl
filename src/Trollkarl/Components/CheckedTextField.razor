@@ -1,0 +1,12 @@
+<div class="checked-text-field">
+    <input aria-label="@Label"
+           @bind:get="Text"
+           @bind:set="OnTextInput"
+           @bind:event="oninput"/>
+    <label>
+        <input type="checkbox"
+               @bind:get="IsChecked"
+               @bind:set="OnCheckChange"/>
+        @CheckLabel
+    </label>
+</div>

@@ -13,4 +13,19 @@
                Rows="8"
                @bind-Value:get="_mystery.Description"
                @bind-Value:set="SetDescription"/>
+
+    <div class="entries">
+        <section class="entry-column">
+            <h2>Secrets</h2>
+            @foreach (var (index, secret) in _mystery.Secrets.Index())
+            {
+                <CheckedTextField Label="@SecretLabel(index)"
+                                  CheckLabel="Central"
+                                  @bind-Text:get="secret.Text"
+                                  @bind-Text:set="text => SetSecretText(index, text)"
+                                  @bind-IsChecked:get="secret.IsCentral"
+                                  @bind-IsChecked:set="isCentral => SetSecretCentral(index, isCentral)"/>
+            }
+        </section>
+    </div>
 </main>

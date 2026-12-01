@@ -91,3 +91,45 @@ body {
     border: 1px solid #bbb;
     border-radius: 4px;
 }
+
+.mystery h2 {
+    font-size: 1.1rem;
+    margin: 1rem 0 0;
+}
+
+.entries {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 40rem) {
+    .entries {
+        grid-template-columns: 1fr;
+    }
+}
+
+.entry-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.checked-text-field {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.checked-text-field > input {
+    flex: 1;
+    min-width: 0;
+}
+
+.mystery .checked-text-field label {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0;
+    font-weight: normal;
+}
