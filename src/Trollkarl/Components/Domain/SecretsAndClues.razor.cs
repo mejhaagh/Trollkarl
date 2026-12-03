@@ -1,4 +1,4 @@
-using Trollkarl.Models;
+using Trollkarl.Model;
 
 namespace Trollkarl.Components.Domain;
 

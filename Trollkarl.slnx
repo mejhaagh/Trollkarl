@@ -1,5 +1,9 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Trollkarl.Model/Trollkarl.Model.csproj" />
     <Project Path="src/Trollkarl/Trollkarl.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Trollkarl.Model.Tests/Trollkarl.Model.Tests.csproj" />
   </Folder>
 </Solution>

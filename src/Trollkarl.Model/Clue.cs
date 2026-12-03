@@ -1,4 +1,4 @@
-namespace Trollkarl.Models;
+namespace Trollkarl.Model;
 
 public sealed record Clue(string Text, bool IsCentral)
 {
