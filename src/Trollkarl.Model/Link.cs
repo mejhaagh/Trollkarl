@@ -1,3 +1,3 @@
 namespace Trollkarl.Model;
 
-public readonly record struct Link(int SecretIndex, int ClueIndex);
+public readonly record struct Link(Id<Secret> SecretId, Id<Clue> ClueId);

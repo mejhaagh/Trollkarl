@@ -14,19 +14,19 @@ public static class SecretsAndCluesExtensions
 {
     extension(SecretsAndClues secretsAndClues)
     {
-        public bool IsLinked(int secretIndex, int clueIndex)
-            => secretsAndClues.Links.Contains(new Link(secretIndex, clueIndex));
+        public bool IsLinked(Id<Secret> secretId, Id<Clue> clueId)
+            => secretsAndClues.Links.Contains(new Link(secretId, clueId));
 
-        public SecretsAndClues AddLink(int secretIndex, int clueIndex)
+        public SecretsAndClues AddLink(Id<Secret> secretId, Id<Clue> clueId)
             => secretsAndClues with
             {
-                Links = secretsAndClues.Links.Add(new Link(secretIndex, clueIndex))
+                Links = secretsAndClues.Links.Add(new Link(secretId, clueId))
             };
 
-        public SecretsAndClues RemoveLink(int secretIndex, int clueIndex)
+        public SecretsAndClues RemoveLink(Id<Secret> secretId, Id<Clue> clueId)
             => secretsAndClues with
             {
-                Links = secretsAndClues.Links.Remove(new Link(secretIndex, clueIndex))
+                Links = secretsAndClues.Links.Remove(new Link(secretId, clueId))
             };
     }
 }

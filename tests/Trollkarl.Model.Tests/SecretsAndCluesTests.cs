@@ -2,35 +2,39 @@ namespace Trollkarl.Model.Tests;
 
 internal sealed class SecretsAndCluesTests
 {
+    private static readonly Id<Secret> SecretId = new(2);
+    private static readonly Id<Clue> ClueId = new(5);
+    private static readonly Id<Clue> OtherClueId = new(6);
+
     [Test]
     public void AddingLinkLinksPair()
     {
         var secretsAndClues = SecretsAndClues.Empty;
 
-        var added = secretsAndClues.AddLink(2, 5);
+        var added = secretsAndClues.AddLink(SecretId, ClueId);
 
-        Assert.That(added.IsLinked(2, 5), Is.True);
+        Assert.That(added.IsLinked(SecretId, ClueId), Is.True);
     }
 
     [Test]
     public void RemovingLinkUnlinksPair()
     {
-        var secretsAndClues = SecretsAndClues.Empty.AddLink(2, 5);
+        var secretsAndClues = SecretsAndClues.Empty.AddLink(SecretId, ClueId);
 
-        var removed = secretsAndClues.RemoveLink(2, 5);
+        var removed = secretsAndClues.RemoveLink(SecretId, ClueId);
 
-        Assert.That(removed.IsLinked(2, 5), Is.False);
+        Assert.That(removed.IsLinked(SecretId, ClueId), Is.False);
     }
 
     [Test]
     public void RemovingLinkLeavesOtherLinksOfSecretIntact()
     {
         var secretsAndClues = SecretsAndClues.Empty
-            .AddLink(2, 5)
-            .AddLink(2, 6);
+            .AddLink(SecretId, ClueId)
+            .AddLink(SecretId, OtherClueId);
 
-        var removed = secretsAndClues.RemoveLink(2, 6);
+        var removed = secretsAndClues.RemoveLink(SecretId, OtherClueId);
 
-        Assert.That(removed.IsLinked(2, 5), Is.True);
+        Assert.That(removed.IsLinked(SecretId, ClueId), Is.True);
     }
 }
