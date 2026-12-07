@@ -10,10 +10,14 @@ internal static class Shapes
     private const double ArrowheadLength = 8;
     private const double ArrowheadHalfWidth = 4;
 
+    /// <summary>
+    /// A curve from the start to the base of the arrowhead. A curve is only exactly horizontal at its end point,
+    /// so ending at the base, not the tip, makes it meet the arrowhead in the middle of its base however steep it is.
+    /// </summary>
     public static string Curve(Measurement measurement, Connection connection)
     {
         var start = Start(measurement, connection);
-        var end = End(measurement, connection);
+        var end = ArrowheadBase(measurement, connection);
         var middle = measurement.Width / 2;
         return string.Create(
             CultureInfo.InvariantCulture,
@@ -21,23 +25,31 @@ internal static class Shapes
     }
 
     /// <summary>
-    /// A triangle with its tip on the end of the curve. The curve enters its end horizontally, so the triangle
-    /// points straight towards the side it ends on.
+    /// A triangle with its tip on the end anchor's lane edge, pointing straight towards the side it ends on.
     /// </summary>
     public static string Arrowhead(Measurement measurement, Connection connection)
     {
-        var start = Start(measurement, connection);
-        var end = End(measurement, connection);
-        var baseX = end.X > start.X
-            ? end.X - ArrowheadLength
-            : end.X + ArrowheadLength;
+        var tip = End(measurement, connection);
+        var bottom = ArrowheadBase(measurement, connection);
         return string.Create(
             CultureInfo.InvariantCulture,
-            $"M {end.X} {end.Y} L {baseX} {end.Y - ArrowheadHalfWidth} L {baseX} {end.Y + ArrowheadHalfWidth} Z");
+            $"M {tip.X} {tip.Y} L {bottom.X} {bottom.Y - ArrowheadHalfWidth} L {bottom.X} {bottom.Y + ArrowheadHalfWidth} Z");
     }
 
     private static Point Start(Measurement measurement, Connection connection)
         => OnLaneEdge(measurement, measurement.Anchors[connection.From]);
+
+    private static Point ArrowheadBase(Measurement measurement, Connection connection)
+    {
+        var start = Start(measurement, connection);
+        var end = End(measurement, connection);
+        return end with
+        {
+            X = end.X > start.X
+                ? end.X - ArrowheadLength
+                : end.X + ArrowheadLength
+        };
+    }
 
     private static Point End(Measurement measurement, Connection connection)
         => OnLaneEdge(measurement, measurement.Anchors[connection.To]);
