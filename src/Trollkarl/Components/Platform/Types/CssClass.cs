@@ -16,6 +16,12 @@ public readonly record struct CssClass(string Value)
     public CssClass With(CssClass other)
         => new($"{Value} {other.Value}");
 
+    /// <summary>
+    /// The CSS selector matching elements that have all of these classes.
+    /// </summary>
+    public string ToSelector()
+        => $".{Value.Replace(' ', '.')}";
+
     public override string ToString()
         => Value;
 }

@@ -1,19 +1,33 @@
+using System.Reactive.Disposables;
 using Trollkarl.Components.Domain.Linking;
 using Trollkarl.Components.Platform;
 using Trollkarl.Components.Platform.Connectors;
+using Trollkarl.Components.Platform.Services;
 using Trollkarl.Components.Platform.Types;
 using Trollkarl.Model;
 using static Trollkarl.Components.Platform.LinkState;
 
 namespace Trollkarl.Components.Domain;
 
-public partial class SecretsAndClues
+public partial class SecretsAndClues(Clicks clicks) : IDisposable
 {
     private SecretOrClueSelection _selection = new NoSelection();
+    private IDisposable _deselections = Disposable.Empty;
 
     private IReadOnlyList<Connection> Connections => Value.Links
         .Select(link => link.Connection(LinkClass(link)))
         .ToList();
+
+    public void Dispose()
+        => _deselections.Dispose();
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+            _deselections = clicks
+                .Outside(CssClass.LinkButton)
+                .Subscribe(_ => ClearSelection());
+    }
 
     private static string SecretLabel(int index)
         => $"Secret {index + 1}";
@@ -86,6 +100,12 @@ public partial class SecretsAndClues
 
         _selection = _selection.Toggle(clueId);
         return Task.CompletedTask;
+    }
+
+    private void ClearSelection()
+    {
+        _selection = new NoSelection();
+        StateHasChanged();
     }
 
     private Task SetSecretText(int index, string text)

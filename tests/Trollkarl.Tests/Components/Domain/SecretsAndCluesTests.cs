@@ -203,6 +203,31 @@ internal sealed class SecretsAndCluesTests
         Assert.That(fixture.Connections.Single().CssClass, Is.EqualTo(CssClass.Highlighted.With(CssClass.Bold)));
     }
 
+    [Test]
+    public void ClickingOutsideLinkButtonsClearsSelection()
+    {
+        using SecretsAndCluesFixture fixture = new();
+        fixture.ClickSecretLink(0);
+
+        fixture.ClickOutsideLinkButtons();
+
+        Assert.That(fixture.SecretLink(0).GetAttribute("aria-pressed"), Is.EqualTo("false"));
+    }
+
+    [Test]
+    public void ClicksOnLinkButtonsDoNotCountAsOutside()
+    {
+        using SecretsAndCluesFixture fixture = new();
+
+        var excluded = fixture.ExcludedFromOutsideClicks;
+
+        Assert.That(excluded, Is.EquivalentTo(AllLinkButtonLabels));
+    }
+
+    private static IEnumerable<string> AllLinkButtonLabels => Enumerable
+        .Range(1, 10)
+        .SelectMany(number => new[] { $"Link secret {number}", $"Link clue {number}" });
+
     private static void AssertConnects(Connection connection, string? from, string? to)
     {
         using (Assert.EnterMultipleScope())
