@@ -30,4 +30,10 @@ internal static class SecretOrClueSelectionExtensions
                 ? new NoSelection()
                 : new ClueSelection(clueId);
     }
+
+    extension(Link link)
+    {
+        public bool Contains(SecretOrClueSelection selection)
+            => selection.Selects(link.SecretId) || selection.Selects(link.ClueId);
+    }
 }

@@ -194,17 +194,20 @@ body {
     color: #888;
 }
 
-.connector-lane path {
+.connector-lane path.line {
     fill: none;
     stroke: currentColor;
     stroke-width: 1.5;
 }
 
-.connector-lane path.faint {
+.connector-lane path.arrowhead {
+    fill: currentColor;
+}
+
+.connector-lane .faint {
     opacity: 0.35;
 }
 
-.connector-lane marker path {
-    fill: context-stroke;
-    stroke: none;
+.connector-lane .highlighted {
+    color: #1b6ec2;
 }

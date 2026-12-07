@@ -25,7 +25,11 @@ internal sealed class ConnectorLaneFixture : IAsyncDisposable
             .Add(lane => lane.Connections, connections));
     }
 
-    public IReadOnlyList<IElement> Arrows => _lane.FindAll("svg.connector-lane > path");
+    public IReadOnlyList<IElement> Arrows => _lane.FindAll("svg.connector-lane > g");
+
+    public IReadOnlyList<IElement> Lines => _lane.FindAll("svg.connector-lane > g > path.line");
+
+    public IReadOnlyList<IElement> Arrowheads => _lane.FindAll("svg.connector-lane > g > path.arrowhead");
 
     public bool IsObserverDisconnected => _observer.Invocations["disconnect"].Count > 0;
 

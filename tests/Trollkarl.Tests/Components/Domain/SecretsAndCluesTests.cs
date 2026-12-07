@@ -118,12 +118,47 @@ internal sealed class SecretsAndCluesTests
     }
 
     [Test]
-    public void LinkIsDrawnFaint()
+    public void LinkIsDrawnFaintWithoutSelection()
+    {
+        using SecretsAndCluesFixture fixture = new();
+        fixture.ClickSecretLink(0);
+        fixture.ClickClueLink(3);
+
+        fixture.ClickSecretLink(0);
+
+        Assert.That(fixture.Connections.Single().CssClass, Is.EqualTo(CssClass.Faint));
+    }
+
+    [Test]
+    public void LinkOfSelectedSecretIsHighlighted()
     {
         using SecretsAndCluesFixture fixture = new();
         fixture.ClickSecretLink(0);
 
         fixture.ClickClueLink(3);
+
+        Assert.That(fixture.Connections.Single().CssClass, Is.EqualTo(CssClass.Highlighted));
+    }
+
+    [Test]
+    public void LinkOfSelectedClueIsHighlighted()
+    {
+        using SecretsAndCluesFixture fixture = new();
+        fixture.ClickClueLink(3);
+
+        fixture.ClickSecretLink(0);
+
+        Assert.That(fixture.Connections.Single().CssClass, Is.EqualTo(CssClass.Highlighted));
+    }
+
+    [Test]
+    public void LinkOfOtherSecretStaysFaint()
+    {
+        using SecretsAndCluesFixture fixture = new();
+        fixture.ClickSecretLink(0);
+        fixture.ClickClueLink(3);
+
+        fixture.ClickSecretLink(1);
 
         Assert.That(fixture.Connections.Single().CssClass, Is.EqualTo(CssClass.Faint));
     }

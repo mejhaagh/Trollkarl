@@ -12,7 +12,7 @@ public partial class SecretsAndClues
     private SecretOrClueSelection _selection = new NoSelection();
 
     private IReadOnlyList<Connection> Connections => Value.Links
-        .Select(link => link.Connection(CssClass.Faint))
+        .Select(link => link.Connection(LinkClass(link)))
         .ToList();
 
     private static string SecretLabel(int index)
@@ -32,6 +32,11 @@ public partial class SecretsAndClues
 
     private static AnchorId ClueAnchor(int index)
         => new Id<Clue>(index).ToAnchorId();
+
+    private CssClass LinkClass(Link link)
+        => link.Contains(_selection)
+            ? CssClass.Highlighted
+            : CssClass.Faint;
 
     private LinkState SecretLinkState(int index)
     {

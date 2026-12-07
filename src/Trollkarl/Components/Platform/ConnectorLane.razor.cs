@@ -13,7 +13,6 @@ namespace Trollkarl.Components.Platform;
 /// </summary>
 public sealed partial class ConnectorLane(Tracker tracker) : IDisposable
 {
-    private readonly string _arrowId = $"connector-arrow-{Guid.NewGuid():N}";
     private readonly Subject<Unit> _rendered = new();
     private ElementReference _lane;
     private Measurement _measurement = Measurement.Empty;
@@ -22,9 +21,7 @@ public sealed partial class ConnectorLane(Tracker tracker) : IDisposable
     [Parameter, EditorRequired]
     public IReadOnlyList<Connection> Connections { get; set; } = [];
 
-    private IEnumerable<Connection> DrawnConnections => Connections.Where(_measurement.Connects);
-
-    private string ArrowReference => $"url(#{_arrowId})";
+    private IEnumerable<Connection> DrawnConnections => Connections.Where(_measurement.Contains);
 
     private IEnumerable<AnchorId> AnchorIds => Connections
         .SelectMany(connection => new[] { connection.From, connection.To })
@@ -48,9 +45,6 @@ public sealed partial class ConnectorLane(Tracker tracker) : IDisposable
 
         _rendered.OnNext(Unit.Default);
     }
-
-    private string Curve(Connection connection)
-        => _measurement.Curve(connection);
 
     private void Redraw(Measurement measurement)
     {
