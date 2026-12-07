@@ -8,25 +8,25 @@ using Trollkarl.Components.Platform.Services;
 
 namespace Trollkarl.Tests.Components.Domain;
 
-internal sealed class SecretsAndCluesFixture : IDisposable
+internal sealed class CluesAndSecretsFixture : IDisposable
 {
     private readonly BunitContext _context = new();
     private readonly BunitJSModuleInterop _clicks;
-    private readonly IRenderedComponent<SecretsAndClues> _component;
+    private readonly IRenderedComponent<CluesAndSecrets> _component;
 
-    public SecretsAndCluesFixture()
+    public CluesAndSecretsFixture()
     {
-        Value = Model.SecretsAndClues.Empty;
+        Value = Model.CluesAndSecrets.Empty;
         _clicks = _context.JSInterop.SetupModule("./js/clicks.js");
         _clicks.SetupModule("observeOutside", _ => true);
         _context.Services.AddSingleton<JsModuleFactory>();
         _context.Services.AddSingleton<Clicks>();
         _context.ComponentFactories.AddStub<ConnectorLane>();
-        _component = _context.Render<SecretsAndClues>(parameters => parameters
+        _component = _context.Render<CluesAndSecrets>(parameters => parameters
             .Bind(component => component.Value, Value, changed => Value = changed));
     }
 
-    public Model.SecretsAndClues Value { get; private set; }
+    public Model.CluesAndSecrets Value { get; private set; }
 
     public IReadOnlyList<Connection> Connections => _component
         .FindComponent<Stub<ConnectorLane>>()
@@ -37,21 +37,15 @@ internal sealed class SecretsAndCluesFixture : IDisposable
         .FindAll(OutsideClickSelector)
         .Select(element => element.GetAttribute("aria-label"));
 
-    public void ClickSecretLink(int index)
-    {
-        SecretLink(index).Click();
-        RenderLatestValue();
-    }
-
     public void ClickClueLink(int index)
     {
         ClueLink(index).Click();
         RenderLatestValue();
     }
 
-    public void MarkSecretCentral(int index)
+    public void ClickSecretLink(int index)
     {
-        CentralCheckbox($"Secret {index + 1}").Change(true);
+        SecretLink(index).Click();
         RenderLatestValue();
     }
 
@@ -61,14 +55,20 @@ internal sealed class SecretsAndCluesFixture : IDisposable
         RenderLatestValue();
     }
 
+    public void MarkSecretCentral(int index)
+    {
+        CentralCheckbox($"Secret {index + 1}").Change(true);
+        RenderLatestValue();
+    }
+
     public void ClickOutsideLinkButtons()
         => _component.InvokeAsync(CallBrowserCallback).Wait();
 
-    public IElement SecretLink(int index)
-        => _component.Find($"button[aria-label='Link secret {index + 1}']");
-
     public IElement ClueLink(int index)
         => _component.Find($"button[aria-label='Link clue {index + 1}']");
+
+    public IElement SecretLink(int index)
+        => _component.Find($"button[aria-label='Link secret {index + 1}']");
 
     public void Dispose()
         => _context.Dispose();

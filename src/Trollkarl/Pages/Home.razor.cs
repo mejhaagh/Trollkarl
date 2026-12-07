@@ -19,9 +19,9 @@ public partial class Home
             Mystery = mystery
         };
 
-    private void SetSecretsAndClues(SecretsAndClues secretsAndClues)
+    private void SetCluesAndSecrets(CluesAndSecrets cluesAndSecrets)
         => _document = _document with
         {
-            SecretsAndClues = secretsAndClues
+            CluesAndSecrets = cluesAndSecrets
         };
 }

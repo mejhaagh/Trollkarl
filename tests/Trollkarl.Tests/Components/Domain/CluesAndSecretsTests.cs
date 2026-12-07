@@ -4,12 +4,12 @@ using Trollkarl.Model;
 
 namespace Trollkarl.Tests.Components.Domain;
 
-internal sealed class SecretsAndCluesTests
+internal sealed class CluesAndSecretsTests
 {
     [Test]
     public void ClickingSecretLinkSelectsSecret()
     {
-        using SecretsAndCluesFixture fixture = new();
+        using CluesAndSecretsFixture fixture = new();
 
         fixture.ClickSecretLink(0);
 
@@ -19,7 +19,7 @@ internal sealed class SecretsAndCluesTests
     [Test]
     public void ClickingSelectedLinkClearsSelection()
     {
-        using SecretsAndCluesFixture fixture = new();
+        using CluesAndSecretsFixture fixture = new();
         fixture.ClickSecretLink(0);
 
         fixture.ClickSecretLink(0);
@@ -30,7 +30,7 @@ internal sealed class SecretsAndCluesTests
     [Test]
     public void ClickingOtherLinkOnSameSideMovesSelection()
     {
-        using SecretsAndCluesFixture fixture = new();
+        using CluesAndSecretsFixture fixture = new();
         fixture.ClickSecretLink(0);
 
         fixture.ClickSecretLink(1);
@@ -41,41 +41,41 @@ internal sealed class SecretsAndCluesTests
     [Test]
     public void ClickingClueWhileSecretIsSelectedLinksThem()
     {
-        using SecretsAndCluesFixture fixture = new();
+        using CluesAndSecretsFixture fixture = new();
         fixture.ClickSecretLink(0);
 
         fixture.ClickClueLink(3);
 
-        Assert.That(fixture.Value.IsLinked(new Id<Secret>(0), new Id<Clue>(3)), Is.True);
+        Assert.That(fixture.Value.IsLinked(new Id<Clue>(3), new Id<Secret>(0)), Is.True);
     }
 
     [Test]
     public void ClickingSecretWhileClueIsSelectedLinksThem()
     {
-        using SecretsAndCluesFixture fixture = new();
+        using CluesAndSecretsFixture fixture = new();
         fixture.ClickClueLink(3);
 
         fixture.ClickSecretLink(0);
 
-        Assert.That(fixture.Value.IsLinked(new Id<Secret>(0), new Id<Clue>(3)), Is.True);
+        Assert.That(fixture.Value.IsLinked(new Id<Clue>(3), new Id<Secret>(0)), Is.True);
     }
 
     [Test]
     public void ClickingLinkedClueUnlinksIt()
     {
-        using SecretsAndCluesFixture fixture = new();
+        using CluesAndSecretsFixture fixture = new();
         fixture.ClickSecretLink(0);
         fixture.ClickClueLink(3);
 
         fixture.ClickClueLink(3);
 
-        Assert.That(fixture.Value.IsLinked(new Id<Secret>(0), new Id<Clue>(3)), Is.False);
+        Assert.That(fixture.Value.IsLinked(new Id<Clue>(3), new Id<Secret>(0)), Is.False);
     }
 
     [Test]
     public void SelectionStaysAfterLinking()
     {
-        using SecretsAndCluesFixture fixture = new();
+        using CluesAndSecretsFixture fixture = new();
         fixture.ClickSecretLink(0);
 
         fixture.ClickClueLink(3);
@@ -86,7 +86,7 @@ internal sealed class SecretsAndCluesTests
     [Test]
     public void LinkedClueIsMarkedWhileSecretIsSelected()
     {
-        using SecretsAndCluesFixture fixture = new();
+        using CluesAndSecretsFixture fixture = new();
         fixture.ClickSecretLink(0);
 
         fixture.ClickClueLink(3);
@@ -97,7 +97,7 @@ internal sealed class SecretsAndCluesTests
     [Test]
     public void LinkedClueIsNotMarkedWithoutSelection()
     {
-        using SecretsAndCluesFixture fixture = new();
+        using CluesAndSecretsFixture fixture = new();
         fixture.ClickSecretLink(0);
         fixture.ClickClueLink(3);
 
@@ -109,7 +109,7 @@ internal sealed class SecretsAndCluesTests
     [Test]
     public void LinkIsDrawnFromClueLinkToSecretLink()
     {
-        using SecretsAndCluesFixture fixture = new();
+        using CluesAndSecretsFixture fixture = new();
         fixture.ClickSecretLink(0);
 
         fixture.ClickClueLink(3);
@@ -120,7 +120,7 @@ internal sealed class SecretsAndCluesTests
     [Test]
     public void LinkIsDrawnFaintWithoutSelection()
     {
-        using SecretsAndCluesFixture fixture = new();
+        using CluesAndSecretsFixture fixture = new();
         fixture.ClickSecretLink(0);
         fixture.ClickClueLink(3);
 
@@ -132,7 +132,7 @@ internal sealed class SecretsAndCluesTests
     [Test]
     public void LinkOfSelectedSecretIsHighlighted()
     {
-        using SecretsAndCluesFixture fixture = new();
+        using CluesAndSecretsFixture fixture = new();
         fixture.ClickSecretLink(0);
 
         fixture.ClickClueLink(3);
@@ -143,7 +143,7 @@ internal sealed class SecretsAndCluesTests
     [Test]
     public void LinkOfSelectedClueIsHighlighted()
     {
-        using SecretsAndCluesFixture fixture = new();
+        using CluesAndSecretsFixture fixture = new();
         fixture.ClickClueLink(3);
 
         fixture.ClickSecretLink(0);
@@ -154,7 +154,7 @@ internal sealed class SecretsAndCluesTests
     [Test]
     public void LinkOfOtherSecretStaysFaint()
     {
-        using SecretsAndCluesFixture fixture = new();
+        using CluesAndSecretsFixture fixture = new();
         fixture.ClickSecretLink(0);
         fixture.ClickClueLink(3);
 
@@ -164,11 +164,11 @@ internal sealed class SecretsAndCluesTests
     }
 
     [Test]
-    public void LinkBetweenCentralSecretAndCentralClueIsBoldInsteadOfFaint()
+    public void LinkBetweenCentralClueAndCentralSecretIsBoldInsteadOfFaint()
     {
-        using SecretsAndCluesFixture fixture = new();
-        fixture.MarkSecretCentral(0);
+        using CluesAndSecretsFixture fixture = new();
         fixture.MarkClueCentral(3);
+        fixture.MarkSecretCentral(0);
         fixture.ClickSecretLink(0);
         fixture.ClickClueLink(3);
 
@@ -180,7 +180,7 @@ internal sealed class SecretsAndCluesTests
     [Test]
     public void LinkToNonCentralClueIsNotBold()
     {
-        using SecretsAndCluesFixture fixture = new();
+        using CluesAndSecretsFixture fixture = new();
         fixture.MarkSecretCentral(0);
         fixture.ClickSecretLink(0);
         fixture.ClickClueLink(3);
@@ -193,9 +193,9 @@ internal sealed class SecretsAndCluesTests
     [Test]
     public void HighlightedCentralLinkIsBold()
     {
-        using SecretsAndCluesFixture fixture = new();
-        fixture.MarkSecretCentral(0);
+        using CluesAndSecretsFixture fixture = new();
         fixture.MarkClueCentral(3);
+        fixture.MarkSecretCentral(0);
         fixture.ClickSecretLink(0);
 
         fixture.ClickClueLink(3);
@@ -206,7 +206,7 @@ internal sealed class SecretsAndCluesTests
     [Test]
     public void ClickingOutsideLinkButtonsClearsSelection()
     {
-        using SecretsAndCluesFixture fixture = new();
+        using CluesAndSecretsFixture fixture = new();
         fixture.ClickSecretLink(0);
 
         fixture.ClickOutsideLinkButtons();
@@ -217,7 +217,7 @@ internal sealed class SecretsAndCluesTests
     [Test]
     public void ClicksOnLinkButtonsDoNotCountAsOutside()
     {
-        using SecretsAndCluesFixture fixture = new();
+        using CluesAndSecretsFixture fixture = new();
 
         var excluded = fixture.ExcludedFromOutsideClicks;
 
@@ -226,7 +226,7 @@ internal sealed class SecretsAndCluesTests
 
     private static IEnumerable<string> AllLinkButtonLabels => Enumerable
         .Range(1, 10)
-        .SelectMany(number => new[] { $"Link secret {number}", $"Link clue {number}" });
+        .SelectMany(number => new[] { $"Link clue {number}", $"Link secret {number}" });
 
     private static void AssertConnects(Connection connection, string? from, string? to)
     {
