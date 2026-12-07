@@ -1,0 +1,69 @@
+using System.Collections.Immutable;
+using Trollkarl.Components.Platform;
+using Trollkarl.Components.Platform.Connectors;
+using Trollkarl.Components.Platform.Types;
+
+namespace Trollkarl.Tests.Components.Platform;
+
+internal sealed class ConnectorLaneTests
+{
+    private static readonly AnchorId Clue = new("clue");
+    private static readonly AnchorId Secret = new("secret");
+    private static readonly Connection ClueToSecret = new(Clue, Secret, CssClass.Faint);
+
+    [Test]
+    public async Task ConnectionIsDrawnAsCurveBetweenLaneEdges()
+    {
+        await using ConnectorLaneFixture fixture = new(Measured(clue: new(150, 30), secret: new(-20, 10)), ClueToSecret);
+
+        var arrow = fixture.Arrows.Single();
+
+        Assert.That(arrow.GetAttribute("d"), Is.EqualTo("M 100 30 C 50 30, 50 10, 0 10"));
+    }
+
+    [Test]
+    public async Task ConnectionIsDrawnWithItsCssClass()
+    {
+        await using ConnectorLaneFixture fixture = new(Measured(clue: new(150, 30), secret: new(-20, 10)), ClueToSecret);
+
+        var arrow = fixture.Arrows.Single();
+
+        Assert.That(arrow.ClassList, Does.Contain("faint"));
+    }
+
+    [Test]
+    [SetCulture("nl-NL")]
+    public async Task FractionalPositionsAreWrittenWithDecimalPoints()
+    {
+        await using ConnectorLaneFixture fixture = new(Measured(clue: new(150, 30.5), secret: new(-20, 10)), ClueToSecret);
+
+        var arrow = fixture.Arrows.Single();
+
+        Assert.That(arrow.GetAttribute("d"), Is.EqualTo("M 100 30.5 C 50 30.5, 50 10, 0 10"));
+    }
+
+    [Test]
+    public async Task ResizingRedrawsConnectionAtNewPositions()
+    {
+        await using ConnectorLaneFixture fixture = new(Measured(clue: new(150, 30), secret: new(-20, 10)), ClueToSecret);
+
+        await fixture.Resize(Measured(clue: new(150, 80), secret: new(-20, 40)));
+
+        Assert.That(fixture.Arrows.Single().GetAttribute("d"), Is.EqualTo("M 100 80 C 50 80, 50 40, 0 40"));
+    }
+
+    [Test]
+    public async Task RemovingLaneStopsObservingResizes()
+    {
+        await using ConnectorLaneFixture fixture = new(Measured(clue: new(150, 30), secret: new(-20, 10)), ClueToSecret);
+
+        await fixture.RemoveLane();
+
+        Assert.That(fixture.IsObserverDisconnected, Is.True);
+    }
+
+    private static Measurement Measured(Point clue, Point secret)
+        => new(100, ImmutableDictionary<AnchorId, Point>.Empty
+            .Add(Clue, clue)
+            .Add(Secret, secret));
+}

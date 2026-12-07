@@ -181,3 +181,26 @@ body {
     flex: 1;
     min-width: 0;
 }
+
+.connector-lane {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    color: #888;
+}
+
+.connector-lane path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+.connector-lane path.faint {
+    opacity: 0.35;
+}
+
+.connector-lane marker path {
+    fill: context-stroke;
+    stroke: none;
+}
