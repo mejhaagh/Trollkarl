@@ -1,7 +1,7 @@
+using Microsoft.JSInterop;
 using System.Reactive;
 using System.Reactive.Disposables;
 using System.Reactive.Linq;
-using Microsoft.JSInterop;
 using Trollkarl.Components.Platform.Types;
 #pragma warning disable BL0016
 
@@ -10,13 +10,9 @@ namespace Trollkarl.Components.Platform.Services;
 /// <summary>
 /// Reports clicks anywhere on the page, as seen by the browser.
 /// </summary>
-public sealed class Clicks(IJSRuntime jsRuntime)
+public sealed class Clicks(IJSRuntime jsRuntime, ILogger<Clicks> logger)
 {
-    private const string ModulePath = "./js/clicks.js";
-
-    private readonly Task<IJSObjectReference> _module = jsRuntime
-        .InvokeAsync<IJSObjectReference>("import", ModulePath)
-        .AsTask();
+    private readonly Task<IJSObjectReference> _module = jsRuntime.ImportModule("./js/clicks.js", logger);
 
     /// <summary>
     /// Emits on every click that is not inside an element with the given class. Subscribing starts listening;

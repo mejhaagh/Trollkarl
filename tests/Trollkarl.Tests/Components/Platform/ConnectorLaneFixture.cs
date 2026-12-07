@@ -8,16 +8,18 @@ namespace Trollkarl.Tests.Components.Platform;
 internal sealed class ConnectorLaneFixture : IAsyncDisposable
 {
     private readonly BunitContext _context = new();
-    private readonly BunitJSModuleInterop _module;
+    private readonly BunitJSModuleInterop _anchorPositions;
+    private readonly BunitJSModuleInterop _resizes;
     private readonly JSRuntimeInvocationHandler<Measurement> _measure;
     private readonly BunitJSModuleInterop _observer;
     private readonly IRenderedComponent<ConnectorLane> _lane;
 
     public ConnectorLaneFixture(Measurement measurement, params Connection[] connections)
     {
-        _module = _context.JSInterop.SetupModule("./Components/Platform/ConnectorLane.razor.js");
-        _measure = _module.Setup<Measurement>("measure", _ => true);
-        _observer = _module.SetupModule("observe", _ => true);
+        _anchorPositions = _context.JSInterop.SetupModule("./js/anchor-positions.js");
+        _resizes = _context.JSInterop.SetupModule("./js/resizes.js");
+        _measure = _anchorPositions.Setup<Measurement>("measure", _ => true);
+        _observer = _resizes.SetupModule("observe", _ => true);
         _measure.SetResult(measurement);
         _observer.SetupVoid("disconnect");
         _context.Services.AddSingleton<Tracker>();
@@ -50,7 +52,7 @@ internal sealed class ConnectorLaneFixture : IAsyncDisposable
     /// </summary>
     private void CallBrowserCallback()
     {
-        var reference = _module.Invocations["observe"].Single().Arguments[1]!;
+        var reference = _resizes.Invocations["observe"].Single().Arguments[1]!;
         var listener = reference.GetType().GetProperty("Value")!.GetValue(reference)!;
         listener.GetType().GetMethod("OnResize")!.Invoke(listener, []);
     }
