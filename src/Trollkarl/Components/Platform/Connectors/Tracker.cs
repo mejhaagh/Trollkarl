@@ -1,29 +1,24 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using System.Reactive;
-using System.Reactive.Disposables;
 using System.Reactive.Linq;
-#pragma warning disable BL0016
+using Trollkarl.Components.Platform.Services;
 
 namespace Trollkarl.Components.Platform.Connectors;
 
 /// <summary>
 /// Measures anchor positions relative to a lane element in the browser, and watches lanes for resizes.
 /// </summary>
-public sealed class Tracker(IJSRuntime jsRuntime, ILogger<Tracker> logger)
+public sealed class Tracker(JsModuleFactory moduleFactory)
 {
-    private readonly Task<IJSObjectReference> _anchorPositions = jsRuntime.ImportModule("./js/anchor-positions.js", logger);
-    private readonly Task<IJSObjectReference> _resizes = jsRuntime.ImportModule("./js/resizes.js", logger);
+    private readonly JsModule _anchorPositions = moduleFactory.Create("./js/anchor-positions.js");
+    private readonly JsModule _resizes = moduleFactory.Create("./js/resizes.js");
 
     /// <summary>
     /// Emits the measurement once, when subscribed to.
     /// </summary>
     internal IObservable<Measurement> Measure(ElementReference lane, IEnumerable<AnchorId> anchorIds)
-        => Observable.FromAsync(async () =>
-        {
-            var module = await _anchorPositions;
-            return await module.InvokeAsync<Measurement>("measure", lane, anchorIds);
-        });
+        => Observable.FromAsync(() => _anchorPositions.InvokeAsync<Measurement>("measure", lane, anchorIds));
 
     /// <summary>
     /// Emits whenever the lane resizes. Subscribing starts watching the lane; disposing the subscription stops it.
@@ -31,17 +26,9 @@ public sealed class Tracker(IJSRuntime jsRuntime, ILogger<Tracker> logger)
     internal IObservable<Unit> Resizes(ElementReference lane)
         => Observable.Create<Unit>(async observer =>
         {
-            var module = await _resizes;
             var listener = DotNetObjectReference.Create(new Listener(observer));
-            var watcher = await module.InvokeAsync<IJSObjectReference>("observe", lane, listener);
-            return Disposable.Create(() => _ = Disconnect(watcher));
+            return await _resizes.WatchAsync("observe", lane, listener);
         });
-
-    private static async Task Disconnect(IJSObjectReference watcher)
-    {
-        await watcher.InvokeVoidAsync("disconnect");
-        await watcher.DisposeAsync();
-    }
 
     /// <summary>
     /// The object the browser calls back on when the lane resizes.

@@ -19,6 +19,7 @@ internal sealed class SecretsAndCluesFixture : IDisposable
         Value = Model.SecretsAndClues.Empty;
         _clicks = _context.JSInterop.SetupModule("./js/clicks.js");
         _clicks.SetupModule("observeOutside", _ => true);
+        _context.Services.AddSingleton<JsModuleFactory>();
         _context.Services.AddSingleton<Clicks>();
         _context.ComponentFactories.AddStub<ConnectorLane>();
         _component = _context.Render<SecretsAndClues>(parameters => parameters

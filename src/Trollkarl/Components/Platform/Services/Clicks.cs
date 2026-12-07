@@ -1,18 +1,16 @@
 using Microsoft.JSInterop;
 using System.Reactive;
-using System.Reactive.Disposables;
 using System.Reactive.Linq;
 using Trollkarl.Components.Platform.Types;
-#pragma warning disable BL0016
 
 namespace Trollkarl.Components.Platform.Services;
 
 /// <summary>
 /// Reports clicks anywhere on the page, as seen by the browser.
 /// </summary>
-public sealed class Clicks(IJSRuntime jsRuntime, ILogger<Clicks> logger)
+public sealed class Clicks(JsModuleFactory moduleFactory)
 {
-    private readonly Task<IJSObjectReference> _module = jsRuntime.ImportModule("./js/clicks.js", logger);
+    private readonly JsModule _module = moduleFactory.Create("./js/clicks.js");
 
     /// <summary>
     /// Emits on every click that is not inside an element with the given class. Subscribing starts listening;
@@ -21,17 +19,9 @@ public sealed class Clicks(IJSRuntime jsRuntime, ILogger<Clicks> logger)
     internal IObservable<Unit> Outside(CssClass cssClass)
         => Observable.Create<Unit>(async observer =>
         {
-            var module = await _module;
             var listener = DotNetObjectReference.Create(new Listener(observer));
-            var watcher = await module.InvokeAsync<IJSObjectReference>("observeOutside", cssClass.ToSelector(), listener);
-            return Disposable.Create(() => _ = Disconnect(watcher));
+            return await _module.WatchAsync("observeOutside", cssClass.ToSelector(), listener);
         });
-
-    private static async Task Disconnect(IJSObjectReference watcher)
-    {
-        await watcher.InvokeVoidAsync("disconnect");
-        await watcher.DisposeAsync();
-    }
 
     /// <summary>
     /// The object the browser calls back on when a click happens.
