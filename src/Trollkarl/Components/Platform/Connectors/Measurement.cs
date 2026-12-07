@@ -5,9 +5,9 @@ namespace Trollkarl.Components.Platform.Connectors;
 /// <summary>
 /// Positions of anchor centres relative to the top left corner of a <see cref="ConnectorLane"/>, as measured in the browser.
 /// </summary>
-internal sealed record Measurement(double Width, ImmutableDictionary<AnchorId, Point> Anchors)
+internal sealed record Measurement(double Width, IReadOnlyDictionary<AnchorId, Point> Anchors)
 {
-    public static Measurement Empty { get; } = new(0, []);
+    public static Measurement Empty { get; } = new(0, ImmutableDictionary<AnchorId, Point>.Empty);
 
     public bool Equals(Measurement? other)
         => other is not null
