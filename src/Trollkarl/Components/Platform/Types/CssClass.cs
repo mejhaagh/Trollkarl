@@ -5,6 +5,8 @@ namespace Trollkarl.Components.Platform.Types;
 /// </summary>
 public readonly record struct CssClass(string Value)
 {
+    public static CssClass Bold { get; } = new("bold");
+
     public static CssClass Faint { get; } = new("faint");
 
     public static CssClass Highlighted { get; } = new("highlighted");

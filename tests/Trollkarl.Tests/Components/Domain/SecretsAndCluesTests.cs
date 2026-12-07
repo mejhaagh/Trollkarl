@@ -163,6 +163,46 @@ internal sealed class SecretsAndCluesTests
         Assert.That(fixture.Connections.Single().CssClass, Is.EqualTo(CssClass.Faint));
     }
 
+    [Test]
+    public void LinkBetweenCentralSecretAndCentralClueIsBoldInsteadOfFaint()
+    {
+        using SecretsAndCluesFixture fixture = new();
+        fixture.MarkSecretCentral(0);
+        fixture.MarkClueCentral(3);
+        fixture.ClickSecretLink(0);
+        fixture.ClickClueLink(3);
+
+        fixture.ClickSecretLink(0);
+
+        Assert.That(fixture.Connections.Single().CssClass, Is.EqualTo(CssClass.Bold));
+    }
+
+    [Test]
+    public void LinkToNonCentralClueIsNotBold()
+    {
+        using SecretsAndCluesFixture fixture = new();
+        fixture.MarkSecretCentral(0);
+        fixture.ClickSecretLink(0);
+        fixture.ClickClueLink(3);
+
+        fixture.ClickSecretLink(0);
+
+        Assert.That(fixture.Connections.Single().CssClass, Is.EqualTo(CssClass.Faint));
+    }
+
+    [Test]
+    public void HighlightedCentralLinkIsBold()
+    {
+        using SecretsAndCluesFixture fixture = new();
+        fixture.MarkSecretCentral(0);
+        fixture.MarkClueCentral(3);
+        fixture.ClickSecretLink(0);
+
+        fixture.ClickClueLink(3);
+
+        Assert.That(fixture.Connections.Single().CssClass, Is.EqualTo(CssClass.Highlighted.With(CssClass.Bold)));
+    }
+
     private static void AssertConnects(Connection connection, string? from, string? to)
     {
         using (Assert.EnterMultipleScope())

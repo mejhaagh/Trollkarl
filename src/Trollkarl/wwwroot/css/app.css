@@ -208,6 +208,14 @@ body {
     opacity: 0.35;
 }
 
+.connector-lane .bold {
+    color: #000;
+}
+
 .connector-lane .highlighted {
     color: #1b6ec2;
+}
+
+.connector-lane .bold path.line {
+    stroke-width: 3;
 }

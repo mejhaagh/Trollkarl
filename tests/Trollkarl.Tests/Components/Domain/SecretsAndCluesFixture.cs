@@ -38,6 +38,18 @@ internal sealed class SecretsAndCluesFixture : IDisposable
         RenderLatestValue();
     }
 
+    public void MarkSecretCentral(int index)
+    {
+        CentralCheckbox($"Secret {index + 1}").Change(true);
+        RenderLatestValue();
+    }
+
+    public void MarkClueCentral(int index)
+    {
+        CentralCheckbox($"Clue {index + 1}").Change(true);
+        RenderLatestValue();
+    }
+
     public IElement SecretLink(int index)
         => _component.Find($"button[aria-label='Link secret {index + 1}']");
 
@@ -46,6 +58,9 @@ internal sealed class SecretsAndCluesFixture : IDisposable
 
     public void Dispose()
         => _context.Dispose();
+
+    private IElement CentralCheckbox(string entryLabel)
+        => _component.Find($"input[aria-label='{entryLabel}'] ~ label > input[type='checkbox']");
 
     private void RenderLatestValue()
         => _component.Render(parameters => parameters.Add(component => component.Value, Value));

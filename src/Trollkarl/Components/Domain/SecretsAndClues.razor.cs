@@ -34,9 +34,13 @@ public partial class SecretsAndClues
         => new Id<Clue>(index).ToAnchorId();
 
     private CssClass LinkClass(Link link)
-        => link.Contains(_selection)
-            ? CssClass.Highlighted
-            : CssClass.Faint;
+        => (IsSelected: link.Contains(_selection), IsCentral: Value.IsCentral(link)) switch
+        {
+            (IsSelected: true, IsCentral: true) => CssClass.Highlighted.With(CssClass.Bold),
+            (IsSelected: true, IsCentral: false) => CssClass.Highlighted,
+            (IsSelected: false, IsCentral: true) => CssClass.Bold,
+            (IsSelected: false, IsCentral: false) => CssClass.Faint
+        };
 
     private LinkState SecretLinkState(int index)
     {
