@@ -1,4 +1,5 @@
 using Trollkarl.Components.Platform;
+using Trollkarl.Components.Platform.Connectors;
 using static Trollkarl.Components.Platform.LinkState;
 
 namespace Trollkarl.Tests.Components.Platform;
@@ -72,6 +73,7 @@ internal sealed class LinkButtonTests
 
     private static IRenderedComponent<LinkButton> RenderLinkButton(BunitContext context, LinkState state, Action onClick)
         => context.Render<LinkButton>(parameters => parameters
+            .Add(button => button.Id, new AnchorId("entry-link"))
             .Add(button => button.Label, "Link entry")
             .Add(button => button.State, state)
             .Add(button => button.OnClick, onClick));

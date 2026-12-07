@@ -1,5 +1,8 @@
 using AngleSharp.Dom;
+using Bunit.TestDoubles;
 using Trollkarl.Components.Domain;
+using Trollkarl.Components.Platform;
+using Trollkarl.Components.Platform.Connectors;
 
 namespace Trollkarl.Tests.Components.Domain;
 
@@ -11,11 +14,17 @@ internal sealed class SecretsAndCluesFixture : IDisposable
     public SecretsAndCluesFixture()
     {
         Value = Model.SecretsAndClues.Empty;
+        _context.ComponentFactories.AddStub<ConnectorLane>();
         _component = _context.Render<SecretsAndClues>(parameters => parameters
             .Bind(component => component.Value, Value, changed => Value = changed));
     }
 
     public Model.SecretsAndClues Value { get; private set; }
+
+    public IReadOnlyList<Connection> Connections => _component
+        .FindComponent<Stub<ConnectorLane>>()
+        .Instance.Parameters
+        .Get(lane => lane.Connections);
 
     public void ClickSecretLink(int index)
     {

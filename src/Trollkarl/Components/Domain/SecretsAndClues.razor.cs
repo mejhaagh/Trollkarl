@@ -1,4 +1,7 @@
+using Trollkarl.Components.Domain.Linking;
 using Trollkarl.Components.Platform;
+using Trollkarl.Components.Platform.Connectors;
+using Trollkarl.Components.Platform.Types;
 using Trollkarl.Model;
 using static Trollkarl.Components.Platform.LinkState;
 
@@ -7,6 +10,10 @@ namespace Trollkarl.Components.Domain;
 public partial class SecretsAndClues
 {
     private SecretOrClueSelection _selection = new NoSelection();
+
+    private IReadOnlyList<Connection> Connections => Value.Links
+        .Select(link => link.Connection(CssClass.Faint))
+        .ToList();
 
     private static string SecretLabel(int index)
         => $"Secret {index + 1}";
@@ -19,6 +26,12 @@ public partial class SecretsAndClues
 
     private static string ClueLinkLabel(int index)
         => $"Link clue {index + 1}";
+
+    private static AnchorId SecretAnchor(int index)
+        => new Id<Secret>(index).ToAnchorId();
+
+    private static AnchorId ClueAnchor(int index)
+        => new Id<Clue>(index).ToAnchorId();
 
     private LinkState SecretLinkState(int index)
     {

@@ -1,6 +1,6 @@
 using Trollkarl.Model;
 
-namespace Trollkarl.Components.Domain;
+namespace Trollkarl.Components.Domain.Linking;
 
 internal abstract record SecretOrClueSelection;
 

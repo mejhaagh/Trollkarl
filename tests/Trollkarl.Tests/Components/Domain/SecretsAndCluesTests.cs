@@ -1,3 +1,5 @@
+using Trollkarl.Components.Platform.Connectors;
+using Trollkarl.Components.Platform.Types;
 using Trollkarl.Model;
 
 namespace Trollkarl.Tests.Components.Domain;
@@ -102,6 +104,37 @@ internal sealed class SecretsAndCluesTests
         fixture.ClickSecretLink(0);
 
         Assert.That(fixture.ClueLink(3).ClassList, Does.Not.Contain("linked"));
+    }
+
+    [Test]
+    public void LinkIsDrawnFromClueLinkToSecretLink()
+    {
+        using SecretsAndCluesFixture fixture = new();
+        fixture.ClickSecretLink(0);
+
+        fixture.ClickClueLink(3);
+
+        AssertConnects(fixture.Connections.Single(), fixture.ClueLink(3).Id, fixture.SecretLink(0).Id);
+    }
+
+    [Test]
+    public void LinkIsDrawnFaint()
+    {
+        using SecretsAndCluesFixture fixture = new();
+        fixture.ClickSecretLink(0);
+
+        fixture.ClickClueLink(3);
+
+        Assert.That(fixture.Connections.Single().CssClass, Is.EqualTo(CssClass.Faint));
+    }
+
+    private static void AssertConnects(Connection connection, string? from, string? to)
+    {
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(connection.From.ToString(), Is.EqualTo(from), "from");
+            Assert.That(connection.To.ToString(), Is.EqualTo(to), "to");
+        }
     }
 
     private static void AssertPressed(string? first, string? second)
