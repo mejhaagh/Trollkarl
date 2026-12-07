@@ -197,7 +197,7 @@ body {
 .connector-lane path.line {
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.5;
+    stroke-width: 1;
 }
 
 .connector-lane path.arrowhead {
@@ -217,5 +217,5 @@ body {
 }
 
 .connector-lane .bold path.line {
-    stroke-width: 3;
+    stroke-width: 2;
 }
