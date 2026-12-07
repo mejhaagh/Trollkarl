@@ -1,14 +1,70 @@
+using Trollkarl.Components.Platform;
 using Trollkarl.Model;
+using static Trollkarl.Components.Platform.LinkState;
 
 namespace Trollkarl.Components.Domain;
 
 public partial class SecretsAndClues
 {
+    private SecretOrClueSelection _selection = new NoSelection();
+
     private static string SecretLabel(int index)
         => $"Secret {index + 1}";
 
     private static string ClueLabel(int index)
         => $"Clue {index + 1}";
+
+    private static string SecretLinkLabel(int index)
+        => $"Link secret {index + 1}";
+
+    private static string ClueLinkLabel(int index)
+        => $"Link clue {index + 1}";
+
+    private LinkState SecretLinkState(int index)
+    {
+        Id<Secret> secretId = new(index);
+        return _selection switch
+        {
+            _ when _selection.Selects(secretId)
+                => Selected,
+            ClueSelection selection when Value.IsLinked(secretId, selection.ClueId)
+                => Linked,
+            _ => Idle
+        };
+    }
+
+    private LinkState ClueLinkState(int index)
+    {
+        Id<Clue> clueId = new(index);
+        return _selection switch
+        {
+            _ when _selection.Selects(clueId)
+                => Selected,
+            SecretSelection selection when Value.IsLinked(selection.SecretId, clueId)
+                => Linked,
+            _ => Idle
+        };
+    }
+
+    private Task ClickSecretLink(int index)
+    {
+        Id<Secret> secretId = new(index);
+        if (_selection is ClueSelection selection)
+            return ToggleLink(secretId, selection.ClueId);
+
+        _selection = _selection.Toggle(secretId);
+        return Task.CompletedTask;
+    }
+
+    private Task ClickClueLink(int index)
+    {
+        Id<Clue> clueId = new(index);
+        if (_selection is SecretSelection selection)
+            return ToggleLink(selection.SecretId, clueId);
+
+        _selection = _selection.Toggle(clueId);
+        return Task.CompletedTask;
+    }
 
     private Task SetSecretText(int index, string text)
         => UpdateSecret(index, secret => secret with
@@ -33,6 +89,11 @@ public partial class SecretsAndClues
         {
             IsCentral = isCentral
         });
+
+    private Task ToggleLink(Id<Secret> secretId, Id<Clue> clueId)
+        => Change(Value.IsLinked(secretId, clueId)
+            ? Value.RemoveLink(secretId, clueId)
+            : Value.AddLink(secretId, clueId));
 
     private Task UpdateSecret(int index, Func<Secret, Secret> update)
         => Change(Value with

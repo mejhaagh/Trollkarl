@@ -170,3 +170,14 @@ body {
     background: #1b6ec2;
     color: #fff;
 }
+
+.linkable-entry {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.linkable-entry > .checked-text-field {
+    flex: 1;
+    min-width: 0;
+}

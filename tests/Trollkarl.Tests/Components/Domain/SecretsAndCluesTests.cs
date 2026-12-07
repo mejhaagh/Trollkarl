@@ -1,0 +1,115 @@
+using Trollkarl.Model;
+
+namespace Trollkarl.Tests.Components.Domain;
+
+internal sealed class SecretsAndCluesTests
+{
+    [Test]
+    public void ClickingSecretLinkSelectsSecret()
+    {
+        using SecretsAndCluesFixture fixture = new();
+
+        fixture.ClickSecretLink(0);
+
+        Assert.That(fixture.SecretLink(0).GetAttribute("aria-pressed"), Is.EqualTo("true"));
+    }
+
+    [Test]
+    public void ClickingSelectedLinkClearsSelection()
+    {
+        using SecretsAndCluesFixture fixture = new();
+        fixture.ClickSecretLink(0);
+
+        fixture.ClickSecretLink(0);
+
+        Assert.That(fixture.SecretLink(0).GetAttribute("aria-pressed"), Is.EqualTo("false"));
+    }
+
+    [Test]
+    public void ClickingOtherLinkOnSameSideMovesSelection()
+    {
+        using SecretsAndCluesFixture fixture = new();
+        fixture.ClickSecretLink(0);
+
+        fixture.ClickSecretLink(1);
+
+        AssertPressed(fixture.SecretLink(0).GetAttribute("aria-pressed"), fixture.SecretLink(1).GetAttribute("aria-pressed"));
+    }
+
+    [Test]
+    public void ClickingClueWhileSecretIsSelectedLinksThem()
+    {
+        using SecretsAndCluesFixture fixture = new();
+        fixture.ClickSecretLink(0);
+
+        fixture.ClickClueLink(3);
+
+        Assert.That(fixture.Value.IsLinked(new Id<Secret>(0), new Id<Clue>(3)), Is.True);
+    }
+
+    [Test]
+    public void ClickingSecretWhileClueIsSelectedLinksThem()
+    {
+        using SecretsAndCluesFixture fixture = new();
+        fixture.ClickClueLink(3);
+
+        fixture.ClickSecretLink(0);
+
+        Assert.That(fixture.Value.IsLinked(new Id<Secret>(0), new Id<Clue>(3)), Is.True);
+    }
+
+    [Test]
+    public void ClickingLinkedClueUnlinksIt()
+    {
+        using SecretsAndCluesFixture fixture = new();
+        fixture.ClickSecretLink(0);
+        fixture.ClickClueLink(3);
+
+        fixture.ClickClueLink(3);
+
+        Assert.That(fixture.Value.IsLinked(new Id<Secret>(0), new Id<Clue>(3)), Is.False);
+    }
+
+    [Test]
+    public void SelectionStaysAfterLinking()
+    {
+        using SecretsAndCluesFixture fixture = new();
+        fixture.ClickSecretLink(0);
+
+        fixture.ClickClueLink(3);
+
+        Assert.That(fixture.SecretLink(0).GetAttribute("aria-pressed"), Is.EqualTo("true"));
+    }
+
+    [Test]
+    public void LinkedClueIsMarkedWhileSecretIsSelected()
+    {
+        using SecretsAndCluesFixture fixture = new();
+        fixture.ClickSecretLink(0);
+
+        fixture.ClickClueLink(3);
+
+        Assert.That(fixture.ClueLink(3).ClassList, Does.Contain("linked"));
+    }
+
+    [Test]
+    public void LinkedClueIsNotMarkedWithoutSelection()
+    {
+        using SecretsAndCluesFixture fixture = new();
+        fixture.ClickSecretLink(0);
+        fixture.ClickClueLink(3);
+
+        fixture.ClickSecretLink(0);
+
+        Assert.That(fixture.ClueLink(3).ClassList, Does.Not.Contain("linked"));
+    }
+
+    private static void AssertPressed(string? first, string? second)
+    {
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(first, Is.EqualTo("false"), "previous selection");
+            Assert.That(second, Is.EqualTo("true"), "new selection");
+        }
+    }
+}

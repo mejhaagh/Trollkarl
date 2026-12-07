@@ -1,0 +1,43 @@
+using AngleSharp.Dom;
+using Trollkarl.Components.Domain;
+
+namespace Trollkarl.Tests.Components.Domain;
+
+internal sealed class SecretsAndCluesFixture : IDisposable
+{
+    private readonly BunitContext _context = new();
+    private readonly IRenderedComponent<SecretsAndClues> _component;
+
+    public SecretsAndCluesFixture()
+    {
+        Value = Model.SecretsAndClues.Empty;
+        _component = _context.Render<SecretsAndClues>(parameters => parameters
+            .Bind(component => component.Value, Value, changed => Value = changed));
+    }
+
+    public Model.SecretsAndClues Value { get; private set; }
+
+    public void ClickSecretLink(int index)
+    {
+        SecretLink(index).Click();
+        RenderLatestValue();
+    }
+
+    public void ClickClueLink(int index)
+    {
+        ClueLink(index).Click();
+        RenderLatestValue();
+    }
+
+    public IElement SecretLink(int index)
+        => _component.Find($"button[aria-label='Link secret {index + 1}']");
+
+    public IElement ClueLink(int index)
+        => _component.Find($"button[aria-label='Link clue {index + 1}']");
+
+    public void Dispose()
+        => _context.Dispose();
+
+    private void RenderLatestValue()
+        => _component.Render(parameters => parameters.Add(component => component.Value, Value));
+}
