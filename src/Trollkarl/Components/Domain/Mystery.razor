@@ -3,10 +3,15 @@
 <TextField Id="title"
            Label="Title"
            @bind-Value:get="Value.Title"
-           @bind-Value:set="SetTitle"/>
+           @bind-Value:set="SetTitle" />
+
+<TextField Id="invitation"
+           Label="Invitation"
+           @bind-Value:get="Value.Invitation"
+           @bind-Value:set="SetInvitation" />
 
 <TextField Id="description"
            Label="Description"
            Rows="8"
            @bind-Value:get="Value.Description"
-           @bind-Value:set="SetDescription"/>
+           @bind-Value:set="SetDescription" />

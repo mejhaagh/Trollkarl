@@ -2,15 +2,21 @@ namespace Trollkarl.Components.Domain;
 
 public partial class Mystery
 {
-    private Task SetTitle(string title)
+    private Task SetTitle(string value)
         => Change(Value with
         {
-            Title = title
+            Title = value
         });
 
-    private Task SetDescription(string description)
+    private Task SetInvitation(string value)
         => Change(Value with
         {
-            Description = description
+            Invitation = value
+        });
+
+    private Task SetDescription(string value)
+        => Change(Value with
+        {
+            Description = value
         });
 }
