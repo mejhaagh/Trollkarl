@@ -24,6 +24,20 @@ internal sealed class HomeTests
     }
 
     [Test]
+    public void SavingAgainOffersLastFileName()
+    {
+        using var fixture = new HomeFixture();
+        fixture.ClickSave();
+        fixture.TypeFileName("mill-draft");
+        fixture.ConfirmSaving();
+        fixture.TypeTitle("The Drowned Mill");
+
+        fixture.ClickSave();
+
+        Assert.That(fixture.OfferedFileName, Is.EqualTo("mill-draft"));
+    }
+
+    [Test]
     public void SavingDownloadsFileWithChosenName()
     {
         using var fixture = new HomeFixture();

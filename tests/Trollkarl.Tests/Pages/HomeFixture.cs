@@ -33,6 +33,9 @@ internal sealed class HomeFixture : IDisposable
     public void TypeTitle(string title)
         => _home.Find("#title").Input(title);
 
+    public void TypeFileName(string fileName)
+        => _home.Find("#file-name").Input(fileName);
+
     public void ClickSave()
         => _home.Find("nav.toolbar button").Click();
 

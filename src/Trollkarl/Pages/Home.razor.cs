@@ -11,6 +11,7 @@ public partial class Home(IDocumentSerializer serializer, Downloads downloads)
 {
     private Document _document = Document.Empty;
     private SavingOverlay _savingOverlay = null!;
+    private string? _lastFileName;
 
     private string TabTitle
         => string.IsNullOrWhiteSpace(_document.Mystery.Title)
@@ -30,10 +31,11 @@ public partial class Home(IDocumentSerializer serializer, Downloads downloads)
         };
 
     private Task OpenSaving()
-        => _savingOverlay.Open(TabTitle);
+        => _savingOverlay.Open(_lastFileName ?? TabTitle);
 
     private async Task Save(string fileName)
     {
+        _lastFileName = fileName;
         using var file = new MemoryStream();
         await serializer.Save(_document, file);
         file.Position = 0;

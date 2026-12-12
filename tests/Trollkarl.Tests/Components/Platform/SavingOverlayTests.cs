@@ -23,6 +23,16 @@ internal sealed class SavingOverlayTests
     }
 
     [Test]
+    public void OpeningFillsInGivenNameWithoutExtension()
+    {
+        using var fixture = new SavingOverlayFixture();
+
+        fixture.Open("mill-draft.vson");
+
+        Assert.That(fixture.Name, Is.EqualTo("mill-draft"));
+    }
+
+    [Test]
     public void SavingReportsNameWithExtension()
     {
         using var fixture = new SavingOverlayFixture();

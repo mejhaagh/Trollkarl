@@ -30,9 +30,14 @@ public sealed partial class SavingOverlay(Overlays overlays)
         ? _name.Trim()
         : $"{_name.Trim()}{Extension}";
 
+    /// <summary>
+    /// Shows the overlay with the name filled in, without the extension if it has one.
+    /// </summary>
     public async Task Open(string name)
     {
-        _name = name;
+        _name = name.EndsWith(Extension, StringComparison.OrdinalIgnoreCase)
+            ? name[..^Extension.Length]
+            : name;
         StateHasChanged();
         await overlays.Show(_overlay);
     }
