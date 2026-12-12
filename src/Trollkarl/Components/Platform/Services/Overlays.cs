@@ -10,8 +10,8 @@ public sealed class Overlays(JsModuleFactory moduleFactory)
     private readonly JsModule _module = moduleFactory.Create("./js/overlays.js");
 
     internal Task Show(ElementReference overlay)
-        => _module.InvokeAsync<object?>("show", overlay);
+        => _module.InvokeVoidAsync("show", overlay);
 
     internal Task Close(ElementReference overlay)
-        => _module.InvokeAsync<object?>("close", overlay);
+        => _module.InvokeVoidAsync("close", overlay);
 }

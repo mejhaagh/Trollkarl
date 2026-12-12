@@ -1,5 +1,6 @@
 using Microsoft.JSInterop;
 using System.Diagnostics.CodeAnalysis;
+using System.Reactive;
 using System.Reactive.Disposables;
 
 namespace Trollkarl.Components.Platform.Services;
@@ -16,11 +17,17 @@ internal sealed class JsModule(string path, Task<IJSObjectReference> module, ILo
         DynamicallyAccessedMemberTypes.PublicProperties;
 
     /// <summary>
-    /// Calls a function the module exports.
+    /// Calls a function the module exports and returns its result.
     /// </summary>
     public Task<T> InvokeAsync<[DynamicallyAccessedMembers(JsonSerialized)] T>(
         string identifier, params object?[] arguments)
-        => Call<T>(module, identifier, arguments);
+        => Logged(identifier, async () => await (await module).InvokeAsync<T>(identifier, arguments));
+
+    /// <summary>
+    /// Calls a function the module exports that returns nothing.
+    /// </summary>
+    public Task InvokeVoidAsync(string identifier, params object?[] arguments)
+        => InvokeVoid(module, identifier, arguments);
 
     /// <summary>
     /// Calls a function the module exports that starts watching something and returns an object with a
@@ -32,19 +39,24 @@ internal sealed class JsModule(string path, Task<IJSObjectReference> module, ILo
         return Disposable.Create(() => _ = Disconnect(watcher));
     }
 
+    private Task InvokeVoid(Task<IJSObjectReference> target, string identifier, object?[] arguments)
+        => Logged(identifier, async () =>
+        {
+            await (await target).InvokeVoidAsync(identifier, arguments);
+            return Unit.Default;
+        });
+
     private async Task Disconnect(IJSObjectReference watcher)
     {
-        await Call<object?>(Task.FromResult(watcher), "disconnect", []);
+        await InvokeVoid(Task.FromResult(watcher), "disconnect", []);
         await watcher.DisposeAsync();
     }
 
-    private async Task<T> Call<[DynamicallyAccessedMembers(JsonSerialized)] T>(
-        Task<IJSObjectReference> target, string identifier, object?[] arguments)
+    private async Task<T> Logged<T>(string identifier, Func<Task<T>> call)
     {
         try
         {
-            var reference = await target;
-            return await reference.InvokeAsync<T>(identifier, arguments);
+            return await call();
         }
         catch (Exception exception)
         {

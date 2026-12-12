@@ -12,6 +12,6 @@ public sealed class Downloads(JsModuleFactory moduleFactory)
     internal async Task Download(string fileName, Stream content)
     {
         using var reference = new DotNetStreamReference(content, leaveOpen: true);
-        await _module.InvokeAsync<object?>("download", fileName, reference);
+        await _module.InvokeVoidAsync("download", fileName, reference);
     }
 }

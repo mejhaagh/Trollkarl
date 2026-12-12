@@ -13,8 +13,8 @@ internal sealed class SavingOverlayFixture : IDisposable
     public SavingOverlayFixture()
     {
         _overlays = _context.JSInterop.SetupModule("./js/overlays.js");
-        _overlays.Setup<object?>("show", _ => true).SetResult(null);
-        _overlays.Setup<object?>("close", _ => true).SetResult(null);
+        _overlays.SetupVoid("show");
+        _overlays.SetupVoid("close");
         _context.Services.AddSingleton<JsModuleFactory>();
         _context.Services.AddSingleton<Overlays>();
         _overlay = _context.Render<SavingOverlay>(parameters => parameters
