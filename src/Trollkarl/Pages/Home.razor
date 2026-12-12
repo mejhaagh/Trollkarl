@@ -1,14 +1,15 @@
 @page "/"
+@using Trollkarl.Model.Storage
 
 <PageTitle>@TabTitle</PageTitle>
 
 @* document actions *@
 <header class="document-header">
     <Toolbar Label="Document">
-        <OpenFileButton Label="Load" Accept=".vson" OnOpen="Load"/>
+        <OpenFileButton Label="Load" Accept="@Names.FileExtension" OnOpen="Load"/>
         <SaveFileButton Label="Save"
                         Title="Save mystery"
-                        Extension=".vson"
+                        Extension="@Names.FileExtension"
                         FileName="@FileName"
                         Write="Write"
                         OnSaved="RememberFileName"/>

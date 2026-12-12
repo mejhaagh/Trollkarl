@@ -63,7 +63,7 @@ internal sealed class SavingOverlayTests
 
         fixture.Save();
 
-        Assert.That(fixture.SavedName, Is.EqualTo("mill.VSON"));
+        Assert.That(fixture.SavedName, Is.EqualTo("mill.vson"));
     }
 
     [Test]

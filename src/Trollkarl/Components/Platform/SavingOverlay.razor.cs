@@ -26,18 +26,14 @@ public sealed partial class SavingOverlay(Overlays overlays)
 
     private bool IsSaveDisabled => string.IsNullOrWhiteSpace(_name);
 
-    private string FileName => _name.Trim().EndsWith(Extension, StringComparison.OrdinalIgnoreCase)
-        ? _name.Trim()
-        : $"{_name.Trim()}{Extension}";
+    private string FileName => $"{WithoutExtension(_name.Trim())}{Extension}";
 
     /// <summary>
     /// Shows the overlay with the name filled in, without the extension if it has one.
     /// </summary>
     public async Task Open(string name)
     {
-        _name = name.EndsWith(Extension, StringComparison.OrdinalIgnoreCase)
-            ? name[..^Extension.Length]
-            : name;
+        _name = WithoutExtension(name);
         StateHasChanged();
         await overlays.Show(_overlay);
     }
@@ -53,4 +49,9 @@ public sealed partial class SavingOverlay(Overlays overlays)
 
     private Task Cancel()
         => overlays.Close(_overlay);
+
+    private string WithoutExtension(string name)
+        => name.EndsWith(Extension, StringComparison.OrdinalIgnoreCase)
+            ? name[..^Extension.Length]
+            : name;
 }
