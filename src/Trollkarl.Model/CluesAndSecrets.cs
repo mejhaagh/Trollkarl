@@ -32,5 +32,18 @@ public static class CluesAndSecretsExtensions
             {
                 Links = cluesAndSecrets.Links.Remove(new Link(clueId, secretId))
             };
+
+        /// <summary>
+        /// Keeps only the links whose clue and secret both exist.
+        /// </summary>
+        public CluesAndSecrets WhereLinksValid()
+            => cluesAndSecrets with
+            {
+                Links = [.. cluesAndSecrets.Links.Where(link
+                    => Exists(cluesAndSecrets.Clues, link.ClueId) && Exists(cluesAndSecrets.Secrets, link.SecretId))]
+            };
     }
+
+    private static bool Exists<T>(ImmutableList<T> entries, Id<T> id)
+        => id.Index >= 0 && id.Index < entries.Count;
 }

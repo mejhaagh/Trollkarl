@@ -42,7 +42,9 @@ public sealed class DocumentSerializer : IDocumentSerializer
             },
             (nameof(Document.CluesAndSecrets), JsonObject cluesAndSecrets) => document with
             {
-                CluesAndSecrets = cluesAndSecrets.Aggregate(document.CluesAndSecrets, ReadCluesAndSecrets)
+                CluesAndSecrets = cluesAndSecrets
+                    .Aggregate(document.CluesAndSecrets, ReadCluesAndSecrets)
+                    .WhereLinksValid()
             },
             (nameof(Document.CluesAndSecrets), _) => throw new JsonException("Clues and secrets must be an object."),
             _ => document,

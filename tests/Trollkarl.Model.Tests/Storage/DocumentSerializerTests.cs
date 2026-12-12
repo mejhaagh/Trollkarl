@@ -55,6 +55,24 @@ internal sealed class DocumentSerializerTests
     }
 
     [Test]
+    public async Task LoadingDropsLinksToEntriesMissingFromFile()
+    {
+        var serializer = CreateSerializer();
+        const string json = """
+            {
+                "CluesAndSecrets": {
+                    "Links": [ { "ClueId": { "Index": 1 }, "SecretId": { "Index": 0 } } ],
+                    "Clues": [ { "Text": "Wet footprints" } ]
+                }
+            }
+            """;
+
+        var loaded = DocumentOf(await Load(serializer, json));
+
+        Assert.That(loaded.CluesAndSecrets.Links, Is.Empty);
+    }
+
+    [Test]
     public async Task LoadingTextThatIsNotJsonFails()
     {
         var serializer = CreateSerializer();

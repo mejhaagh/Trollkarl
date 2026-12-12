@@ -37,4 +37,36 @@ internal sealed class CluesAndSecretsTests
 
         Assert.That(removed.IsLinked(ClueId, SecretId), Is.True);
     }
+
+    [Test]
+    public void FilteringValidLinksKeepsLinksBetweenExistingEntries()
+    {
+        var cluesAndSecrets = CluesAndSecrets.Empty.AddLink(ClueId, SecretId);
+
+        var filtered = cluesAndSecrets.WhereLinksValid();
+
+        Assert.That(filtered.IsLinked(ClueId, SecretId), Is.True);
+    }
+
+    [Test]
+    public void FilteringValidLinksDropsLinkToMissingClue()
+    {
+        var missingClueId = new Id<Clue>(CluesAndSecrets.Empty.Clues.Count);
+        var cluesAndSecrets = CluesAndSecrets.Empty.AddLink(missingClueId, SecretId);
+
+        var filtered = cluesAndSecrets.WhereLinksValid();
+
+        Assert.That(filtered.IsLinked(missingClueId, SecretId), Is.False);
+    }
+
+    [Test]
+    public void FilteringValidLinksDropsLinkToMissingSecret()
+    {
+        var missingSecretId = new Id<Secret>(-1);
+        var cluesAndSecrets = CluesAndSecrets.Empty.AddLink(ClueId, missingSecretId);
+
+        var filtered = cluesAndSecrets.WhereLinksValid();
+
+        Assert.That(filtered.IsLinked(ClueId, missingSecretId), Is.False);
+    }
 }
