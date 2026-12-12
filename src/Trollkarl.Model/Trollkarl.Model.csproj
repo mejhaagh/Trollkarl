@@ -10,4 +10,8 @@
     <PackageReference Include="JetBrains.Annotations" Version="2026.2.0" PrivateAssets="all" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="Trollkarl.Model.Tests" />
+  </ItemGroup>
+
 </Project>

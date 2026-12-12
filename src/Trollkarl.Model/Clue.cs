@@ -1,6 +1,6 @@
 namespace Trollkarl.Model;
 
-public sealed record Clue(string Text, bool IsCentral)
+public sealed record Clue(string Text, bool IsCentral) : IFillable<Clue>
 {
     public static Clue Empty { get; } = new(string.Empty, false);
 }
