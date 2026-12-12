@@ -10,22 +10,33 @@ namespace Trollkarl.Model.Storage;
 /// </summary>
 public sealed class DocumentSerializer : IDocumentSerializer
 {
+    private const string InvalidFile = "The file is not a valid mystery.";
+
     private readonly StorageContext _storageContext = StorageContext.Default;
 
     public Task Save(Document document, Stream target)
         => JsonSerializer.SerializeAsync(target, document, _storageContext.Document);
 
-    public async Task<Document> Load(Stream source)
-        => await JsonNode.ParseAsync(source) switch
+    public async Task<LoadResult> Load(Stream source)
+    {
+        try
         {
-            JsonObject loaded => loaded.Aggregate(Document.Empty, ReadDocument),
-            _ => throw new JsonException("A document must be a JSON object."),
-        };
+            return await JsonNode.ParseAsync(source) switch
+            {
+                JsonObject loaded => new Loaded(loaded.Aggregate(Document.Empty, ReadDocument)),
+                _ => new Failed(InvalidFile),
+            };
+        }
+        catch (JsonException)
+        {
+            return new Failed(InvalidFile);
+        }
+    }
 
     private Document ReadDocument(Document document, KeyValuePair<string, JsonNode?> property)
         => property switch
         {
-            (nameof(Document.Mystery), JsonObject mystery) => document with
+            (nameof(Document.Mystery), var mystery) => document with
             {
                 Mystery = ReadItem(mystery, _storageContext.Mystery)
             },
@@ -33,21 +44,22 @@ public sealed class DocumentSerializer : IDocumentSerializer
             {
                 CluesAndSecrets = cluesAndSecrets.Aggregate(document.CluesAndSecrets, ReadCluesAndSecrets)
             },
+            (nameof(Document.CluesAndSecrets), _) => throw new JsonException("Clues and secrets must be an object."),
             _ => document,
         };
 
     private CluesAndSecrets ReadCluesAndSecrets(CluesAndSecrets cluesAndSecrets, KeyValuePair<string, JsonNode?> property)
         => property switch
         {
-            (nameof(CluesAndSecrets.Clues), JsonArray clues) => cluesAndSecrets with
+            (nameof(CluesAndSecrets.Clues), var clues) => cluesAndSecrets with
             {
                 Clues = ReadItems(clues, _storageContext.Clue)
             },
-            (nameof(CluesAndSecrets.Secrets), JsonArray secrets) => cluesAndSecrets with
+            (nameof(CluesAndSecrets.Secrets), var secrets) => cluesAndSecrets with
             {
                 Secrets = ReadItems(secrets, _storageContext.Secret)
             },
-            (nameof(CluesAndSecrets.Links), JsonArray links) => cluesAndSecrets with
+            (nameof(CluesAndSecrets.Links), var links) => cluesAndSecrets with
             {
                 Links = [.. ReadItems(links, _storageContext.Link)]
             },

@@ -1,5 +1,4 @@
 using System.Text;
-using System.Text.Json;
 using Trollkarl.Model.Storage;
 
 namespace Trollkarl.Model.Tests.Storage;
@@ -20,7 +19,7 @@ internal sealed class DocumentSerializerTests
 
         await serializer.Save(document, file);
         file.Position = 0;
-        var loaded = await serializer.Load(file);
+        var loaded = DocumentOf(await serializer.Load(file));
 
         AssertDocument(loaded, document);
     }
@@ -30,7 +29,7 @@ internal sealed class DocumentSerializerTests
     {
         var serializer = CreateSerializer();
 
-        var loaded = await Load(serializer, """{ "Mystery": { "Title": "The Drowned Mill" } }""");
+        var loaded = DocumentOf(await Load(serializer, """{ "Mystery": { "Title": "The Drowned Mill" } }"""));
 
         Assert.That(loaded.CluesAndSecrets.Clues, Is.EqualTo(CluesAndSecrets.Empty.Clues));
     }
@@ -40,7 +39,7 @@ internal sealed class DocumentSerializerTests
     {
         var serializer = CreateSerializer();
 
-        var loaded = await Load(serializer, """{ "Weather": "Rain", "Mystery": { "Title": "The Drowned Mill" } }""");
+        var loaded = DocumentOf(await Load(serializer, """{ "Weather": "Rain", "Mystery": { "Title": "The Drowned Mill" } }"""));
 
         Assert.That(loaded.Mystery, Is.EqualTo(Mystery.Empty with { Title = "The Drowned Mill" }));
     }
@@ -50,35 +49,79 @@ internal sealed class DocumentSerializerTests
     {
         var serializer = CreateSerializer();
 
-        var loaded = await Load(serializer, """{ "CluesAndSecrets": { "Clues": [ { "Text": "Wet footprints", "IsCentral": true } ] } }""");
+        var loaded = DocumentOf(await Load(serializer, """{ "CluesAndSecrets": { "Clues": [ { "Text": "Wet footprints", "IsCentral": true } ] } }"""));
 
         Assert.That(loaded.CluesAndSecrets.Clues, Is.EqualTo([new Clue("Wet footprints", true)]));
     }
 
     [Test]
-    public void LoadingTextThatIsNotJsonThrows()
+    public async Task LoadingTextThatIsNotJsonFails()
     {
         var serializer = CreateSerializer();
 
-        Assert.ThatAsync(() => Load(serializer, "not a mystery"), Throws.InstanceOf<JsonException>());
+        var result = await Load(serializer, "not a mystery");
+
+        Assert.That(IsFailed(result), Is.True);
     }
 
     [Test]
-    public void LoadingJsonThatIsNotObjectThrows()
+    public async Task LoadingJsonThatIsNotObjectFails()
     {
         var serializer = CreateSerializer();
 
-        Assert.ThatAsync(() => Load(serializer, "[]"), Throws.InstanceOf<JsonException>());
+        var result = await Load(serializer, "[]");
+
+        Assert.That(IsFailed(result), Is.True);
+    }
+
+    [Test]
+    public async Task LoadingComponentWithWrongShapeFails()
+    {
+        var serializer = CreateSerializer();
+
+        var result = await Load(serializer, """{ "Mystery": "The Drowned Mill" }""");
+
+        Assert.That(IsFailed(result), Is.True);
+    }
+
+    [Test]
+    public async Task LoadingListThatIsNotListFails()
+    {
+        var serializer = CreateSerializer();
+
+        var result = await Load(serializer, """{ "CluesAndSecrets": { "Clues": { "Text": "Wet footprints" } } }""");
+
+        Assert.That(IsFailed(result), Is.True);
+    }
+
+    [Test]
+    public async Task LoadingFieldWithWrongShapeFails()
+    {
+        var serializer = CreateSerializer();
+
+        var result = await Load(serializer, """{ "Mystery": { "Title": 5 } }""");
+
+        Assert.That(IsFailed(result), Is.True);
     }
 
     private static DocumentSerializer CreateSerializer()
         => new();
 
-    private static async Task<Document> Load(DocumentSerializer serializer, string json)
+    private static async Task<LoadResult> Load(DocumentSerializer serializer, string json)
     {
         using var file = new MemoryStream(Encoding.UTF8.GetBytes(json));
         return await serializer.Load(file);
     }
+
+    private static Document DocumentOf(LoadResult result)
+        => result switch
+        {
+            Loaded loaded => loaded.Document,
+            Failed failed => throw new AssertionException(failed.Reason),
+        };
+
+    private static bool IsFailed(LoadResult result)
+        => result is Failed;
 
     private static void AssertDocument(Document actual, Document expected)
     {

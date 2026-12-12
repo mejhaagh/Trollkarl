@@ -16,9 +16,14 @@ internal static class Reader
         => Merge(JsonSerializer.SerializeToNode(T.Empty, typeInfo), loaded)
             .Deserialize(typeInfo)!;
 
-    public static ImmutableList<T> ReadItems<T>(JsonArray items, JsonTypeInfo<T> typeInfo)
+    /// <exception cref="JsonException">The items are not a JSON list.</exception>
+    public static ImmutableList<T> ReadItems<T>(JsonNode? items, JsonTypeInfo<T> typeInfo)
         where T : IFillable<T>
-        => [.. items.Select(item => ReadItem(item, typeInfo))];
+        => items switch
+        {
+            JsonArray list => [.. list.Select(item => ReadItem(item, typeInfo))],
+            _ => throw new JsonException("Items must be a JSON list."),
+        };
 
     private static JsonNode? Merge(JsonNode? empty, JsonNode? loaded)
         => (empty, loaded) switch

@@ -31,6 +31,11 @@ internal sealed class DocumentCoverageTests
     private static async Task<Document> Load(DocumentSerializer serializer, string json)
     {
         using var file = new MemoryStream(Encoding.UTF8.GetBytes(json));
-        return await serializer.Load(file);
+        var result = await serializer.Load(file);
+        return result switch
+        {
+            Loaded loaded => loaded.Document,
+            Failed failed => throw new AssertionException(failed.Reason),
+        };
     }
 }

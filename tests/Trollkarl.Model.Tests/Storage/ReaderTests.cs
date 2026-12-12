@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using Trollkarl.Model.Storage;
 
@@ -37,6 +38,14 @@ internal sealed class ReaderTests
         var read = Reader.ReadItems(items, StorageContext.Default.Clue);
 
         Assert.That(read, Is.EqualTo([Clue.Empty with { IsCentral = true }, Clue.Empty with { Text = "A torn net" }]));
+    }
+
+    [Test]
+    public void ReadingItemsFromNonListThrows()
+    {
+        var items = JsonNode.Parse("""{ "Text": "A torn net" }""");
+
+        Assert.That(() => Reader.ReadItems(items, StorageContext.Default.Clue), Throws.InstanceOf<JsonException>());
     }
 
     private static Mystery Read(string json)
