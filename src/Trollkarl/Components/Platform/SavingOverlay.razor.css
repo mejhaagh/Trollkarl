@@ -19,11 +19,6 @@ form ::deep input {
     color: #888;
 }
 
-button {
-    font: inherit;
-    padding: 0.4rem 1rem;
-}
-
 button[type="button"] {
     grid-column: 2;
 }

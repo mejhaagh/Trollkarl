@@ -69,3 +69,19 @@ body {
     background: #faf8f4;
     color: #222;
 }
+
+button,
+.button {
+    font: inherit;
+    padding: 0.4rem 1rem;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    background: #fff;
+    color: inherit;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
