@@ -1,7 +1,47 @@
+using Trollkarl.Model;
+using Trollkarl.Model.Storage;
+
 namespace Trollkarl.Tests.Pages;
 
 internal sealed class HomeTests
 {
+    [Test]
+    public void LoadingFileReplacesDocument()
+    {
+        using var fixture = new HomeFixture();
+        fixture.Serializer.LoadResult = new Loaded(Document.Empty with
+        {
+            Mystery = Mystery.Empty with { Title = "The Drowned Mill" }
+        });
+
+        fixture.LoadFile("mill.vson");
+
+        Assert.That(fixture.Title, Is.EqualTo("The Drowned Mill"));
+    }
+
+    [Test]
+    public void LoadingFileThatFailsKeepsDocument()
+    {
+        using var fixture = new HomeFixture();
+        fixture.Serializer.LoadResult = new Failed("The file is not a valid mystery.");
+        fixture.TypeTitle("The Drowned Mill");
+
+        fixture.LoadFile("broken.vson");
+
+        Assert.That(fixture.Title, Is.EqualTo("The Drowned Mill"));
+    }
+
+    [Test]
+    public void SavingAfterLoadingOffersLoadedFileName()
+    {
+        using var fixture = new HomeFixture();
+        fixture.LoadFile("mill.vson");
+
+        fixture.ClickSave();
+
+        Assert.That(fixture.OfferedFileName, Is.EqualTo("mill"));
+    }
+
     [Test]
     public void SavingOffersTitleAsFileName()
     {

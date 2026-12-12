@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.Extensions.DependencyInjection;
 using Trollkarl.Components.Platform.Services;
 using Trollkarl.Model.Storage;
@@ -29,6 +30,11 @@ internal sealed class HomeFixture : IDisposable
     public string? OfferedFileName => _home.Find("#file-name").GetAttribute("value");
 
     public string? DownloadedFileName => (string?)_downloads.Invocations["download"].Single().Arguments[0];
+
+    public string? Title => _home.Find("#title").GetAttribute("value");
+
+    public void LoadFile(string fileName)
+        => _home.FindComponent<InputFile>().UploadFiles(InputFileContent.CreateFromText("{}", fileName));
 
     public void TypeTitle(string title)
         => _home.Find("#title").Input(title);

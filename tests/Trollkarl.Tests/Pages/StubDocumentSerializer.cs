@@ -5,6 +5,8 @@ namespace Trollkarl.Tests.Pages;
 
 internal sealed class StubDocumentSerializer : IDocumentSerializer
 {
+    public LoadResult LoadResult { get; set; } = new Loaded(Document.Empty);
+
     public Document? SavedDocument { get; private set; }
 
     public Task Save(Document document, Stream target)
@@ -14,5 +16,5 @@ internal sealed class StubDocumentSerializer : IDocumentSerializer
     }
 
     public Task<LoadResult> Load(Stream source)
-        => Task.FromResult<LoadResult>(new Loaded(Document.Empty));
+        => Task.FromResult(LoadResult);
 }
