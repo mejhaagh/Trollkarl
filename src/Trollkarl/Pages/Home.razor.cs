@@ -1,12 +1,16 @@
 using JetBrains.Annotations;
+using Trollkarl.Components.Platform;
+using Trollkarl.Components.Platform.Services;
 using Trollkarl.Model;
+using Trollkarl.Model.Storage;
 
 namespace Trollkarl.Pages;
 
 [UsedImplicitly]
-public partial class Home
+public partial class Home(IDocumentSerializer serializer, Downloads downloads)
 {
     private Document _document = Document.Empty;
+    private SavingOverlay _savingOverlay = null!;
 
     private string TabTitle
         => string.IsNullOrWhiteSpace(_document.Mystery.Title)
@@ -24,4 +28,15 @@ public partial class Home
         {
             CluesAndSecrets = cluesAndSecrets
         };
+
+    private Task OpenSaving()
+        => _savingOverlay.Open(TabTitle);
+
+    private async Task Save(string fileName)
+    {
+        using var file = new MemoryStream();
+        await serializer.Save(_document, file);
+        file.Position = 0;
+        await downloads.Download(fileName, file);
+    }
 }

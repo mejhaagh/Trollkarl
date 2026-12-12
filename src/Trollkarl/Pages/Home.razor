@@ -2,6 +2,14 @@
 
 <PageTitle>@TabTitle</PageTitle>
 
+@* document actions *@
+<header class="document-header">
+    <Toolbar Label="Document">
+        <button type="button" @onclick="OpenSaving">Save</button>
+    </Toolbar>
+</header>
+
+@* document *@
 <main class="mystery">
     <Mystery @bind-Value:get="_document.Mystery"
              @bind-Value:set="SetMystery"/>
@@ -9,3 +17,9 @@
     <CluesAndSecrets @bind-Value:get="_document.CluesAndSecrets"
                      @bind-Value:set="SetCluesAndSecrets"/>
 </main>
+
+@* asks for the file name before saving *@
+<SavingOverlay @ref="_savingOverlay"
+               Title="Save mystery"
+               Extension=".vson"
+               OnSave="Save"/>
