@@ -10,6 +10,7 @@
                    Label="File name"
                    @bind-Value:get="_name"
                    @bind-Value:set="SetName" />
+        <span class="extension">@Extension</span>
 
         @* actions *@
         <button type="button" @onclick="Cancel">Cancel</button>

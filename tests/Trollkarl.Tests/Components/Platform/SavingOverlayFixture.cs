@@ -19,6 +19,7 @@ internal sealed class SavingOverlayFixture : IDisposable
         _context.Services.AddSingleton<Overlays>();
         _overlay = _context.Render<SavingOverlay>(parameters => parameters
             .Add(overlay => overlay.Title, "Save mystery")
+            .Add(overlay => overlay.Extension, ".vson")
             .Add(overlay => overlay.OnSave, name => SavedName = name));
     }
 

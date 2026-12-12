@@ -23,6 +23,17 @@ internal sealed class SavingOverlayTests
     }
 
     [Test]
+    public void SavingReportsNameWithExtension()
+    {
+        using var fixture = new SavingOverlayFixture();
+        fixture.Open("The Drowned Mill");
+
+        fixture.Save();
+
+        Assert.That(fixture.SavedName, Is.EqualTo("The Drowned Mill.vson"));
+    }
+
+    [Test]
     public void SavingReportsTypedName()
     {
         using var fixture = new SavingOverlayFixture();
@@ -31,7 +42,18 @@ internal sealed class SavingOverlayTests
 
         fixture.Save();
 
-        Assert.That(fixture.SavedName, Is.EqualTo("mill-draft"));
+        Assert.That(fixture.SavedName, Is.EqualTo("mill-draft.vson"));
+    }
+
+    [Test]
+    public void SavingNameThatEndsInExtensionKeepsSingleExtension()
+    {
+        using var fixture = new SavingOverlayFixture();
+        fixture.Open("mill.VSON");
+
+        fixture.Save();
+
+        Assert.That(fixture.SavedName, Is.EqualTo("mill.VSON"));
     }
 
     [Test]
