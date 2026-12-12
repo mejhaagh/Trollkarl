@@ -8,6 +8,12 @@ public partial class Mystery
             Title = value
         });
 
+    private Task SetMisdeed(string value)
+        => Change(Value with
+        {
+            Misdeed = value
+        });
+
     private Task SetInvitation(string value)
         => Change(Value with
         {
