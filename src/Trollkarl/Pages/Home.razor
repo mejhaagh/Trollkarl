@@ -6,7 +6,12 @@
 <header class="document-header">
     <Toolbar Label="Document">
         <OpenFileButton Label="Load" Accept=".vson" OnOpen="Load"/>
-        <button type="button" @onclick="OpenSaving">Save</button>
+        <SaveFileButton Label="Save"
+                        Title="Save mystery"
+                        Extension=".vson"
+                        FileName="@FileName"
+                        Write="Write"
+                        OnSaved="RememberFileName"/>
     </Toolbar>
 </header>
 
@@ -18,9 +23,3 @@
     <CluesAndSecrets @bind-Value:get="_document.CluesAndSecrets"
                      @bind-Value:set="SetCluesAndSecrets"/>
 </main>
-
-@* asks for the file name before saving *@
-<SavingOverlay @ref="_savingOverlay"
-               Title="Save mystery"
-               Extension=".vson"
-               OnSave="Save"/>

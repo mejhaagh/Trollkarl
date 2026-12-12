@@ -1,0 +1,7 @@
+<button type="button" @onclick="OpenSaving">@Label</button>
+
+@* asks for the file name before saving *@
+<SavingOverlay @ref="_savingOverlay"
+               Title="@Title"
+               Extension="@Extension"
+               OnSave="Save"/>

@@ -1,23 +1,22 @@
 using JetBrains.Annotations;
 using Microsoft.AspNetCore.Components.Forms;
-using Trollkarl.Components.Platform;
-using Trollkarl.Components.Platform.Services;
 using Trollkarl.Model;
 using Trollkarl.Model.Storage;
 
 namespace Trollkarl.Pages;
 
 [UsedImplicitly]
-public partial class Home(IDocumentSerializer serializer, Downloads downloads)
+public partial class Home(IDocumentSerializer serializer)
 {
     private Document _document = Document.Empty;
-    private SavingOverlay _savingOverlay = null!;
     private string? _lastFileName;
 
     private string TabTitle
         => string.IsNullOrWhiteSpace(_document.Mystery.Title)
             ? "Unnamed mystery"
             : _document.Mystery.Title;
+
+    private string FileName => _lastFileName ?? TabTitle;
 
     private void SetMystery(Mystery mystery)
         => _document = _document with
@@ -45,15 +44,9 @@ public partial class Home(IDocumentSerializer serializer, Downloads downloads)
         }
     }
 
-    private Task OpenSaving()
-        => _savingOverlay.Open(_lastFileName ?? TabTitle);
+    private Task Write(Stream target)
+        => serializer.Save(_document, target);
 
-    private async Task Save(string fileName)
-    {
-        _lastFileName = fileName;
-        using var file = new MemoryStream();
-        await serializer.Save(_document, file);
-        file.Position = 0;
-        await downloads.Download(fileName, file);
-    }
+    private void RememberFileName(string fileName)
+        => _lastFileName = fileName;
 }

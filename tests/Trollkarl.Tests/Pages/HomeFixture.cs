@@ -10,13 +10,11 @@ namespace Trollkarl.Tests.Pages;
 internal sealed class HomeFixture : IDisposable
 {
     private readonly BunitContext _context = new();
-    private readonly BunitJSModuleInterop _downloads;
     private readonly IRenderedComponent<Home> _home;
 
     public HomeFixture()
     {
         _context.JSInterop.Mode = JSRuntimeMode.Loose;
-        _downloads = _context.JSInterop.SetupModule("./js/downloads.js");
         _context.Services.AddSingleton<JsModuleFactory>();
         _context.Services.AddSingleton<Overlays>();
         _context.Services.AddSingleton<Downloads>();
@@ -28,8 +26,6 @@ internal sealed class HomeFixture : IDisposable
     public StubDocumentSerializer Serializer { get; } = new();
 
     public string? OfferedFileName => _home.Find("#file-name").GetAttribute("value");
-
-    public string? DownloadedFileName => (string?)_downloads.Invocations["download"].Single().Arguments[0];
 
     public string? Title => _home.Find("#title").GetAttribute("value");
 

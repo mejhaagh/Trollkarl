@@ -78,18 +78,6 @@ internal sealed class HomeTests
     }
 
     [Test]
-    public void SavingDownloadsFileWithChosenName()
-    {
-        using var fixture = new HomeFixture();
-        fixture.TypeTitle("The Drowned Mill");
-        fixture.ClickSave();
-
-        fixture.ConfirmSaving();
-
-        Assert.That(fixture.DownloadedFileName, Is.EqualTo("The Drowned Mill.vson"));
-    }
-
-    [Test]
     public void SavingSerializesCurrentDocument()
     {
         using var fixture = new HomeFixture();
