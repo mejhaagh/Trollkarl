@@ -1,5 +1,5 @@
 using JetBrains.Annotations;
-using Microsoft.AspNetCore.Components.Forms;
+using Trollkarl.Components.Platform.Types;
 using Trollkarl.Model;
 using Trollkarl.Model.Storage;
 
@@ -30,10 +30,9 @@ public partial class Home(IDocumentSerializer serializer)
             CluesAndSecrets = cluesAndSecrets
         };
 
-    private async Task Load(IBrowserFile file)
+    private async Task Load(OpenedFile file)
     {
-        await using var source = file.OpenReadStream();
-        switch (await serializer.Load(source))
+        switch (await serializer.Load(file.Content))
         {
             case Loaded loaded:
                 _document = loaded.Document;

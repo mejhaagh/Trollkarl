@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
+using Trollkarl.Components.Platform.Types;
 
 namespace Trollkarl.Components.Platform;
 
@@ -18,8 +19,11 @@ public sealed partial class OpenFileButton
     public string Accept { get; set; } = string.Empty;
 
     [Parameter]
-    public EventCallback<IBrowserFile> OnOpen { get; set; }
+    public EventCallback<OpenedFile> OnOpen { get; set; }
 
-    private Task Open(InputFileChangeEventArgs change)
-        => OnOpen.InvokeAsync(change.File);
+    private async Task Open(InputFileChangeEventArgs change)
+    {
+        await using var content = change.File.OpenReadStream();
+        await OnOpen.InvokeAsync(new OpenedFile(change.File.Name, content));
+    }
 }
