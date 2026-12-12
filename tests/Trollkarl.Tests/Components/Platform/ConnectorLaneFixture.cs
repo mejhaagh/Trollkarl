@@ -1,5 +1,4 @@
 using AngleSharp.Dom;
-using Microsoft.Extensions.DependencyInjection;
 using Trollkarl.Components.Platform;
 using Trollkarl.Components.Platform.Connectors;
 using Trollkarl.Components.Platform.Services;
@@ -23,8 +22,7 @@ internal sealed class ConnectorLaneFixture : IAsyncDisposable
         _observer = _resizes.SetupModule("observe", _ => true);
         _measure.SetResult(measurement);
         _observer.SetupVoid("disconnect");
-        _context.Services.AddSingleton<JsModuleFactory>();
-        _context.Services.AddSingleton<Tracker>();
+        _context.Services.AddPlatformServices();
         _lane = _context.Render<ConnectorLane>(parameters => parameters
             .Add(lane => lane.Connections, connections));
     }

@@ -15,9 +15,7 @@ internal sealed class HomeFixture : IDisposable
     public HomeFixture()
     {
         _context.JSInterop.Mode = JSRuntimeMode.Loose;
-        _context.Services.AddSingleton<JsModuleFactory>();
-        _context.Services.AddSingleton<Overlays>();
-        _context.Services.AddSingleton<Downloads>();
+        _context.Services.AddPlatformServices();
         _context.Services.AddSingleton<IDocumentSerializer>(Serializer);
         _context.ComponentFactories.AddStub<DomainComponents.CluesAndSecrets>();
         _home = _context.Render<Home>();

@@ -1,4 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
 using Trollkarl.Components.Platform;
 using Trollkarl.Components.Platform.Services;
 
@@ -47,8 +46,7 @@ internal sealed class OverlayTests
         var overlays = context.JSInterop.SetupModule("./js/overlays.js");
         overlays.SetupVoid("show");
         overlays.SetupVoid("close");
-        context.Services.AddSingleton<JsModuleFactory>();
-        context.Services.AddSingleton<Overlays>();
+        context.Services.AddPlatformServices();
         return overlays;
     }
 

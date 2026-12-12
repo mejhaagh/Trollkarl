@@ -1,6 +1,5 @@
 using AngleSharp.Dom;
 using Bunit.TestDoubles;
-using Microsoft.Extensions.DependencyInjection;
 using Trollkarl.Components.Domain;
 using Trollkarl.Components.Platform;
 using Trollkarl.Components.Platform.Connectors;
@@ -19,8 +18,7 @@ internal sealed class CluesAndSecretsFixture : IDisposable
         Value = Model.CluesAndSecrets.Empty;
         _clicks = _context.JSInterop.SetupModule("./js/clicks.js");
         _clicks.SetupModule("observeOutside", _ => true);
-        _context.Services.AddSingleton<JsModuleFactory>();
-        _context.Services.AddSingleton<Clicks>();
+        _context.Services.AddPlatformServices();
         _context.ComponentFactories.AddStub<ConnectorLane>();
         _component = _context.Render<CluesAndSecrets>(parameters => parameters
             .Bind(component => component.Value, Value, changed => Value = changed));

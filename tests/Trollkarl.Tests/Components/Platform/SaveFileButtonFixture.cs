@@ -1,4 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
 using Trollkarl.Components.Platform;
 using Trollkarl.Components.Platform.Services;
 
@@ -14,9 +13,7 @@ internal sealed class SaveFileButtonFixture : IDisposable
     {
         _context.JSInterop.Mode = JSRuntimeMode.Loose;
         _downloads = _context.JSInterop.SetupModule("./js/downloads.js");
-        _context.Services.AddSingleton<JsModuleFactory>();
-        _context.Services.AddSingleton<Overlays>();
-        _context.Services.AddSingleton<Downloads>();
+        _context.Services.AddPlatformServices();
         _button = _context.Render<SaveFileButton>(parameters => parameters
             .Add(button => button.Label, "Save")
             .Add(button => button.Title, "Save mystery")

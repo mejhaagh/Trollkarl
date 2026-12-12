@@ -1,4 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
 using Trollkarl.Components.Platform;
 using Trollkarl.Components.Platform.Services;
 
@@ -15,8 +14,7 @@ internal sealed class SavingOverlayFixture : IDisposable
         _overlays = _context.JSInterop.SetupModule("./js/overlays.js");
         _overlays.SetupVoid("show");
         _overlays.SetupVoid("close");
-        _context.Services.AddSingleton<JsModuleFactory>();
-        _context.Services.AddSingleton<Overlays>();
+        _context.Services.AddPlatformServices();
         _overlay = _context.Render<SavingOverlay>(parameters => parameters
             .Add(overlay => overlay.Title, "Save mystery")
             .Add(overlay => overlay.Extension, ".vson")
