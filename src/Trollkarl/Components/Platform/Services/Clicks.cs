@@ -1,6 +1,4 @@
-using Microsoft.JSInterop;
 using System.Reactive;
-using System.Reactive.Linq;
 using Trollkarl.Components.Platform.Types;
 
 namespace Trollkarl.Components.Platform.Services;
@@ -17,19 +15,5 @@ public sealed class Clicks(JsModuleFactory moduleFactory)
     /// disposing the subscription stops it.
     /// </summary>
     internal IObservable<Unit> Outside(CssClass cssClass)
-        => Observable.Create<Unit>(async observer =>
-        {
-            var listener = DotNetObjectReference.Create(new Listener(observer));
-            return await _module.WatchAsync("observeOutside", cssClass.ToSelector(), listener);
-        });
-
-    /// <summary>
-    /// The object the browser calls back on when a click happens.
-    /// </summary>
-    private sealed class Listener(IObserver<Unit> clicks)
-    {
-        [JSInvokable]
-        public void OnClick()
-            => clicks.OnNext(Unit.Default);
-    }
+        => _module.Watch("observeOutside", cssClass.ToSelector());
 }

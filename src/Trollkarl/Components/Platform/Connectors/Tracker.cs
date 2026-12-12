@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Components;
-using Microsoft.JSInterop;
 using System.Reactive;
 using System.Reactive.Linq;
 using Trollkarl.Components.Platform.Services;
@@ -24,19 +23,5 @@ public sealed class Tracker(JsModuleFactory moduleFactory)
     /// Emits whenever the lane resizes. Subscribing starts watching the lane; disposing the subscription stops it.
     /// </summary>
     internal IObservable<Unit> Resizes(ElementReference lane)
-        => Observable.Create<Unit>(async observer =>
-        {
-            var listener = DotNetObjectReference.Create(new Listener(observer));
-            return await _resizes.WatchAsync("observe", lane, listener);
-        });
-
-    /// <summary>
-    /// The object the browser calls back on when the lane resizes.
-    /// </summary>
-    private sealed class Listener(IObserver<Unit> resizes)
-    {
-        [JSInvokable]
-        public void OnResize()
-            => resizes.OnNext(Unit.Default);
-    }
+        => _resizes.Watch("observe", lane);
 }

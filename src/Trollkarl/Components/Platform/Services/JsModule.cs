@@ -2,6 +2,7 @@ using Microsoft.JSInterop;
 using System.Diagnostics.CodeAnalysis;
 using System.Reactive;
 using System.Reactive.Disposables;
+using System.Reactive.Linq;
 
 namespace Trollkarl.Components.Platform.Services;
 
@@ -30,14 +31,17 @@ internal sealed class JsModule(string path, Task<IJSObjectReference> module, ILo
         => InvokeVoid(module, identifier, arguments);
 
     /// <summary>
-    /// Calls a function the module exports that starts watching something and returns an object with a
-    /// "disconnect" function. Disposing the result disconnects it.
+    /// Emits whenever the browser notifies about what a watching function of the module watches. The function gets
+    /// the arguments plus a listener to call <c>Notify</c> on, and returns an object with a "disconnect" function.
+    /// Subscribing starts watching; disposing the subscription disconnects.
     /// </summary>
-    public async Task<IDisposable> WatchAsync(string identifier, params object?[] arguments)
-    {
-        var watcher = await InvokeAsync<IJSObjectReference>(identifier, arguments);
-        return Disposable.Create(() => _ = Disconnect(watcher));
-    }
+    public IObservable<Unit> Watch(string identifier, params object?[] arguments)
+        => Observable.Create<Unit>(async observer =>
+        {
+            var listener = DotNetObjectReference.Create(new Listener(observer));
+            var watcher = await InvokeAsync<IJSObjectReference>(identifier, [.. arguments, listener]);
+            return Disposable.Create(() => _ = Disconnect(watcher));
+        });
 
     private Task InvokeVoid(Task<IJSObjectReference> target, string identifier, object?[] arguments)
         => Logged(identifier, async () =>
@@ -63,5 +67,15 @@ internal sealed class JsModule(string path, Task<IJSObjectReference> module, ILo
             logger.LogError(exception, "Calling {Identifier} in JavaScript module {ModulePath} failed", identifier, path);
             throw;
         }
+    }
+
+    /// <summary>
+    /// The object the browser calls back on when something watched happens.
+    /// </summary>
+    private sealed class Listener(IObserver<Unit> notifications)
+    {
+        [JSInvokable]
+        public void Notify()
+            => notifications.OnNext(Unit.Default);
     }
 }

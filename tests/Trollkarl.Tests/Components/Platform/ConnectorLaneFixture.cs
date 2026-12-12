@@ -56,6 +56,6 @@ internal sealed class ConnectorLaneFixture : IAsyncDisposable
     {
         var reference = _resizes.Invocations["observe"].Single().Arguments[1]!;
         var listener = reference.GetType().GetProperty("Value")!.GetValue(reference)!;
-        listener.GetType().GetMethod("OnResize")!.Invoke(listener, []);
+        listener.GetType().GetMethod("Notify")!.Invoke(listener, []);
     }
 }

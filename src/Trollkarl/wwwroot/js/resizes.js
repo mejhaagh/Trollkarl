@@ -1,5 +1,5 @@
 export function observe(element, listener) {
-    const observer = new ResizeObserver(() => listener.invokeMethodAsync("OnResize"));
+    const observer = new ResizeObserver(() => listener.invokeMethodAsync("Notify"));
     observer.observe(element);
     return {
         disconnect() {

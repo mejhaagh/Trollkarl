@@ -90,6 +90,6 @@ internal sealed class CluesAndSecretsFixture : IDisposable
     {
         var reference = ObserveOutsideCall.Arguments[1]!;
         var listener = reference.GetType().GetProperty("Value")!.GetValue(reference)!;
-        listener.GetType().GetMethod("OnClick")!.Invoke(listener, []);
+        listener.GetType().GetMethod("Notify")!.Invoke(listener, []);
     }
 }
