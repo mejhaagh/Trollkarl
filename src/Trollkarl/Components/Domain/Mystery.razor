@@ -5,6 +5,12 @@
            @bind-Value:get="Value.Title"
            @bind-Value:set="SetTitle" />
 
+<TextField Id="description"
+           Label="Description"
+           Rows="8"
+           @bind-Value:get="Value.Description"
+           @bind-Value:set="SetDescription" />
+
 <TextField Id="misdeed"
            Label="Misdeed"
            @bind-Value:get="Value.Misdeed"
@@ -14,9 +20,3 @@
            Label="Invitation"
            @bind-Value:get="Value.Invitation"
            @bind-Value:set="SetInvitation" />
-
-<TextField Id="description"
-           Label="Description"
-           Rows="8"
-           @bind-Value:get="Value.Description"
-           @bind-Value:set="SetDescription" />

@@ -8,6 +8,12 @@ public partial class Mystery
             Title = value
         });
 
+    private Task SetDescription(string value)
+        => Change(Value with
+        {
+            Description = value
+        });
+
     private Task SetMisdeed(string value)
         => Change(Value with
         {
@@ -18,11 +24,5 @@ public partial class Mystery
         => Change(Value with
         {
             Invitation = value
-        });
-
-    private Task SetDescription(string value)
-        => Change(Value with
-        {
-            Description = value
         });
 }
