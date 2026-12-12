@@ -1,8 +1,4 @@
-<dialog @ref="_overlay"
-        class="saving-overlay"
-        aria-labelledby="saving-overlay-title">
-
-    <h2 id="saving-overlay-title">@Title</h2>
+<Overlay @ref="_overlay" Title="@Title">
     <form @onsubmit="Save">
 
         @* file name field *@
@@ -16,4 +12,4 @@
         <button type="button" @onclick="Cancel">Cancel</button>
         <button type="submit" disabled="@IsSaveDisabled">Save</button>
     </form>
-</dialog>
+</Overlay>

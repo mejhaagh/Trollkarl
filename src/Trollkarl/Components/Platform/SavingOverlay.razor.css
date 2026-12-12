@@ -1,21 +1,3 @@
-.saving-overlay {
-    max-width: calc(100vw - 2rem);
-    border: 1px solid #bbb;
-    border-radius: 8px;
-    padding: 1rem;
-    background: #faf8f4;
-    color: inherit;
-}
-
-.saving-overlay::backdrop {
-    background: rgba(0, 0, 0, 0.4);
-}
-
-h2 {
-    font-size: 1.1rem;
-    margin: 0 0 0.75rem;
-}
-
 form {
     display: grid;
     grid-template-columns: 1fr auto auto;

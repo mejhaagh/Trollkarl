@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Components;
-using Trollkarl.Components.Platform.Services;
 
 namespace Trollkarl.Components.Platform;
 
@@ -7,9 +6,9 @@ namespace Trollkarl.Components.Platform;
 /// A modal overlay that asks for a file name before saving. The extension is shown next to the name and added to it,
 /// unless the user already typed it.
 /// </summary>
-public sealed partial class SavingOverlay(Overlays overlays)
+public sealed partial class SavingOverlay
 {
-    private ElementReference _overlay;
+    private Overlay _overlay = null!;
     private string _name = string.Empty;
 
     [Parameter, EditorRequired]
@@ -35,7 +34,7 @@ public sealed partial class SavingOverlay(Overlays overlays)
     {
         _name = WithoutExtension(name);
         StateHasChanged();
-        await overlays.Show(_overlay);
+        await _overlay.Show();
     }
 
     private void SetName(string name)
@@ -43,12 +42,12 @@ public sealed partial class SavingOverlay(Overlays overlays)
 
     private async Task Save()
     {
-        await overlays.Close(_overlay);
+        await _overlay.Close();
         await OnSave.InvokeAsync(FileName);
     }
 
     private Task Cancel()
-        => overlays.Close(_overlay);
+        => _overlay.Close();
 
     private string WithoutExtension(string name)
         => name.EndsWith(Extension, StringComparison.OrdinalIgnoreCase)
