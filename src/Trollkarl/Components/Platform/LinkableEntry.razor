@@ -1,0 +1,26 @@
+@{
+    RenderFragment link = @<LinkButton Id="@LinkId"
+                                       Label="@LinkLabel"
+                                       State="@LinkState"
+                                       OnClick="OnLinkClick"/>;
+}
+
+<div class="linkable-entry">
+    @if (IsLinkAtStart)
+    {
+        @link
+    }
+
+    @* text with its check box *@
+    <CheckedTextField Label="@Label"
+                      CheckLabel="@CheckLabel"
+                      Text="@Text"
+                      TextChanged="TextChanged"
+                      IsChecked="@IsChecked"
+                      IsCheckedChanged="IsCheckedChanged"/>
+
+    @if (IsLinkAtEnd)
+    {
+        @link
+    }
+</div>
