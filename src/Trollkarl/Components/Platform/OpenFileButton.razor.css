@@ -1,0 +1,19 @@
+.open-file-button {
+    display: inline-block;
+    cursor: pointer;
+}
+
+.open-file-button:focus-within {
+    outline: 2px solid #1b6ec2;
+    outline-offset: 2px;
+}
+
+/* hidden, but still reachable by keyboard and screen readers */
+.open-file-button ::deep input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
