@@ -1,0 +1,18 @@
+<dialog @ref="_overlay"
+        class="saving-overlay"
+        aria-labelledby="saving-overlay-title">
+
+    <h2 id="saving-overlay-title">@Title</h2>
+    <form @onsubmit="Save">
+
+        @* file name field *@
+        <TextField Id="file-name"
+                   Label="File name"
+                   @bind-Value:get="_name"
+                   @bind-Value:set="SetName" />
+
+        @* actions *@
+        <button type="button" @onclick="Cancel">Cancel</button>
+        <button type="submit" disabled="@IsSaveDisabled">Save</button>
+    </form>
+</dialog>
