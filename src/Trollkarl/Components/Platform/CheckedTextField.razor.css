@@ -1,0 +1,20 @@
+.checked-text-field {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.checked-text-field > input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    padding: 0.5rem;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
+
+label {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}

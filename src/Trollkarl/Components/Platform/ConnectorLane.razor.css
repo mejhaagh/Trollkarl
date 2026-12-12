@@ -1,0 +1,33 @@
+.connector-lane {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    color: #888;
+}
+
+.connector-lane path.line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+}
+
+.connector-lane path.arrowhead {
+    fill: currentColor;
+}
+
+.connector-lane .faint {
+    opacity: 0.35;
+}
+
+.connector-lane .bold {
+    color: #000;
+}
+
+.connector-lane .highlighted {
+    color: #1b6ec2;
+}
+
+.connector-lane .bold path.line {
+    stroke-width: 2;
+}
