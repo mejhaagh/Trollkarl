@@ -4,7 +4,7 @@
 }
 
 .open-file-button:focus-within {
-    outline: 2px solid #1b6ec2;
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
 

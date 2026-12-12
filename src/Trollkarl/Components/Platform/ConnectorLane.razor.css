@@ -3,7 +3,7 @@
     width: 100%;
     height: 100%;
     overflow: visible;
-    color: #888;
+    color: var(--muted);
 }
 
 .connector-lane path.line {
@@ -25,7 +25,7 @@
 }
 
 .connector-lane .highlighted {
-    color: #1b6ec2;
+    color: var(--accent);
 }
 
 .connector-lane .bold path.line {

@@ -1,9 +1,9 @@
 .overlay {
     max-width: calc(100vw - 2rem);
-    border: 1px solid #bbb;
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 1rem;
-    background: #faf8f4;
+    background: var(--background);
     color: inherit;
 }
 

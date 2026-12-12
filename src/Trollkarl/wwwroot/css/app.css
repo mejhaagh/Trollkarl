@@ -47,7 +47,7 @@
     }
 
         .loading-progress circle:last-child {
-            stroke: #1b6ec2;
+            stroke: var(--accent);
             stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
             transition: stroke-dasharray 0.05s ease-in-out;
         }
@@ -63,20 +63,30 @@
         content: var(--blazor-load-percentage-text, "Loading");
     }
 
+:root {
+    --background: #faf8f4;
+    --surface: #fff;
+    --text: #222;
+    --muted: #888;
+    --border: #bbb;
+    --accent: #1b6ec2;
+    --accent-light: #e3eefa;
+}
+
 body {
     margin: 0;
     font-family: system-ui, sans-serif;
-    background: #faf8f4;
-    color: #222;
+    background: var(--background);
+    color: var(--text);
 }
 
 button,
 .button {
     font: inherit;
     padding: 0.4rem 1rem;
-    border: 1px solid #bbb;
+    border: 1px solid var(--border);
     border-radius: 4px;
-    background: #fff;
+    background: var(--surface);
     color: inherit;
     cursor: pointer;
 }
@@ -84,4 +94,12 @@ button,
 button:disabled {
     opacity: 0.5;
     cursor: default;
+}
+
+input:not([type="checkbox"], [type="file"]),
+textarea {
+    font: inherit;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
 }

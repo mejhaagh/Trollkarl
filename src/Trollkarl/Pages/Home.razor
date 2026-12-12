@@ -3,24 +3,27 @@
 
 <PageTitle>@TabTitle</PageTitle>
 
-@* document actions *@
-<header class="document-header">
-    <Toolbar Label="Document">
-        <OpenFileButton Label="Load" Accept="@Names.FileExtension" OnOpen="Load"/>
-        <SaveFileButton Label="Save"
-                        Title="Save mystery"
-                        Extension="@Names.FileExtension"
-                        FileName="@FileName"
-                        Write="Write"
-                        OnSaved="RememberFileName"/>
-    </Toolbar>
-</header>
+<div class="page">
 
-@* document *@
-<main class="mystery">
-    <Mystery @bind-Value:get="_document.Mystery"
-             @bind-Value:set="SetMystery"/>
+    @* document actions *@
+    <header class="document-header">
+        <Toolbar Label="Document">
+            <OpenFileButton Label="Load" Accept="@Names.FileExtension" OnOpen="Load"/>
+            <SaveFileButton Label="Save"
+                            Title="Save mystery"
+                            Extension="@Names.FileExtension"
+                            FileName="@FileName"
+                            Write="Write"
+                            OnSaved="RememberFileName"/>
+        </Toolbar>
+    </header>
 
-    <CluesAndSecrets @bind-Value:get="_document.CluesAndSecrets"
-                     @bind-Value:set="SetCluesAndSecrets"/>
-</main>
+    @* document *@
+    <main class="mystery">
+        <Mystery @bind-Value:get="_document.Mystery"
+                 @bind-Value:set="SetMystery"/>
+
+        <CluesAndSecrets @bind-Value:get="_document.CluesAndSecrets"
+                         @bind-Value:set="SetCluesAndSecrets"/>
+    </main>
+</div>

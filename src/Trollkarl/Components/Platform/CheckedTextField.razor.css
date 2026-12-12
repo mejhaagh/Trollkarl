@@ -7,10 +7,6 @@
 .checked-text-field > input {
     flex: 1;
     min-width: 0;
-    font: inherit;
-    padding: 0.5rem;
-    border: 1px solid #bbb;
-    border-radius: 4px;
 }
 
 label {

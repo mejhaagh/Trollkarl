@@ -16,7 +16,7 @@ form ::deep input {
 }
 
 .extension {
-    color: #888;
+    color: var(--muted);
 }
 
 button[type="button"] {

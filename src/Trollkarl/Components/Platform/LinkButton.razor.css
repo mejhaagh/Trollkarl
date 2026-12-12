@@ -6,10 +6,10 @@
     width: 2.75rem;
     height: 2.75rem;
     padding: 0;
-    border: 1px solid #bbb;
+    border: 1px solid var(--border);
     border-radius: 50%;
-    background: #fff;
-    color: #888;
+    background: var(--surface);
+    color: var(--muted);
     cursor: pointer;
     touch-action: manipulation;
 }
@@ -24,13 +24,13 @@
 }
 
 .link-button.linked {
-    border-color: #1b6ec2;
-    background: #e3eefa;
-    color: #1b6ec2;
+    border-color: var(--accent);
+    background: var(--accent-light);
+    color: var(--accent);
 }
 
 .link-button[aria-pressed="true"] {
-    border-color: #1b6ec2;
-    background: #1b6ec2;
-    color: #fff;
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--surface);
 }
