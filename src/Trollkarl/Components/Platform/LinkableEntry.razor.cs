@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Components;
 using Trollkarl.Components.Platform.Connectors;
+using Trollkarl.Components.Platform.Types;
 
 namespace Trollkarl.Components.Platform;
 

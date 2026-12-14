@@ -5,7 +5,7 @@ using Trollkarl.Components.Platform.Connectors;
 using Trollkarl.Components.Platform.Services;
 using Trollkarl.Components.Platform.Types;
 using Trollkarl.Model;
-using static Trollkarl.Components.Platform.LinkState;
+using static Trollkarl.Components.Platform.Types.LinkState;
 
 namespace Trollkarl.Components.Domain;
 

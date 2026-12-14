@@ -1,4 +1,4 @@
-namespace Trollkarl.Components.Platform;
+namespace Trollkarl.Components.Platform.Types;
 
 public enum LinkState
 {

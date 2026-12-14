@@ -1,5 +1,6 @@
 using Trollkarl.Components.Platform;
 using Trollkarl.Components.Platform.Connectors;
+using Trollkarl.Components.Platform.Types;
 
 namespace Trollkarl.Tests.Components.Platform;
 

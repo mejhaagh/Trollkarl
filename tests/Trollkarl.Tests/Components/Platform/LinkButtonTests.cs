@@ -1,6 +1,7 @@
 using Trollkarl.Components.Platform;
 using Trollkarl.Components.Platform.Connectors;
-using static Trollkarl.Components.Platform.LinkState;
+using Trollkarl.Components.Platform.Types;
+using static Trollkarl.Components.Platform.Types.LinkState;
 
 namespace Trollkarl.Tests.Components.Platform;
 
