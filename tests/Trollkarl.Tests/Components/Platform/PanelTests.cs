@@ -25,8 +25,22 @@ internal sealed class PanelTests
         Assert.That(panel.Find("section p").TextContent, Is.EqualTo("Content"));
     }
 
+    [Test]
+    public void UntitledPanelHasNoHeading()
+    {
+        using BunitContext context = new();
+
+        var panel = RenderUntitledPanel(context);
+
+        Assert.That(panel.FindAll("h2"), Is.Empty);
+    }
+
     private static IRenderedComponent<Panel> RenderPanel(BunitContext context)
         => context.Render<Panel>(parameters => parameters
             .Add(panel => panel.Title, "Mystery")
+            .AddChildContent("<p>Content</p>"));
+
+    private static IRenderedComponent<Panel> RenderUntitledPanel(BunitContext context)
+        => context.Render<Panel>(parameters => parameters
             .AddChildContent("<p>Content</p>"));
 }
