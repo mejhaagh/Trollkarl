@@ -64,7 +64,8 @@
     }
 
 :root {
-    --background: #faf8f4;
+    --background: #f0ede6;
+    --panel: #faf8f4;
     --surface: #fff;
     --text: #222;
     --muted: #888;
