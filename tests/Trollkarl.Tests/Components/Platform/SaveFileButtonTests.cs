@@ -24,6 +24,17 @@ internal sealed class SaveFileButtonTests
     }
 
     [Test]
+    public void SavingRunsAsBusyWork()
+    {
+        using var fixture = new SaveFileButtonFixture("The Drowned Mill");
+        fixture.Click();
+
+        fixture.ConfirmSaving();
+
+        Assert.That(fixture.IsBusy, Is.True);
+    }
+
+    [Test]
     public void SavingDownloadsUnderChosenName()
     {
         using var fixture = new SaveFileButtonFixture("The Drowned Mill");

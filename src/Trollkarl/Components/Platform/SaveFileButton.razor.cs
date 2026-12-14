@@ -6,7 +6,7 @@ namespace Trollkarl.Components.Platform;
 /// <summary>
 /// A button that asks for a file name, then lets the browser download the written content under that name.
 /// </summary>
-public sealed partial class SaveFileButton(Downloads downloads)
+public sealed partial class SaveFileButton(Downloads downloads, Busy busy)
 {
     private SavingOverlay _savingOverlay = null!;
 
@@ -40,12 +40,13 @@ public sealed partial class SaveFileButton(Downloads downloads)
     private Task OpenSaving()
         => _savingOverlay.Open(FileName);
 
-    private async Task Save(string fileName)
-    {
-        using var file = new MemoryStream();
-        await Write(file);
-        file.Position = 0;
-        await downloads.Download(fileName, file);
-        await OnSaved.InvokeAsync(fileName);
-    }
+    private Task Save(string fileName)
+        => busy.Run(async () =>
+        {
+            using var file = new MemoryStream();
+            await Write(file);
+            file.Position = 0;
+            await downloads.Download(fileName, file);
+            await OnSaved.InvokeAsync(fileName);
+        });
 }

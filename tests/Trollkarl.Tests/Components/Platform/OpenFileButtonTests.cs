@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Components.Forms;
+using Microsoft.Extensions.DependencyInjection;
 using Trollkarl.Components.Platform;
+using Trollkarl.Components.Platform.Services;
 using Trollkarl.Components.Platform.Types;
 
 namespace Trollkarl.Tests.Components.Platform;
@@ -39,6 +41,19 @@ internal sealed class OpenFileButtonTests
     }
 
     [Test]
+    public void ChoosingFileOpensItAsBusyWork()
+    {
+        using BunitContext context = new();
+        var button = RenderOpenFileButton(context, _ => Task.CompletedTask);
+        var isBusy = false;
+        using var subscription = context.Services.GetRequiredService<Busy>().Runs.Subscribe(_ => isBusy = true);
+
+        button.FindComponent<InputFile>().UploadFiles(InputFileContent.CreateFromText("{}", "mill.vson"));
+
+        Assert.That(isBusy, Is.True);
+    }
+
+    [Test]
     public void PickerOffersAcceptedFileTypes()
     {
         using BunitContext context = new();
@@ -51,6 +66,7 @@ internal sealed class OpenFileButtonTests
     private static IRenderedComponent<OpenFileButton> RenderOpenFileButton(BunitContext context, Func<OpenedFile, Task> onOpen)
     {
         context.JSInterop.Mode = JSRuntimeMode.Loose;
+        context.Services.AddPlatformServices();
         return context.Render<OpenFileButton>(parameters => parameters
             .Add(button => button.Label, "Load")
             .Add(button => button.Accept, ".vson")

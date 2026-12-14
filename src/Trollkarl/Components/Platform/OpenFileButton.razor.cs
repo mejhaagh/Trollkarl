@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
+using Trollkarl.Components.Platform.Services;
 using Trollkarl.Components.Platform.Types;
 
 namespace Trollkarl.Components.Platform;
@@ -7,7 +8,7 @@ namespace Trollkarl.Components.Platform;
 /// <summary>
 /// A button that lets the user pick a file. The file input itself is hidden; clicking the label opens it.
 /// </summary>
-public sealed partial class OpenFileButton
+public sealed partial class OpenFileButton(Busy busy)
 {
     [Parameter, EditorRequired]
     public string Label { get; set; } = string.Empty;
@@ -21,9 +22,10 @@ public sealed partial class OpenFileButton
     [Parameter]
     public EventCallback<OpenedFile> OnOpen { get; set; }
 
-    private async Task Open(InputFileChangeEventArgs change)
-    {
-        await using var content = change.File.OpenReadStream();
-        await OnOpen.InvokeAsync(new OpenedFile(change.File.Name, content));
-    }
+    private Task Open(InputFileChangeEventArgs change)
+        => busy.Run(async () =>
+        {
+            await using var content = change.File.OpenReadStream();
+            await OnOpen.InvokeAsync(new OpenedFile(change.File.Name, content));
+        });
 }
