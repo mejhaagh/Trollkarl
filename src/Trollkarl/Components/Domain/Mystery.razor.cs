@@ -1,6 +1,6 @@
 namespace Trollkarl.Components.Domain;
 
-public partial class Mystery
+public sealed partial class Mystery
 {
     private Task SetTitle(string value)
         => Change(Value with

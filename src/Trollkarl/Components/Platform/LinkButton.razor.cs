@@ -4,7 +4,7 @@ using Trollkarl.Components.Platform.Types;
 
 namespace Trollkarl.Components.Platform;
 
-public partial class LinkButton
+public sealed partial class LinkButton
 {
     [Parameter, EditorRequired]
     public AnchorId Id { get; set; }
@@ -19,12 +19,12 @@ public partial class LinkButton
     public EventCallback OnClick { get; set; }
 
     private CssClass CssClass => State == LinkState.Linked
-            ? CssClass.LinkButton.With(CssClass.Linked)
-            : CssClass.LinkButton;
+        ? CssClass.LinkButton.With(CssClass.Linked)
+        : CssClass.LinkButton;
 
     private string AriaPressed => State == LinkState.Selected
-            ? "true"
-            : "false";
+        ? "true"
+        : "false";
 }
 
 internal static class LinkButtonCssClasses

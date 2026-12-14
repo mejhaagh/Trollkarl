@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Components;
 
 namespace Trollkarl.Components.Platform;
 
-public partial class TextField
+public sealed partial class TextField
 {
     [Parameter, EditorRequired]
     public string Id { get; set; } = string.Empty;

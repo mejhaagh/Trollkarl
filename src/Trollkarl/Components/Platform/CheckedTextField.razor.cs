@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Components;
 
 namespace Trollkarl.Components.Platform;
 
-public partial class CheckedTextField
+public sealed partial class CheckedTextField
 {
     [Parameter, EditorRequired]
     public string Label { get; set; } = string.Empty;

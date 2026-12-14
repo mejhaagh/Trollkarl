@@ -9,7 +9,7 @@ using static Trollkarl.Components.Platform.Types.LinkState;
 
 namespace Trollkarl.Components.Domain;
 
-public partial class CluesAndSecrets(Clicks clicks) : IDisposable
+public sealed partial class CluesAndSecrets(Clicks clicks) : IDisposable
 {
     private ClueOrSecretSelection _selection = new NoSelection();
     private IDisposable _deselections = Disposable.Empty;

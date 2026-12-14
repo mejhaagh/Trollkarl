@@ -6,7 +6,7 @@ using Trollkarl.Model.Storage;
 namespace Trollkarl.Pages;
 
 [UsedImplicitly]
-public partial class Home(IDocumentSerializer serializer)
+public sealed partial class Home(IDocumentSerializer serializer)
 {
     private Document _document = Document.Empty;
     private string? _lastFileName;
