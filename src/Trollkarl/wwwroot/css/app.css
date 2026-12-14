@@ -81,6 +81,11 @@ body {
     color: var(--text);
 }
 
+.field-label {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
 button,
 .button {
     font: inherit;
