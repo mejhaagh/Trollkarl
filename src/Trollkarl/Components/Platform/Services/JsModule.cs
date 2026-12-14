@@ -4,6 +4,9 @@ using System.Reactive;
 using System.Reactive.Disposables;
 using System.Reactive.Linq;
 
+// Every interop call goes through Call, whose try/catch the analyzer cannot see inside the lambdas.
+#pragma warning disable BL0016
+
 namespace Trollkarl.Components.Platform.Services;
 
 /// <summary>
@@ -22,7 +25,7 @@ internal sealed class JsModule(string path, Task<IJSObjectReference> module, ILo
     /// </summary>
     public Task<T> InvokeAsync<[DynamicallyAccessedMembers(JsonSerialized)] T>(
         string identifier, params object?[] arguments)
-        => Logged(identifier, async () => await (await module).InvokeAsync<T>(identifier, arguments));
+        => Call(module, identifier, callee => callee.InvokeAsync<T>(identifier, arguments));
 
     /// <summary>
     /// Calls a function the module exports that returns nothing.
@@ -43,10 +46,10 @@ internal sealed class JsModule(string path, Task<IJSObjectReference> module, ILo
             return Disposable.Create(() => _ = Disconnect(watcher));
         });
 
-    private Task InvokeVoid(Task<IJSObjectReference> target, string identifier, object?[] arguments)
-        => Logged(identifier, async () =>
+    private Task<Unit> InvokeVoid(Task<IJSObjectReference> target, string identifier, object?[] arguments)
+        => Call(target, identifier, async callee =>
         {
-            await (await target).InvokeVoidAsync(identifier, arguments);
+            await callee.InvokeVoidAsync(identifier, arguments);
             return Unit.Default;
         });
 
@@ -56,11 +59,12 @@ internal sealed class JsModule(string path, Task<IJSObjectReference> module, ILo
         await watcher.DisposeAsync();
     }
 
-    private async Task<T> Logged<T>(string identifier, Func<Task<T>> call)
+    private async Task<T> Call<T>(Task<IJSObjectReference> target, string identifier,
+        Func<IJSObjectReference, ValueTask<T>> call)
     {
         try
         {
-            return await call();
+            return await call(await target);
         }
         catch (Exception exception)
         {

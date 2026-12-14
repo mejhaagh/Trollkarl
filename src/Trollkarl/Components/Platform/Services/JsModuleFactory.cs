@@ -13,7 +13,7 @@ public sealed class JsModuleFactory(IJSRuntime jsRuntime, ILogger<JsModuleFactor
     internal JsModule Create(string modulePath)
         => new(modulePath, Import(modulePath), logger);
 
-#pragma warning disable BL0016 // guarded by the try/catch in JsModule.Logged, which awaits the import
+#pragma warning disable BL0016 // guarded by the try/catch in JsModule.Call, which awaits the import
     private Task<IJSObjectReference> Import(string modulePath)
         => jsRuntime
             .InvokeAsync<IJSObjectReference>("import", modulePath)
