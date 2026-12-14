@@ -5,7 +5,11 @@
 }
 
 .document-header {
-    margin-top: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 1rem 0 0.5rem;
+    background: var(--background);
 }
 
 .mystery {
