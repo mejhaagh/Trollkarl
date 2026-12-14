@@ -3,7 +3,7 @@ namespace Trollkarl.Model.Storage;
 /// <summary>
 /// The outcome of loading a document: the document, or the reason it could not be loaded.
 /// </summary>
-public union LoadResult(Loaded, Failed);
+public readonly union LoadResult(Loaded, Failed);
 
 public sealed record Loaded(Document Document);
 
