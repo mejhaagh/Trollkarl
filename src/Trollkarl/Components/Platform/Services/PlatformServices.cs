@@ -15,6 +15,7 @@ internal static class PlatformServices
                 .AddSingleton<Tracker>()
                 .AddSingleton<Clicks>()
                 .AddSingleton<Overlays>()
+                .AddSingleton<Busy>()
                 .AddSingleton<Downloads>();
     }
 }
