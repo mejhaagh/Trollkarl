@@ -55,11 +55,11 @@ public sealed class DocumentSerializer : IDocumentSerializer
         {
             (nameof(CluesAndSecrets.Clues), var clues) => cluesAndSecrets with
             {
-                Clues = ReadItems(clues, _storageContext.Clue)
+                Clues = ReadEntries(clues, _storageContext.Clue)
             },
             (nameof(CluesAndSecrets.Secrets), var secrets) => cluesAndSecrets with
             {
-                Secrets = ReadItems(secrets, _storageContext.Secret)
+                Secrets = ReadEntries(secrets, _storageContext.Secret)
             },
             (nameof(CluesAndSecrets.Links), var links) => cluesAndSecrets with
             {

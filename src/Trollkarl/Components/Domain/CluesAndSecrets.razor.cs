@@ -29,23 +29,17 @@ public partial class CluesAndSecrets(Clicks clicks) : IDisposable
                 .Subscribe(_ => ClearSelection());
     }
 
-    private static string ClueLabel(int index)
-        => $"Clue {index + 1}";
+    private static string ClueLabel(int position)
+        => $"Clue {position + 1}";
 
-    private static string SecretLabel(int index)
-        => $"Secret {index + 1}";
+    private static string SecretLabel(int position)
+        => $"Secret {position + 1}";
 
-    private static string ClueLinkLabel(int index)
-        => $"Link clue {index + 1}";
+    private static string ClueLinkLabel(int position)
+        => $"Link clue {position + 1}";
 
-    private static string SecretLinkLabel(int index)
-        => $"Link secret {index + 1}";
-
-    private static AnchorId ClueAnchor(int index)
-        => new Id<Clue>(index).ToAnchorId();
-
-    private static AnchorId SecretAnchor(int index)
-        => new Id<Secret>(index).ToAnchorId();
+    private static string SecretLinkLabel(int position)
+        => $"Link secret {position + 1}";
 
     private CssClass LinkClass(Link link)
         => (IsSelected: link.Contains(_selection), IsCentral: Value.IsCentral(link)) switch
@@ -56,10 +50,8 @@ public partial class CluesAndSecrets(Clicks clicks) : IDisposable
             (IsSelected: false, IsCentral: false) => CssClass.Faint
         };
 
-    private LinkState ClueLinkState(int index)
-    {
-        Id<Clue> clueId = new(index);
-        return _selection switch
+    private LinkState ClueLinkState(Id<Clue> clueId)
+        => _selection switch
         {
             _ when _selection.Selects(clueId)
                 => Selected,
@@ -67,12 +59,9 @@ public partial class CluesAndSecrets(Clicks clicks) : IDisposable
                 => Linked,
             _ => Idle
         };
-    }
 
-    private LinkState SecretLinkState(int index)
-    {
-        Id<Secret> secretId = new(index);
-        return _selection switch
+    private LinkState SecretLinkState(Id<Secret> secretId)
+        => _selection switch
         {
             _ when _selection.Selects(secretId)
                 => Selected,
@@ -80,11 +69,9 @@ public partial class CluesAndSecrets(Clicks clicks) : IDisposable
                 => Linked,
             _ => Idle
         };
-    }
 
-    private Task ClickClueLink(int index)
+    private Task ClickClueLink(Id<Clue> clueId)
     {
-        Id<Clue> clueId = new(index);
         if (_selection is SecretSelection selection)
             return ToggleLink(clueId, selection.SecretId);
 
@@ -92,9 +79,8 @@ public partial class CluesAndSecrets(Clicks clicks) : IDisposable
         return Task.CompletedTask;
     }
 
-    private Task ClickSecretLink(int index)
+    private Task ClickSecretLink(Id<Secret> secretId)
     {
-        Id<Secret> secretId = new(index);
         if (_selection is ClueSelection selection)
             return ToggleLink(selection.ClueId, secretId);
 
@@ -108,26 +94,26 @@ public partial class CluesAndSecrets(Clicks clicks) : IDisposable
         StateHasChanged();
     }
 
-    private Task SetClueText(int index, string text)
-        => UpdateClue(index, clue => clue with
+    private Task SetClueText(Id<Clue> clueId, string text)
+        => UpdateClue(clueId, clue => clue with
         {
             Text = text
         });
 
-    private Task SetSecretText(int index, string text)
-        => UpdateSecret(index, secret => secret with
+    private Task SetSecretText(Id<Secret> secretId, string text)
+        => UpdateSecret(secretId, secret => secret with
         {
             Text = text
         });
 
-    private Task SetClueCentral(int index, bool isCentral)
-        => UpdateClue(index, clue => clue with
+    private Task SetClueCentral(Id<Clue> clueId, bool isCentral)
+        => UpdateClue(clueId, clue => clue with
         {
             IsCentral = isCentral
         });
 
-    private Task SetSecretCentral(int index, bool isCentral)
-        => UpdateSecret(index, secret => secret with
+    private Task SetSecretCentral(Id<Secret> secretId, bool isCentral)
+        => UpdateSecret(secretId, secret => secret with
         {
             IsCentral = isCentral
         });
@@ -137,15 +123,15 @@ public partial class CluesAndSecrets(Clicks clicks) : IDisposable
             ? Value.RemoveLink(clueId, secretId)
             : Value.AddLink(clueId, secretId));
 
-    private Task UpdateClue(int index, Func<Clue, Clue> update)
+    private Task UpdateClue(Id<Clue> clueId, Func<Clue, Clue> update)
         => Change(Value with
         {
-            Clues = Value.Clues.SetItem(index, update(Value.Clues[index]))
+            Clues = Value.Clues.SetItem(clueId, update(Value.Clues[clueId]))
         });
 
-    private Task UpdateSecret(int index, Func<Secret, Secret> update)
+    private Task UpdateSecret(Id<Secret> secretId, Func<Secret, Secret> update)
         => Change(Value with
         {
-            Secrets = Value.Secrets.SetItem(index, update(Value.Secrets[index]))
+            Secrets = Value.Secrets.SetItem(secretId, update(Value.Secrets[secretId]))
         });
 }

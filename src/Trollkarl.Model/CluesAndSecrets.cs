@@ -2,12 +2,18 @@ using System.Collections.Immutable;
 
 namespace Trollkarl.Model;
 
-public sealed record CluesAndSecrets(ImmutableList<Clue> Clues, ImmutableList<Secret> Secrets, ImmutableHashSet<Link> Links)
+public sealed record CluesAndSecrets(
+    ImmutableDictionary<Id<Clue>, Clue> Clues,
+    ImmutableDictionary<Id<Secret>, Secret> Secrets,
+    ImmutableHashSet<Link> Links)
 {
-    public static CluesAndSecrets Empty { get; } = new(
-        [.. Enumerable.Repeat(Clue.Empty, 10)],
-        [.. Enumerable.Repeat(Secret.Empty, 10)],
-        []);
+    public static CluesAndSecrets Empty { get; } = new(EmptyEntries<Clue>(), EmptyEntries<Secret>(), []);
+
+    private static ImmutableDictionary<Id<T>, T> EmptyEntries<T>()
+        where T : IFillable<T>
+        => Enumerable
+            .Range(0, 10)
+            .ToImmutableDictionary(number => new Id<T>(number), _ => T.Empty);
 }
 
 public static class CluesAndSecretsExtensions
@@ -18,8 +24,8 @@ public static class CluesAndSecretsExtensions
             => cluesAndSecrets.Links.Contains(new Link(clueId, secretId));
 
         public bool IsCentral(Link link)
-            => cluesAndSecrets.Clues[link.ClueId.Index].IsCentral
-                && cluesAndSecrets.Secrets[link.SecretId.Index].IsCentral;
+            => cluesAndSecrets.Clues[link.ClueId].IsCentral
+                && cluesAndSecrets.Secrets[link.SecretId].IsCentral;
 
         public CluesAndSecrets AddLink(Id<Clue> clueId, Id<Secret> secretId)
             => cluesAndSecrets with
@@ -39,11 +45,12 @@ public static class CluesAndSecretsExtensions
         public CluesAndSecrets WhereLinksValid()
             => cluesAndSecrets with
             {
-                Links = [.. cluesAndSecrets.Links.Where(link
-                    => Exists(cluesAndSecrets.Clues, link.ClueId) && Exists(cluesAndSecrets.Secrets, link.SecretId))]
+                Links =
+                [
+                    .. cluesAndSecrets.Links.Where(link
+                        => cluesAndSecrets.Clues.ContainsKey(link.ClueId)
+                        && cluesAndSecrets.Secrets.ContainsKey(link.SecretId))
+                ]
             };
     }
-
-    private static bool Exists<T>(ImmutableList<T> entries, Id<T> id)
-        => id.Index >= 0 && id.Index < entries.Count;
 }

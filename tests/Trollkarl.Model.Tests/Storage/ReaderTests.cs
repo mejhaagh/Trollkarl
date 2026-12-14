@@ -48,6 +48,36 @@ internal sealed class ReaderTests
         Assert.That(() => Reader.ReadItems(items, StorageContext.Default.Clue), Throws.InstanceOf<JsonException>());
     }
 
+    [Test]
+    public void ReadingEntriesReadsEachEntryOntoEmptyValueUnderItsId()
+    {
+        var entries = JsonNode.Parse("""{ "3": { "IsCentral": true }, "7": { "Text": "A torn net" } }""");
+
+        var read = Reader.ReadEntries(entries, StorageContext.Default.Clue);
+
+        Assert.That(read, Is.EqualTo(new Dictionary<Id<Clue>, Clue>
+        {
+            [new Id<Clue>(3)] = Clue.Empty with { IsCentral = true },
+            [new Id<Clue>(7)] = Clue.Empty with { Text = "A torn net" },
+        }));
+    }
+
+    [Test]
+    public void ReadingEntriesFromNonObjectThrows()
+    {
+        var entries = JsonNode.Parse("""[ { "Text": "A torn net" } ]""");
+
+        Assert.That(() => Reader.ReadEntries(entries, StorageContext.Default.Clue), Throws.InstanceOf<JsonException>());
+    }
+
+    [Test]
+    public void ReadingEntryUnderKeyThatIsNotIdThrows()
+    {
+        var entries = JsonNode.Parse("""{ "first": { "Text": "A torn net" } }""");
+
+        Assert.That(() => Reader.ReadEntries(entries, StorageContext.Default.Clue), Throws.InstanceOf<JsonException>());
+    }
+
     private static Mystery Read(string json)
         => Reader.ReadItem(JsonNode.Parse(json), StorageContext.Default.Mystery);
 }

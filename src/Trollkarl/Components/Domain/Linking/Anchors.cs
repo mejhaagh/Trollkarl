@@ -12,13 +12,13 @@ internal static class Anchors
     extension(Id<Clue> clueId)
     {
         public AnchorId ToAnchorId()
-            => new($"clue-link-{clueId.Index}");
+            => new($"clue-link-{clueId.Value}");
     }
 
     extension(Id<Secret> secretId)
     {
         public AnchorId ToAnchorId()
-            => new($"secret-link-{secretId.Index}");
+            => new($"secret-link-{secretId.Value}");
     }
 
     extension(Link link)

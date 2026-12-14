@@ -46,7 +46,7 @@ internal sealed class CluesAndSecretsTests
 
         fixture.ClickClueLink(3);
 
-        Assert.That(fixture.Value.IsLinked(new Id<Clue>(3), new Id<Secret>(0)), Is.True);
+        Assert.That(fixture.Value.IsLinked(fixture.ClueIdAt(3), fixture.SecretIdAt(0)), Is.True);
     }
 
     [Test]
@@ -57,7 +57,7 @@ internal sealed class CluesAndSecretsTests
 
         fixture.ClickSecretLink(0);
 
-        Assert.That(fixture.Value.IsLinked(new Id<Clue>(3), new Id<Secret>(0)), Is.True);
+        Assert.That(fixture.Value.IsLinked(fixture.ClueIdAt(3), fixture.SecretIdAt(0)), Is.True);
     }
 
     [Test]
@@ -69,7 +69,7 @@ internal sealed class CluesAndSecretsTests
 
         fixture.ClickClueLink(3);
 
-        Assert.That(fixture.Value.IsLinked(new Id<Clue>(3), new Id<Secret>(0)), Is.False);
+        Assert.That(fixture.Value.IsLinked(fixture.ClueIdAt(3), fixture.SecretIdAt(0)), Is.False);
     }
 
     [Test]

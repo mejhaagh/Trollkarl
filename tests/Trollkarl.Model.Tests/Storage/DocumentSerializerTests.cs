@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Text;
 using Trollkarl.Model.Storage;
 
@@ -12,8 +13,11 @@ internal sealed class DocumentSerializerTests
         var document = new Document(
             new Mystery("The Drowned Mill", "A miller vanished.", "A letter from the mayor.", "Murder"),
             new CluesAndSecrets(
-                [new Clue("Wet footprints", true), new Clue("A torn net", false)],
-                [new Secret("The miller lives", true)],
+                ImmutableDictionary<Id<Clue>, Clue>.Empty
+                    .Add(new Id<Clue>(0), new Clue("Wet footprints", true))
+                    .Add(new Id<Clue>(1), new Clue("A torn net", false)),
+                ImmutableDictionary<Id<Secret>, Secret>.Empty
+                    .Add(new Id<Secret>(0), new Secret("The miller lives", true)),
                 [new Link(new Id<Clue>(0), new Id<Secret>(0))]));
         using var file = new MemoryStream();
 
@@ -45,13 +49,16 @@ internal sealed class DocumentSerializerTests
     }
 
     [Test]
-    public async Task LoadingListReplacesEmptyList()
+    public async Task LoadingEntriesReplacesEmptyEntries()
     {
         var serializer = CreateSerializer();
 
-        var loaded = DocumentOf(await Load(serializer, """{ "CluesAndSecrets": { "Clues": [ { "Text": "Wet footprints", "IsCentral": true } ] } }"""));
+        var loaded = DocumentOf(await Load(serializer, """{ "CluesAndSecrets": { "Clues": { "4": { "Text": "Wet footprints", "IsCentral": true } } } }"""));
 
-        Assert.That(loaded.CluesAndSecrets.Clues, Is.EqualTo([new Clue("Wet footprints", true)]));
+        Assert.That(loaded.CluesAndSecrets.Clues, Is.EqualTo(new Dictionary<Id<Clue>, Clue>
+        {
+            [new Id<Clue>(4)] = new Clue("Wet footprints", true),
+        }));
     }
 
     [Test]
@@ -61,8 +68,8 @@ internal sealed class DocumentSerializerTests
         const string json = """
             {
                 "CluesAndSecrets": {
-                    "Links": [ { "ClueId": { "Index": 1 }, "SecretId": { "Index": 0 } } ],
-                    "Clues": [ { "Text": "Wet footprints" } ]
+                    "Links": [ { "ClueId": 1, "SecretId": 0 } ],
+                    "Clues": { "0": { "Text": "Wet footprints" } }
                 }
             }
             """;
@@ -103,11 +110,11 @@ internal sealed class DocumentSerializerTests
     }
 
     [Test]
-    public async Task LoadingListThatIsNotListFails()
+    public async Task LoadingEntriesThatAreNotObjectFails()
     {
         var serializer = CreateSerializer();
 
-        var result = await Load(serializer, """{ "CluesAndSecrets": { "Clues": { "Text": "Wet footprints" } } }""");
+        var result = await Load(serializer, """{ "CluesAndSecrets": { "Clues": [ { "Text": "Wet footprints" } ] } }""");
 
         Assert.That(IsFailed(result), Is.True);
     }

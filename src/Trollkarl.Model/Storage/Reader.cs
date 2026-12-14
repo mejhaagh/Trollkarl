@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization.Metadata;
@@ -25,6 +26,17 @@ internal static class Reader
             _ => throw new JsonException("Items must be a JSON list."),
         };
 
+    /// <exception cref="JsonException">The entries are not a JSON object keyed by id.</exception>
+    public static ImmutableDictionary<Id<T>, T> ReadEntries<T>(JsonNode? entries, JsonTypeInfo<T> typeInfo)
+        where T : IFillable<T>
+        => entries switch
+        {
+            JsonObject entriesById => entriesById.ToImmutableDictionary(
+                entry => ReadId<T>(entry.Key),
+                entry => ReadItem(entry.Value, typeInfo)),
+            _ => throw new JsonException("Entries must be a JSON object."),
+        };
+
     private static JsonNode? Merge(JsonNode? empty, JsonNode? loaded)
         => (empty, loaded) switch
         {
@@ -33,4 +45,9 @@ internal static class Reader
                 => KeyValuePair.Create(property.Key, Merge(property.Value, loadedObject[property.Key])))),
             _ => loaded.DeepClone(),
         };
+
+    private static Id<T> ReadId<T>(string key)
+        => int.TryParse(key, NumberStyles.None, CultureInfo.InvariantCulture, out var value)
+            ? new Id<T>(value)
+            : throw new JsonException($"'{key}' is not an id.");
 }

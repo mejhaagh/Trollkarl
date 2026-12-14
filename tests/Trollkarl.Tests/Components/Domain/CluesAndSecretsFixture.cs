@@ -68,6 +68,12 @@ internal sealed class CluesAndSecretsFixture : IDisposable
     public IElement SecretLink(int index)
         => _component.Find($"button[aria-label='Link secret {index + 1}']");
 
+    public Model.Id<Model.Clue> ClueIdAt(int index)
+        => Value.Clues.Keys.ElementAt(index);
+
+    public Model.Id<Model.Secret> SecretIdAt(int index)
+        => Value.Secrets.Keys.ElementAt(index);
+
     public void Dispose()
         => _context.Dispose();
 
