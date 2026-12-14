@@ -40,7 +40,7 @@
 
     .loading-progress circle {
         fill: none;
-        stroke: #e0e0e0;
+        stroke: var(--progress-track);
         stroke-width: 0.6rem;
         transform-origin: 50% 50%;
         transform: rotate(-90deg);
@@ -71,6 +71,7 @@
     --border: #bbb;
     --accent: #1b6ec2;
     --accent-light: #e3eefa;
+    --progress-track: #e0e0e0;
 }
 
 body {
