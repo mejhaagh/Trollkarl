@@ -1,8 +1,12 @@
 <div class="checked-text-field">
+
+    @* text *@
     <input aria-label="@Label"
            @bind:get="Text"
            @bind:set="OnTextInput"
            @bind:event="oninput"/>
+
+    @* check box *@
     <label>
         <input type="checkbox"
                @bind:get="IsChecked"

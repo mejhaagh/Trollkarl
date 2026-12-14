@@ -8,7 +8,11 @@
     @* document actions *@
     <header class="document-header">
         <Toolbar Label="Document">
+
+            @* load *@
             <OpenFileButton Label="Load" Accept="@Names.FileExtension" OnOpen="Load"/>
+
+            @* save *@
             <SaveFileButton Label="Save"
                             Title="Save mystery"
                             Extension="@Names.FileExtension"
@@ -20,9 +24,12 @@
 
     @* document *@
     <main class="mystery">
+
+        @* mystery *@
         <Mystery @bind-Value:get="_document.Mystery"
                  @bind-Value:set="SetMystery"/>
 
+        @* clues and secrets *@
         <CluesAndSecrets @bind-Value:get="_document.CluesAndSecrets"
                          @bind-Value:set="SetCluesAndSecrets"/>
     </main>

@@ -1,22 +1,26 @@
 @inherits ValueComponent<Model.Mystery>
 
+@* title field *@
 <TextField Id="title"
            Label="Title"
            @bind-Value:get="Value.Title"
-           @bind-Value:set="SetTitle" />
+           @bind-Value:set="SetTitle"/>
 
+@* description field *@
 <TextField Id="description"
            Label="Description"
            Rows="8"
            @bind-Value:get="Value.Description"
-           @bind-Value:set="SetDescription" />
+           @bind-Value:set="SetDescription"/>
 
+@* misdeed field *@
 <TextField Id="misdeed"
            Label="Misdeed"
            @bind-Value:get="Value.Misdeed"
-           @bind-Value:set="SetMisdeed" />
+           @bind-Value:set="SetMisdeed"/>
 
+@* invitation field *@
 <TextField Id="invitation"
            Label="Invitation"
            @bind-Value:get="Value.Invitation"
-           @bind-Value:set="SetInvitation" />
+           @bind-Value:set="SetInvitation"/>
