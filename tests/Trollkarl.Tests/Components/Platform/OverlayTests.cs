@@ -37,8 +37,7 @@ internal sealed class OverlayTests
 
         var overlay = RenderOverlay(context);
 
-        var titleId = overlay.Find("dialog").GetAttribute("aria-labelledby");
-        Assert.That(overlay.Find($"#{titleId}").TextContent, Is.EqualTo("Save mystery"));
+        Assert.That(overlay.Find("dialog").GetAttribute("aria-label"), Is.EqualTo("Save mystery"));
     }
 
     private static BunitJSModuleInterop SetUpOverlays(BunitContext context)

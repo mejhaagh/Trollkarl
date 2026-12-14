@@ -8,7 +8,6 @@ namespace Trollkarl.Components.Platform;
 /// </summary>
 public sealed partial class Overlay(Overlays overlays)
 {
-    private readonly string _titleId = $"overlay-title-{Guid.NewGuid():N}";
     private ElementReference _dialog;
 
     [Parameter, EditorRequired]

@@ -1,7 +1,8 @@
 <dialog @ref="_dialog"
         class="overlay"
-        aria-labelledby="@_titleId">
+        aria-label="@Title">
 
-    <h2 id="@_titleId">@Title</h2>
-    @ChildContent
+    <Panel Title="@Title">
+        @ChildContent
+    </Panel>
 </dialog>
