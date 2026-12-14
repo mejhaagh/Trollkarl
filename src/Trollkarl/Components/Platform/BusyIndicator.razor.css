@@ -1,0 +1,25 @@
+.busy-indicator {
+    align-self: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    visibility: hidden;
+}
+
+.busy-indicator.busy {
+    visibility: visible;
+}
+
+circle {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 0.2rem;
+    stroke-dasharray: calc(3.141 * 25% * 0.8), 500%;
+    transform-origin: 50% 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
