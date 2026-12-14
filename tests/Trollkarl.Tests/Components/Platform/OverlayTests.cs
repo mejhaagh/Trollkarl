@@ -44,8 +44,8 @@ internal sealed class OverlayTests
     private static BunitJSModuleInterop SetUpOverlays(BunitContext context)
     {
         var overlays = context.JSInterop.SetupModule("./js/overlays.js");
-        overlays.SetupVoid("show");
-        overlays.SetupVoid("close");
+        overlays.SetupVoid("show", _ => true).SetVoidResult();
+        overlays.SetupVoid("close", _ => true).SetVoidResult();
         context.Services.AddPlatformServices();
         return overlays;
     }
