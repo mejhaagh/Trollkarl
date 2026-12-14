@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Components;
 namespace Trollkarl.Components.Platform;
 
 /// <summary>
-/// A row of actions, such as buttons, aligned to the end of the line.
+/// A group of actions, such as buttons.
 /// </summary>
 public sealed partial class Toolbar
 {
