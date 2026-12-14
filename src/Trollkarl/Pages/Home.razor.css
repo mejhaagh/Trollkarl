@@ -12,6 +12,17 @@
     background: var(--background);
 }
 
+.document-header::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 0.5rem;
+    background: linear-gradient(var(--background), transparent);
+    pointer-events: none;
+}
+
 .mystery {
     display: flex;
     flex-direction: column;
