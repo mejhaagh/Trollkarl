@@ -1,0 +1,14 @@
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    background: var(--surface);
+}
+
+h2 {
+    font-size: 1.1rem;
+    margin: 0;
+}
