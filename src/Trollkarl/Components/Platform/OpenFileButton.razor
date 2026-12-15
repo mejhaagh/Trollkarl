@@ -1,4 +1,13 @@
-<label class="open-file-button button">
+<label class="open-file-button button"
+       @onclick="ConfirmOpening"
+       @onclick:preventDefault="IsConfirmationRequired">
+
     @Label
-    <InputFile accept="@Accept" OnChange="Open"/>
+    <InputFile @ref="_input" accept="@Accept" OnChange="Open"/>
 </label>
+
+@* asks to confirm before the picker opens *@
+<ConfirmationOverlay @ref="_confirmation"
+                     Title="@ConfirmationTitle"
+                     Message="@ConfirmationMessage"
+                     OnConfirm="ShowPicker"/>

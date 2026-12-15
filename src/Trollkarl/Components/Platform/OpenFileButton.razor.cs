@@ -6,10 +6,14 @@ using Trollkarl.Components.Platform.Types;
 namespace Trollkarl.Components.Platform;
 
 /// <summary>
-/// A button that lets the user pick a file. The file input itself is hidden; clicking the label opens it.
+/// A button that lets the user pick a file. The file input itself is hidden; clicking the label opens it. When
+/// confirmation is required, the user confirms first and the picker opens after that.
 /// </summary>
-public sealed partial class OpenFileButton(Busy busy)
+public sealed partial class OpenFileButton(FilePickers filePickers, Busy busy)
 {
+    private InputFile _input = null!;
+    private ConfirmationOverlay _confirmation = null!;
+
     [Parameter, EditorRequired]
     public string Label { get; set; } = string.Empty;
 
@@ -20,7 +24,24 @@ public sealed partial class OpenFileButton(Busy busy)
     public string Accept { get; set; } = string.Empty;
 
     [Parameter]
+    public bool IsConfirmationRequired { get; set; }
+
+    [Parameter]
+    public string ConfirmationTitle { get; set; } = string.Empty;
+
+    [Parameter]
+    public string ConfirmationMessage { get; set; } = string.Empty;
+
+    [Parameter]
     public EventCallback<OpenedFile> OnOpen { get; set; }
+
+    private Task ConfirmOpening()
+        => IsConfirmationRequired
+            ? _confirmation.Open()
+            : Task.CompletedTask;
+
+    private Task ShowPicker()
+        => filePickers.Show(_input.Element!.Value);
 
     private Task Open(InputFileChangeEventArgs change)
         => busy.Run(async () =>

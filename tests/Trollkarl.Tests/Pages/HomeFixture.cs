@@ -48,10 +48,10 @@ internal sealed class HomeFixture : IDisposable
         => _home.Find("#file-name").Input(fileName);
 
     public void ClickSave()
-        => _home.Find("nav.toolbar button").Click();
+        => _home.Find("nav.toolbar > button").Click();
 
     public void ConfirmSaving()
-        => _home.Find("dialog form").Submit();
+        => _home.Find("dialog[aria-label='Save mystery'] form").Submit();
 
     public void Dispose()
         => _context.Dispose();

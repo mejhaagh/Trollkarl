@@ -63,13 +63,54 @@ internal sealed class OpenFileButtonTests
         Assert.That(button.Find("input[type='file']").GetAttribute("accept"), Is.EqualTo(".vson"));
     }
 
-    private static IRenderedComponent<OpenFileButton> RenderOpenFileButton(BunitContext context, Func<OpenedFile, Task> onOpen)
+    [Test]
+    public void ClickingAsksForConfirmationWhenRequired()
+    {
+        using BunitContext context = new();
+        var overlays = context.JSInterop.SetupModule("./js/overlays.js");
+        var button = RenderOpenFileButton(context, _ => Task.CompletedTask, isConfirmationRequired: true);
+
+        button.Find("label").Click();
+
+        Assert.That(overlays.Invocations["show"], Has.Count.EqualTo(1));
+    }
+
+    [Test]
+    public void ClickingDoesNotAskForConfirmationWhenNotRequired()
+    {
+        using BunitContext context = new();
+        var overlays = context.JSInterop.SetupModule("./js/overlays.js");
+        var button = RenderOpenFileButton(context, _ => Task.CompletedTask);
+
+        button.Find("label").Click();
+
+        Assert.That(overlays.Invocations["show"], Is.Empty);
+    }
+
+    [Test]
+    public void ConfirmingShowsPicker()
+    {
+        using BunitContext context = new();
+        var filePickers = context.JSInterop.SetupModule("./js/file-pickers.js");
+        var button = RenderOpenFileButton(context, _ => Task.CompletedTask, isConfirmationRequired: true);
+        button.Find("label").Click();
+
+        button.Find("dialog form").Submit();
+
+        Assert.That(filePickers.Invocations["show"], Has.Count.EqualTo(1));
+    }
+
+    private static IRenderedComponent<OpenFileButton> RenderOpenFileButton(BunitContext context,
+        Func<OpenedFile, Task> onOpen, bool isConfirmationRequired = false)
     {
         context.JSInterop.Mode = JSRuntimeMode.Loose;
         context.Services.AddPlatformServices();
         return context.Render<OpenFileButton>(parameters => parameters
             .Add(button => button.Label, "Load")
             .Add(button => button.Accept, ".vson")
+            .Add(button => button.IsConfirmationRequired, isConfirmationRequired)
+            .Add(button => button.ConfirmationTitle, "Load mystery")
+            .Add(button => button.ConfirmationMessage, "Unsaved changes will be lost.")
             .Add(button => button.OnOpen, onOpen));
     }
 }

@@ -17,6 +17,7 @@ internal static class PlatformServices
                 .AddSingleton<Overlays>()
                 .AddSingleton<Busy>()
                 .AddSingleton<Downloads>()
+                .AddSingleton<FilePickers>()
                 .AddSingleton<LocalStorage>();
     }
 }
