@@ -1,31 +1,43 @@
-using Microsoft.Extensions.DependencyInjection;
-using Trollkarl.Components.Platform.Services;
 using Trollkarl.Model.Storage;
 using Trollkarl.Storage;
-using Trollkarl.Tests.Pages;
 
 namespace Trollkarl.Tests.Storage;
 
 internal sealed class AutosaveTests
 {
+    private const string DocumentKey = "trollkarl/document";
+    private const string FileNameKey = "trollkarl/file-name";
+
     [Test]
     public async Task RestoringUnreadableAutosaveGivesEmptyWorkingCopy()
     {
-        using BunitContext context = new();
-        context.JSInterop
-            .SetupModule("./js/local-storage.js")
-            .Setup<string?>("read", "trollkarl/document")
-            .SetResult("{}");
-        context.Services.AddPlatformServices();
-        context.Services.AddSingleton<IDocumentSerializer>(new StubDocumentSerializer
-        {
-            LoadResult = new Failed("The file is not a valid mystery.")
-        });
-        context.Services.AddSingleton<Autosave>();
-        var autosave = context.Services.GetRequiredService<Autosave>();
+        using var fixture = new AutosaveFixture();
+        fixture.Serializer.LoadResult = new Failed("The file is not a valid mystery.");
+        fixture.Keep(DocumentKey, "{}");
 
-        var restored = await autosave.Restore();
+        var restored = await fixture.Autosave.Restore();
 
         Assert.That(restored, Is.EqualTo(WorkingCopy.Empty));
+    }
+
+    [Test]
+    public async Task RestoringGivesAutosavedFileName()
+    {
+        using var fixture = new AutosaveFixture();
+        fixture.Keep(FileNameKey, "mill.vson");
+
+        var restored = await fixture.Autosave.Restore();
+
+        Assert.That(restored.FileName, Is.EqualTo((FileName)new KnownFileName("mill.vson")));
+    }
+
+    [Test]
+    public async Task StoringWritesFileName()
+    {
+        using var fixture = new AutosaveFixture();
+
+        await fixture.Autosave.Store(WorkingCopy.Empty with { FileName = new KnownFileName("mill.vson") });
+
+        Assert.That(fixture.WrittenTo(FileNameKey), Is.EqualTo(new[] { "mill.vson" }));
     }
 }
