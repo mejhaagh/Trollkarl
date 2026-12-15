@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.Extensions.DependencyInjection;
 using Trollkarl.Components.Platform.Services;
+using Trollkarl.Model;
 using Trollkarl.Model.Storage;
 using Trollkarl.Pages;
+using Trollkarl.Storage;
 using DomainComponents = Trollkarl.Components.Domain;
 
 namespace Trollkarl.Tests.Pages;
@@ -12,20 +14,30 @@ internal sealed class HomeFixture : IDisposable
     private readonly BunitContext _context = new();
     private readonly IRenderedComponent<Home> _home;
 
-    public HomeFixture()
+    private HomeFixture(Document autosaved)
     {
+        Autosave = new StubAutosave(autosaved);
         _context.JSInterop.Mode = JSRuntimeMode.Loose;
         _context.Services.AddPlatformServices();
         _context.Services.AddSingleton<IDocumentSerializer>(Serializer);
+        _context.Services.AddSingleton<IAutosave>(Autosave);
         _context.ComponentFactories.AddStub<DomainComponents.CluesAndSecrets>();
         _home = _context.Render<Home>();
     }
 
     public StubDocumentSerializer Serializer { get; } = new();
 
+    public StubAutosave Autosave { get; }
+
     public string? OfferedFileName => _home.Find("#file-name").GetAttribute("value");
 
     public string? Title => _home.Find("#title").GetAttribute("value");
+
+    public static HomeFixture WithoutAutosave()
+        => new(Document.Empty);
+
+    public static HomeFixture WithAutosave(Document autosaved)
+        => new(autosaved);
 
     public void LoadFile(string fileName)
         => _home.FindComponent<InputFile>().UploadFiles(InputFileContent.CreateFromText("{}", fileName));

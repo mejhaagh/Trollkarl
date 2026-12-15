@@ -8,7 +8,7 @@ internal sealed class HomeTests
     [Test]
     public void LoadingFileReplacesDocument()
     {
-        using var fixture = new HomeFixture();
+        using var fixture = HomeFixture.WithoutAutosave();
         fixture.Serializer.LoadResult = new Loaded(Document.Empty with
         {
             Mystery = Mystery.Empty with { Title = "The Drowned Mill" }
@@ -22,7 +22,7 @@ internal sealed class HomeTests
     [Test]
     public void LoadingFileThatFailsKeepsDocument()
     {
-        using var fixture = new HomeFixture();
+        using var fixture = HomeFixture.WithoutAutosave();
         fixture.Serializer.LoadResult = new Failed("The file is not a valid mystery.");
         fixture.TypeTitle("The Drowned Mill");
 
@@ -34,7 +34,7 @@ internal sealed class HomeTests
     [Test]
     public void SavingAfterLoadingOffersLoadedFileName()
     {
-        using var fixture = new HomeFixture();
+        using var fixture = HomeFixture.WithoutAutosave();
         fixture.LoadFile("mill.vson");
 
         fixture.ClickSave();
@@ -45,7 +45,7 @@ internal sealed class HomeTests
     [Test]
     public void SavingOffersTitleAsFileName()
     {
-        using var fixture = new HomeFixture();
+        using var fixture = HomeFixture.WithoutAutosave();
         fixture.TypeTitle("The Drowned Mill");
 
         fixture.ClickSave();
@@ -56,7 +56,7 @@ internal sealed class HomeTests
     [Test]
     public void SavingUntitledMysteryOffersUnnamedFileName()
     {
-        using var fixture = new HomeFixture();
+        using var fixture = HomeFixture.WithoutAutosave();
 
         fixture.ClickSave();
 
@@ -66,7 +66,7 @@ internal sealed class HomeTests
     [Test]
     public void SavingAgainOffersLastFileName()
     {
-        using var fixture = new HomeFixture();
+        using var fixture = HomeFixture.WithoutAutosave();
         fixture.ClickSave();
         fixture.TypeFileName("mill-draft");
         fixture.ConfirmSaving();
@@ -80,12 +80,47 @@ internal sealed class HomeTests
     [Test]
     public void SavingSerializesCurrentDocument()
     {
-        using var fixture = new HomeFixture();
+        using var fixture = HomeFixture.WithoutAutosave();
         fixture.TypeTitle("The Drowned Mill");
         fixture.ClickSave();
 
         fixture.ConfirmSaving();
 
         Assert.That(fixture.Serializer.SavedDocument?.Mystery.Title, Is.EqualTo("The Drowned Mill"));
+    }
+
+    [Test]
+    public void StartingRestoresAutosavedDocument()
+    {
+        using var fixture = HomeFixture.WithAutosave(Document.Empty with
+        {
+            Mystery = Mystery.Empty with { Title = "The Drowned Mill" }
+        });
+
+        Assert.That(fixture.Title, Is.EqualTo("The Drowned Mill"));
+    }
+
+    [Test]
+    public void EditingAutosavesDocument()
+    {
+        using var fixture = HomeFixture.WithoutAutosave();
+
+        fixture.TypeTitle("The Drowned Mill");
+
+        Assert.That(fixture.Autosave.StoredDocument?.Mystery.Title, Is.EqualTo("The Drowned Mill"));
+    }
+
+    [Test]
+    public void LoadingFileAutosavesDocument()
+    {
+        using var fixture = HomeFixture.WithoutAutosave();
+        fixture.Serializer.LoadResult = new Loaded(Document.Empty with
+        {
+            Mystery = Mystery.Empty with { Title = "The Drowned Mill" }
+        });
+
+        fixture.LoadFile("mill.vson");
+
+        Assert.That(fixture.Autosave.StoredDocument?.Mystery.Title, Is.EqualTo("The Drowned Mill"));
     }
 }

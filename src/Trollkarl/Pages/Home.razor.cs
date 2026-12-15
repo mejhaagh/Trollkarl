@@ -2,11 +2,12 @@ using JetBrains.Annotations;
 using Trollkarl.Components.Platform.Types;
 using Trollkarl.Model;
 using Trollkarl.Model.Storage;
+using Trollkarl.Storage;
 
 namespace Trollkarl.Pages;
 
 [UsedImplicitly]
-public sealed partial class Home(IDocumentSerializer serializer)
+public sealed partial class Home(IDocumentSerializer serializer, IAutosave autosave)
 {
     private Document _document = Document.Empty;
     private string? _lastFileName;
@@ -18,25 +19,28 @@ public sealed partial class Home(IDocumentSerializer serializer)
 
     private string FileName => _lastFileName ?? TabTitle;
 
-    private void SetMystery(Mystery mystery)
-        => _document = _document with
+    protected override async Task OnInitializedAsync()
+        => _document = await autosave.Restore();
+
+    private Task SetMystery(Mystery mystery)
+        => Replace(_document with
         {
             Mystery = mystery
-        };
+        });
 
-    private void SetCluesAndSecrets(CluesAndSecrets cluesAndSecrets)
-        => _document = _document with
+    private Task SetCluesAndSecrets(CluesAndSecrets cluesAndSecrets)
+        => Replace(_document with
         {
             CluesAndSecrets = cluesAndSecrets
-        };
+        });
 
     private async Task Load(OpenedFile file)
     {
         switch (await serializer.Load(file.Content))
         {
             case Loaded loaded:
-                _document = loaded.Document;
                 _lastFileName = file.Name;
+                await Replace(loaded.Document);
                 break;
             case Failed:
                 break;
@@ -48,4 +52,10 @@ public sealed partial class Home(IDocumentSerializer serializer)
 
     private void RememberFileName(string fileName)
         => _lastFileName = fileName;
+
+    private Task Replace(Document document)
+    {
+        _document = document;
+        return autosave.Store(document);
+    }
 }

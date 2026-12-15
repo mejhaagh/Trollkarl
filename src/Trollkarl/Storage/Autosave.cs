@@ -1,0 +1,35 @@
+using System.Text;
+using Trollkarl.Components.Platform.Services;
+using Trollkarl.Model;
+using Trollkarl.Model.Storage;
+
+namespace Trollkarl.Storage;
+
+/// <summary>
+/// Autosaves the document as JSON in the browser's local storage.
+/// </summary>
+internal sealed class Autosave(IDocumentSerializer serializer, LocalStorage localStorage) : IAutosave
+{
+    private const string DocumentKey = "trollkarl/document";
+
+    public async Task<Document> Restore()
+        => await localStorage.Read(DocumentKey) switch
+        {
+            { } autosaved => await Load(autosaved),
+            null => Document.Empty,
+        };
+
+    public async Task Store(Document document)
+    {
+        using var autosaved = new MemoryStream();
+        await serializer.Save(document, autosaved);
+        await localStorage.Write(DocumentKey, Encoding.UTF8.GetString(autosaved.ToArray()));
+    }
+
+    private async Task<Document> Load(string autosaved)
+        => await serializer.Load(new MemoryStream(Encoding.UTF8.GetBytes(autosaved))) switch
+        {
+            Loaded loaded => loaded.Document,
+            Failed => Document.Empty,
+        };
+}
