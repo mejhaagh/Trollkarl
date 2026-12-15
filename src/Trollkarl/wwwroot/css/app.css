@@ -88,8 +88,7 @@ body {
     font-weight: 600;
 }
 
-button,
-.button {
+button {
     font: inherit;
     padding: 0.4rem 1rem;
     border: 1px solid var(--border);

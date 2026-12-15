@@ -1,14 +1,8 @@
 .open-file-button {
-    display: inline-block;
-    cursor: pointer;
+    display: contents;
 }
 
-.open-file-button:focus-within {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
-/* hidden, but still reachable by keyboard and screen readers */
+/* visually hidden, but kept rendered so the button can open its picker */
 .open-file-button ::deep input[type="file"] {
     position: absolute;
     width: 1px;

@@ -64,27 +64,32 @@ internal sealed class OpenFileButtonTests
     }
 
     [Test]
-    public void ClickingAsksForConfirmationWhenRequired()
+    public void ClickingShowsPicker()
     {
         using BunitContext context = new();
-        var overlays = context.JSInterop.SetupModule("./js/overlays.js");
-        var button = RenderOpenFileButton(context, _ => Task.CompletedTask, isConfirmationRequired: true);
+        var filePickers = context.JSInterop.SetupModule("./js/file-pickers.js");
+        var button = RenderOpenFileButton(context, _ => Task.CompletedTask);
 
-        button.Find("label").Click();
+        button.Find("button").Click();
 
-        Assert.That(overlays.Invocations["show"], Has.Count.EqualTo(1));
+        Assert.That(filePickers.Invocations["show"], Has.Count.EqualTo(1));
     }
 
     [Test]
-    public void ClickingDoesNotAskForConfirmationWhenNotRequired()
+    public void ClickingAsksForConfirmationBeforeShowingPickerWhenRequired()
     {
         using BunitContext context = new();
         var overlays = context.JSInterop.SetupModule("./js/overlays.js");
-        var button = RenderOpenFileButton(context, _ => Task.CompletedTask);
+        var filePickers = context.JSInterop.SetupModule("./js/file-pickers.js");
+        var button = RenderOpenFileButton(context, _ => Task.CompletedTask, isConfirmationRequired: true);
 
-        button.Find("label").Click();
+        button.Find("button").Click();
 
-        Assert.That(overlays.Invocations["show"], Is.Empty);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(overlays.Invocations["show"], Has.Count.EqualTo(1), "confirmation shown");
+            Assert.That(filePickers.Invocations["show"], Is.Empty, "picker shown");
+        }
     }
 
     [Test]
@@ -93,7 +98,7 @@ internal sealed class OpenFileButtonTests
         using BunitContext context = new();
         var filePickers = context.JSInterop.SetupModule("./js/file-pickers.js");
         var button = RenderOpenFileButton(context, _ => Task.CompletedTask, isConfirmationRequired: true);
-        button.Find("label").Click();
+        button.Find("button").Click();
 
         button.Find("dialog form").Submit();
 
