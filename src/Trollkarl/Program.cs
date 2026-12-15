@@ -11,10 +11,17 @@ builder.RootComponents.Add<App>("#app");
 builder.RootComponents.Add<HeadOutlet>("head::after");
 builder.Services.AddPlatformServices();
 builder.Services.AddSingleton<IDocumentSerializer, DocumentSerializer>();
-builder.Services.AddSingleton<Autosave>();
-builder.Services.AddSingleton<IAutosave>(services =>
-    new Throttled(
-        services.GetRequiredService<Autosave>(),
-        TimeSpan.FromMilliseconds(500), DefaultScheduler.Instance));
+builder.Services.AddSingleton<IAutosave>(ConfigureAutosave);
 
 await builder.Build().RunAsync();
+
+static Throttled ConfigureAutosave(IServiceProvider services)
+{
+    var serializer = services.GetRequiredService<IDocumentSerializer>();
+    var localStorage = services.GetRequiredService<LocalStorage>();
+    var busy = services.GetRequiredService<Busy>();
+    var core = new Autosave(serializer, localStorage);
+    var asBusy = new ShownAsBusy(core, busy);
+    var throttled = new Throttled(asBusy, TimeSpan.FromMilliseconds(500), DefaultScheduler.Instance);
+    return throttled;
+}
