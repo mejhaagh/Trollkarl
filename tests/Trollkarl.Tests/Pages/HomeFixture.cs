@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.Extensions.DependencyInjection;
 using Trollkarl.Components.Platform.Services;
-using Trollkarl.Model;
 using Trollkarl.Model.Storage;
 using Trollkarl.Pages;
 using Trollkarl.Storage;
@@ -14,7 +13,7 @@ internal sealed class HomeFixture : IDisposable
     private readonly BunitContext _context = new();
     private readonly IRenderedComponent<Home> _home;
 
-    private HomeFixture(Document autosaved)
+    private HomeFixture(WorkingCopy autosaved)
     {
         Autosave = new StubAutosave(autosaved);
         _context.JSInterop.Mode = JSRuntimeMode.Loose;
@@ -34,9 +33,9 @@ internal sealed class HomeFixture : IDisposable
     public string? Title => _home.Find("#title").GetAttribute("value");
 
     public static HomeFixture WithoutAutosave()
-        => new(Document.Empty);
+        => new(WorkingCopy.Empty);
 
-    public static HomeFixture WithAutosave(Document autosaved)
+    public static HomeFixture WithAutosave(WorkingCopy autosaved)
         => new(autosaved);
 
     public void LoadFile(string fileName)

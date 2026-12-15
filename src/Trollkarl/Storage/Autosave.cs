@@ -12,17 +12,20 @@ internal sealed class Autosave(IDocumentSerializer serializer, LocalStorage loca
 {
     private const string DocumentKey = "trollkarl/document";
 
-    public async Task<Document> Restore()
-        => await localStorage.Read(DocumentKey) switch
+    public async Task<WorkingCopy> Restore()
+        => WorkingCopy.Empty with
         {
-            { } autosaved => await Load(autosaved),
-            null => Document.Empty,
+            Document = await localStorage.Read(DocumentKey) switch
+            {
+                { } autosaved => await Load(autosaved),
+                null => Document.Empty,
+            }
         };
 
-    public async Task Store(Document document)
+    public async Task Store(WorkingCopy workingCopy)
     {
         using var autosaved = new MemoryStream();
-        await serializer.Save(document, autosaved);
+        await serializer.Save(workingCopy.Document, autosaved);
         await localStorage.Write(DocumentKey, Encoding.UTF8.GetString(autosaved.ToArray()));
     }
 

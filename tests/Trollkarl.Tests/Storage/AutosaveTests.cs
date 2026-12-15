@@ -1,6 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
 using Trollkarl.Components.Platform.Services;
-using Trollkarl.Model;
 using Trollkarl.Model.Storage;
 using Trollkarl.Storage;
 using Trollkarl.Tests.Pages;
@@ -10,7 +9,7 @@ namespace Trollkarl.Tests.Storage;
 internal sealed class AutosaveTests
 {
     [Test]
-    public async Task RestoringUnreadableAutosaveGivesEmptyDocument()
+    public async Task RestoringUnreadableAutosaveGivesEmptyWorkingCopy()
     {
         using BunitContext context = new();
         context.JSInterop
@@ -27,6 +26,6 @@ internal sealed class AutosaveTests
 
         var restored = await autosave.Restore();
 
-        Assert.That(restored, Is.EqualTo(Document.Empty));
+        Assert.That(restored, Is.EqualTo(WorkingCopy.Empty));
     }
 }

@@ -9,38 +9,26 @@ namespace Trollkarl.Pages;
 [UsedImplicitly]
 public sealed partial class Home(IDocumentSerializer serializer, IAutosave autosave)
 {
-    private Document _document = Document.Empty;
-    private string? _lastFileName;
+    private WorkingCopy _workingCopy = WorkingCopy.Empty;
+
+    private Document Document => _workingCopy.Document;
 
     private string TabTitle
-        => string.IsNullOrWhiteSpace(_document.Mystery.Title)
+        => string.IsNullOrWhiteSpace(Document.Mystery.Title)
             ? "Unnamed mystery"
-            : _document.Mystery.Title;
+            : Document.Mystery.Title;
 
-    private string FileName => _lastFileName ?? TabTitle;
+    private string FileName => _workingCopy.FileName ?? TabTitle;
 
     protected override async Task OnInitializedAsync()
-        => _document = await autosave.Restore();
-
-    private Task SetMystery(Mystery mystery)
-        => Replace(_document with
-        {
-            Mystery = mystery
-        });
-
-    private Task SetCluesAndSecrets(CluesAndSecrets cluesAndSecrets)
-        => Replace(_document with
-        {
-            CluesAndSecrets = cluesAndSecrets
-        });
+        => _workingCopy = await autosave.Restore();
 
     private async Task Load(OpenedFile file)
     {
         switch (await serializer.Load(file.Content))
         {
             case Loaded loaded:
-                _lastFileName = file.Name;
-                await Replace(loaded.Document);
+                await SetWorkingCopy(new WorkingCopy(loaded.Document, file.Name));
                 break;
             case Failed:
                 break;
@@ -48,14 +36,35 @@ public sealed partial class Home(IDocumentSerializer serializer, IAutosave autos
     }
 
     private Task Write(Stream target)
-        => serializer.Save(_document, target);
+        => serializer.Save(Document, target);
 
-    private void RememberFileName(string fileName)
-        => _lastFileName = fileName;
+    private Task RememberFileName(string fileName)
+        => SetWorkingCopy(_workingCopy with
+        {
+            FileName = fileName
+        });
 
-    private Task Replace(Document document)
+    private Task SetMystery(Mystery value)
+        => SetDocument(Document with
+        {
+            Mystery = value
+        });
+
+    private Task SetCluesAndSecrets(CluesAndSecrets value)
+        => SetDocument(Document with
+        {
+            CluesAndSecrets = value
+        });
+
+    private Task SetDocument(Document value)
+        => SetWorkingCopy(_workingCopy with
+        {
+            Document = value
+        });
+
+    private Task SetWorkingCopy(WorkingCopy value)
     {
-        _document = document;
-        return autosave.Store(document);
+        _workingCopy = value;
+        return autosave.Store(value);
     }
 }

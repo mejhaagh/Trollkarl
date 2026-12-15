@@ -1,16 +1,14 @@
-using Trollkarl.Model;
-
 namespace Trollkarl.Storage;
 
 /// <summary>
-/// Keeps the working copy of the document in the browser, so a reload or a closed tab doesn't lose it.
+/// Keeps the working copy in the browser, so a reload or a closed tab doesn't lose it.
 /// </summary>
 public interface IAutosave
 {
     /// <summary>
-    /// Gives the autosaved document, or the empty document when there is none or it can't be read.
+    /// Gives the autosaved working copy, or the empty one when there is none or it can't be read.
     /// </summary>
-    Task<Document> Restore();
+    Task<WorkingCopy> Restore();
 
-    Task Store(Document document);
+    Task Store(WorkingCopy workingCopy);
 }

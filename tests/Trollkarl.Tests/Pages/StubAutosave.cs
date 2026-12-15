@@ -1,18 +1,17 @@
-using Trollkarl.Model;
 using Trollkarl.Storage;
 
 namespace Trollkarl.Tests.Pages;
 
-internal sealed class StubAutosave(Document restored) : IAutosave
+internal sealed class StubAutosave(WorkingCopy restored) : IAutosave
 {
-    public Document? StoredDocument { get; private set; }
+    public WorkingCopy? StoredWorkingCopy { get; private set; }
 
-    public Task<Document> Restore()
+    public Task<WorkingCopy> Restore()
         => Task.FromResult(restored);
 
-    public Task Store(Document document)
+    public Task Store(WorkingCopy workingCopy)
     {
-        StoredDocument = document;
+        StoredWorkingCopy = workingCopy;
         return Task.CompletedTask;
     }
 }

@@ -1,5 +1,6 @@
 using Trollkarl.Model;
 using Trollkarl.Model.Storage;
+using Trollkarl.Storage;
 
 namespace Trollkarl.Tests.Pages;
 
@@ -92,12 +93,25 @@ internal sealed class HomeTests
     [Test]
     public void StartingRestoresAutosavedDocument()
     {
-        using var fixture = HomeFixture.WithAutosave(Document.Empty with
+        using var fixture = HomeFixture.WithAutosave(WorkingCopy.Empty with
         {
-            Mystery = Mystery.Empty with { Title = "The Drowned Mill" }
+            Document = Document.Empty with
+            {
+                Mystery = Mystery.Empty with { Title = "The Drowned Mill" }
+            }
         });
 
         Assert.That(fixture.Title, Is.EqualTo("The Drowned Mill"));
+    }
+
+    [Test]
+    public void SavingAfterStartingOffersAutosavedFileName()
+    {
+        using var fixture = HomeFixture.WithAutosave(WorkingCopy.Empty with { FileName = "mill.vson" });
+
+        fixture.ClickSave();
+
+        Assert.That(fixture.OfferedFileName, Is.EqualTo("mill"));
     }
 
     [Test]
@@ -107,20 +121,33 @@ internal sealed class HomeTests
 
         fixture.TypeTitle("The Drowned Mill");
 
-        Assert.That(fixture.Autosave.StoredDocument?.Mystery.Title, Is.EqualTo("The Drowned Mill"));
+        Assert.That(fixture.Autosave.StoredWorkingCopy?.Document.Mystery.Title, Is.EqualTo("The Drowned Mill"));
     }
 
     [Test]
-    public void LoadingFileAutosavesDocument()
+    public void LoadingFileAutosavesDocumentAndFileName()
     {
         using var fixture = HomeFixture.WithoutAutosave();
-        fixture.Serializer.LoadResult = new Loaded(Document.Empty with
+        var document = Document.Empty with
         {
             Mystery = Mystery.Empty with { Title = "The Drowned Mill" }
-        });
+        };
+        fixture.Serializer.LoadResult = new Loaded(document);
 
         fixture.LoadFile("mill.vson");
 
-        Assert.That(fixture.Autosave.StoredDocument?.Mystery.Title, Is.EqualTo("The Drowned Mill"));
+        Assert.That(fixture.Autosave.StoredWorkingCopy, Is.EqualTo(new WorkingCopy(document, "mill.vson")));
+    }
+
+    [Test]
+    public void SavingAutosavesFileName()
+    {
+        using var fixture = HomeFixture.WithoutAutosave();
+        fixture.ClickSave();
+        fixture.TypeFileName("mill-draft");
+
+        fixture.ConfirmSaving();
+
+        Assert.That(fixture.Autosave.StoredWorkingCopy?.FileName, Is.EqualTo("mill-draft.vson"));
     }
 }
