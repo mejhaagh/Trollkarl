@@ -19,4 +19,7 @@ public sealed class LocalStorage(JsModuleFactory moduleFactory)
 
     internal Task Write(string key, string value)
         => _module.InvokeVoidAsync("write", key, value);
+
+    internal Task Remove(string key)
+        => _module.InvokeVoidAsync("remove", key);
 }

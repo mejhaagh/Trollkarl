@@ -62,4 +62,14 @@ internal sealed class AutosaveTests
 
         Assert.That(fixture.WrittenTo(UnsavedChangesKey), Is.EqualTo(new[] { bool.TrueString }));
     }
+
+    [Test]
+    public async Task StoringWithoutFileNameRemovesStoredFileName()
+    {
+        using var fixture = new AutosaveFixture();
+
+        await fixture.Autosave.Store(WorkingCopy.Empty);
+
+        Assert.That(fixture.IsRemoved(FileNameKey), Is.True);
+    }
 }

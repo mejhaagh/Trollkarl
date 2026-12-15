@@ -59,7 +59,7 @@ internal sealed class Autosave(IDocumentSerializer serializer, LocalStorage loca
         => fileName switch
         {
             KnownFileName known => localStorage.Write(FileNameKey, known.Name),
-            NoFileName => Task.CompletedTask,
+            NoFileName => localStorage.Remove(FileNameKey),
         };
 
     private async Task<Document> Load(string autosaved)

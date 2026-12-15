@@ -34,6 +34,9 @@ internal sealed class AutosaveFixture : IDisposable
             .Select(write => write.Arguments[1])
             .ToList();
 
+    public bool IsRemoved(string key)
+        => _localStorage.Invocations["remove"].Any(remove => Equals(remove.Arguments[0], key));
+
     public void Dispose()
         => _context.Dispose();
 }
