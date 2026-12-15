@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.Extensions.DependencyInjection;
+using Trollkarl.Components.Platform;
 using Trollkarl.Components.Platform.Services;
 using Trollkarl.Model.Storage;
 using Trollkarl.Pages;
@@ -31,6 +32,8 @@ internal sealed class HomeFixture : IDisposable
     public string? OfferedFileName => _home.Find("#file-name").GetAttribute("value");
 
     public string? Title => _home.Find("#title").GetAttribute("value");
+
+    public bool IsLoadingConfirmationRequired => _home.FindComponent<OpenFileButton>().Instance.IsConfirmationRequired;
 
     public static HomeFixture WithoutAutosave()
         => new(WorkingCopy.Empty);

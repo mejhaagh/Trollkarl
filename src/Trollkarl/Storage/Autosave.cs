@@ -7,7 +7,7 @@ using Trollkarl.Model.Storage;
 namespace Trollkarl.Storage;
 
 /// <summary>
-/// Autosaves the working copy in the browser's local storage: the document as JSON, and the file name.
+/// Autosaves the working copy in the browser's local storage.
 /// </summary>
 internal sealed class Autosave(IDocumentSerializer serializer, LocalStorage localStorage) : IAutosave
 {
@@ -15,7 +15,7 @@ internal sealed class Autosave(IDocumentSerializer serializer, LocalStorage loca
     private const string FileNameKey = "trollkarl/file-name";
 
     public async Task<WorkingCopy> Restore()
-        => new(await RestoreDocument(), await RestoreFileName());
+        => new(await RestoreDocument(), await RestoreFileName(), false);
 
     public async Task Store(WorkingCopy workingCopy)
     {

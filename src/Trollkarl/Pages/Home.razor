@@ -10,7 +10,12 @@
         <Toolbar Label="Document">
 
             @* load *@
-            <OpenFileButton Label="Load" Accept="@Names.FileExtension" OnOpen="Load"/>
+            <OpenFileButton Label="Load"
+                            Accept="@Names.FileExtension"
+                            IsConfirmationRequired="@_workingCopy.HasUnsavedChanges"
+                            ConfirmationTitle="Load mystery"
+                            ConfirmationMessage="Loading a file replaces the current mystery. Unsaved changes will be lost."
+                            OnOpen="Load"/>
 
             @* save *@
             <SaveFileButton Label="Save"
@@ -18,7 +23,7 @@
                             Extension="@Names.FileExtension"
                             FileName="@FileName"
                             Write="Write"
-                            OnSaved="RememberFileName"/>
+                            OnSaved="MarkSaved"/>
 
             @* busy *@
             <BusyIndicator/>

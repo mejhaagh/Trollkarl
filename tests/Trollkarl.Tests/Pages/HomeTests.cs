@@ -136,7 +136,7 @@ internal sealed class HomeTests
 
         fixture.LoadFile("mill.vson");
 
-        Assert.That(fixture.Autosave.StoredWorkingCopy, Is.EqualTo(new WorkingCopy(document, new KnownFileName("mill.vson"))));
+        Assert.That(fixture.Autosave.StoredWorkingCopy, Is.EqualTo(new WorkingCopy(document, new KnownFileName("mill.vson"), false)));
     }
 
     [Test]
@@ -149,5 +149,38 @@ internal sealed class HomeTests
         fixture.ConfirmSaving();
 
         Assert.That(fixture.Autosave.StoredWorkingCopy?.FileName, Is.EqualTo((FileName)new KnownFileName("mill-draft.vson")));
+    }
+
+    [Test]
+    public void LoadingAfterEditingRequiresConfirmation()
+    {
+        using var fixture = HomeFixture.WithoutAutosave();
+
+        fixture.TypeTitle("The Drowned Mill");
+
+        Assert.That(fixture.IsLoadingConfirmationRequired, Is.True);
+    }
+
+    [Test]
+    public void LoadingAfterLoadingRequiresNoConfirmation()
+    {
+        using var fixture = HomeFixture.WithoutAutosave();
+        fixture.TypeTitle("The Drowned Mill");
+
+        fixture.LoadFile("mill.vson");
+
+        Assert.That(fixture.IsLoadingConfirmationRequired, Is.False);
+    }
+
+    [Test]
+    public void LoadingAfterSavingRequiresNoConfirmation()
+    {
+        using var fixture = HomeFixture.WithoutAutosave();
+        fixture.TypeTitle("The Drowned Mill");
+        fixture.ClickSave();
+
+        fixture.ConfirmSaving();
+
+        Assert.That(fixture.IsLoadingConfirmationRequired, Is.False);
     }
 }

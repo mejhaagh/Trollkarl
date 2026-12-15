@@ -28,7 +28,7 @@ public sealed partial class Home(IDocumentSerializer serializer, IAutosave autos
         switch (await serializer.Load(file.Content))
         {
             case Loaded loaded:
-                await SetWorkingCopy(new WorkingCopy(loaded.Document, new KnownFileName(file.Name)));
+                await SetWorkingCopy(new WorkingCopy(loaded.Document, new KnownFileName(file.Name), false));
                 break;
             case Failed:
                 break;
@@ -38,10 +38,11 @@ public sealed partial class Home(IDocumentSerializer serializer, IAutosave autos
     private Task Write(Stream target)
         => serializer.Save(Document, target);
 
-    private Task RememberFileName(string fileName)
+    private Task MarkSaved(string fileName)
         => SetWorkingCopy(_workingCopy with
         {
-            FileName = new KnownFileName(fileName)
+            FileName = new KnownFileName(fileName),
+            HasUnsavedChanges = false
         });
 
     private Task SetMystery(Mystery value)
@@ -59,7 +60,8 @@ public sealed partial class Home(IDocumentSerializer serializer, IAutosave autos
     private Task SetDocument(Document value)
         => SetWorkingCopy(_workingCopy with
         {
-            Document = value
+            Document = value,
+            HasUnsavedChanges = true
         });
 
     private Task SetWorkingCopy(WorkingCopy value)
