@@ -13,7 +13,7 @@ internal sealed class InLocalStorage(IDocumentSerializer serializer, LocalStorag
 {
     private const string DocumentKey = "trollkarl/document";
     private const string FileNameKey = "trollkarl/file-name";
-    private const string UnsavedChangesKey = "trollkarl/unsaved-changes";
+    private const string SaveStateKey = "trollkarl/unsaved-changes-flag";
 
     public async Task<RestoreResult> Restore()
         => await RestoreDocument() switch
@@ -29,7 +29,7 @@ internal sealed class InLocalStorage(IDocumentSerializer serializer, LocalStorag
     {
         await StoreDocument(workingCopy.Document);
         await StoreFileName(workingCopy.FileName);
-        await localStorage.Write(UnsavedChangesKey, workingCopy.HasUnsavedChanges.ToString());
+        await localStorage.Write(SaveStateKey, workingCopy.HasUnsavedChanges.ToString());
     }
 
     private async Task<LoadResult> RestoreDocument()
@@ -48,7 +48,7 @@ internal sealed class InLocalStorage(IDocumentSerializer serializer, LocalStorag
         };
 
     private async Task<bool> RestoreSavedState()
-        => await localStorage.Read(UnsavedChangesKey) switch
+        => await localStorage.Read(SaveStateKey) switch
         {
             KnownStoredText autosaved => autosaved.Text == bool.TrueString,
             NoStoredText => false,
