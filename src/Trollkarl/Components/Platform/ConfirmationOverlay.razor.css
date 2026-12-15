@@ -1,0 +1,11 @@
+form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+p {
+    flex-basis: 100%;
+    margin: 0;
+}
