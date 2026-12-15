@@ -10,7 +10,7 @@ internal sealed class SaveFileButtonFixture : IDisposable
     private readonly BunitJSModuleInterop _downloads;
     private readonly IRenderedComponent<SaveFileButton> _button;
 
-    public SaveFileButtonFixture(string fileName)
+    public SaveFileButtonFixture(string fileName, bool isEnabled = true)
     {
         _context.JSInterop.Mode = JSRuntimeMode.Loose;
         _downloads = _context.JSInterop.SetupModule("./js/downloads.js");
@@ -22,6 +22,7 @@ internal sealed class SaveFileButtonFixture : IDisposable
             .Add(button => button.Extension, ".vson")
             .Add(button => button.FileName, fileName)
             .Add(button => button.Write, Write)
+            .Add(button => button.IsEnabled, isEnabled)
             .Add(button => button.OnSaved, name => SavedFileName = name));
     }
 
@@ -30,6 +31,8 @@ internal sealed class SaveFileButtonFixture : IDisposable
     public bool IsBusy { get; private set; }
 
     public string? SavedFileName { get; private set; }
+
+    public bool IsEnabled => !_button.Find("button").HasAttribute("disabled");
 
     public string? OfferedFileName => _button.Find("#file-name").GetAttribute("value");
 

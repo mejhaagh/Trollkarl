@@ -31,11 +31,16 @@ public sealed partial class SaveFileButton(Downloads downloads, Busy busy)
     [Parameter, EditorRequired]
     public Func<Stream, Task> Write { get; set; } = null!;
 
+    [Parameter]
+    public bool IsEnabled { get; set; } = true;
+
     /// <summary>
     /// Receives the name the file was saved under, including the extension.
     /// </summary>
     [Parameter]
     public EventCallback<string> OnSaved { get; set; }
+
+    private bool IsDisabled => !IsEnabled;
 
     private Task OpenSaving()
         => _savingOverlay.Open(FileName);

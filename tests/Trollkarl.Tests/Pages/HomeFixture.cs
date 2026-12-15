@@ -1,3 +1,4 @@
+using AngleSharp.Dom;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.Extensions.DependencyInjection;
 using Trollkarl.Components.Platform;
@@ -35,6 +36,8 @@ internal sealed class HomeFixture : IDisposable
 
     public bool IsLoadingConfirmationRequired => _home.FindComponent<OpenFileButton>().Instance.IsConfirmationRequired;
 
+    public bool IsSaveEnabled => !ToolbarButton("Save").HasAttribute("disabled");
+
     public bool IsNewConfirmationRequired => _home
         .FindComponents<ConfirmingButton>()
         .Single(button => button.Instance.Label == "New")
@@ -71,8 +74,10 @@ internal sealed class HomeFixture : IDisposable
         => _context.Dispose();
 
     private void ClickToolbarButton(string label)
+        => ToolbarButton(label).Click();
+
+    private IElement ToolbarButton(string label)
         => _home
             .FindAll("nav.toolbar > button")
-            .Single(button => button.TextContent == label)
-            .Click();
+            .Single(button => button.TextContent == label);
 }

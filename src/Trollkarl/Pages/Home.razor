@@ -30,6 +30,7 @@
                             Extension="@Names.FileExtension"
                             FileName="@FileName"
                             Write="Write"
+                            IsEnabled="@_workingCopy.HasUnsavedChanges"
                             OnSaved="MarkSaved"/>
 
             @* busy *@

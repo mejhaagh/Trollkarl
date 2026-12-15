@@ -37,6 +37,7 @@ internal sealed class HomeTests
     {
         using var fixture = HomeFixture.WithoutAutosave();
         fixture.LoadFile("mill.vson");
+        fixture.TypeTitle("The Drowned Mill");
 
         fixture.ClickSave();
 
@@ -58,6 +59,8 @@ internal sealed class HomeTests
     public void SavingUntitledMysteryOffersUnnamedFileName()
     {
         using var fixture = HomeFixture.WithoutAutosave();
+        fixture.TypeTitle("The Drowned Mill");
+        fixture.TypeTitle(string.Empty);
 
         fixture.ClickSave();
 
@@ -68,10 +71,11 @@ internal sealed class HomeTests
     public void SavingAgainOffersLastFileName()
     {
         using var fixture = HomeFixture.WithoutAutosave();
+        fixture.TypeTitle("The Drowned Mill");
         fixture.ClickSave();
         fixture.TypeFileName("mill-draft");
         fixture.ConfirmSaving();
-        fixture.TypeTitle("The Drowned Mill");
+        fixture.TypeTitle("The Flooded Mill");
 
         fixture.ClickSave();
 
@@ -91,6 +95,36 @@ internal sealed class HomeTests
     }
 
     [Test]
+    public void SavingIsUnavailableWithoutChanges()
+    {
+        using var fixture = HomeFixture.WithoutAutosave();
+
+        Assert.That(fixture.IsSaveEnabled, Is.False);
+    }
+
+    [Test]
+    public void SavingIsAvailableAfterEditing()
+    {
+        using var fixture = HomeFixture.WithoutAutosave();
+
+        fixture.TypeTitle("The Drowned Mill");
+
+        Assert.That(fixture.IsSaveEnabled, Is.True);
+    }
+
+    [Test]
+    public void SavingIsUnavailableAfterSaving()
+    {
+        using var fixture = HomeFixture.WithoutAutosave();
+        fixture.TypeTitle("The Drowned Mill");
+        fixture.ClickSave();
+
+        fixture.ConfirmSaving();
+
+        Assert.That(fixture.IsSaveEnabled, Is.False);
+    }
+
+    [Test]
     public void StartingRestoresAutosavedDocument()
     {
         using var fixture = HomeFixture.WithAutosave(WorkingCopy.Empty with
@@ -107,7 +141,11 @@ internal sealed class HomeTests
     [Test]
     public void SavingAfterStartingOffersAutosavedFileName()
     {
-        using var fixture = HomeFixture.WithAutosave(WorkingCopy.Empty with { FileName = new KnownFileName("mill.vson") });
+        using var fixture = HomeFixture.WithAutosave(WorkingCopy.Empty with
+        {
+            FileName = new KnownFileName("mill.vson"),
+            HasUnsavedChanges = true
+        });
 
         fixture.ClickSave();
 
@@ -143,6 +181,7 @@ internal sealed class HomeTests
     public void SavingAutosavesFileName()
     {
         using var fixture = HomeFixture.WithoutAutosave();
+        fixture.TypeTitle("The Drowned Mill");
         fixture.ClickSave();
         fixture.TypeFileName("mill-draft");
 

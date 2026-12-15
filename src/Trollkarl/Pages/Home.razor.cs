@@ -19,7 +19,6 @@ public sealed partial class Home(IDocumentSerializer serializer, IAutosave autos
             : Document.Mystery.Title;
 
     private string FileName => _workingCopy.FileName.NameOr(TabTitle);
-
     protected override async Task OnInitializedAsync()
         => _workingCopy = await autosave.Restore() switch
         {

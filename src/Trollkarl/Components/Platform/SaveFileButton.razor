@@ -1,4 +1,4 @@
-<button type="button" @onclick="OpenSaving">@Label</button>
+<button type="button" disabled="@IsDisabled" @onclick="OpenSaving">@Label</button>
 
 @* asks for the file name before saving *@
 <SavingOverlay @ref="_savingOverlay"

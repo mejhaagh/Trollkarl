@@ -13,6 +13,14 @@ internal sealed class SaveFileButtonTests
     }
 
     [Test]
+    public void DisabledButtonCannotBeClicked()
+    {
+        using var fixture = new SaveFileButtonFixture("The Drowned Mill", isEnabled: false);
+
+        Assert.That(fixture.IsEnabled, Is.False);
+    }
+
+    [Test]
     public void SavingWritesContent()
     {
         using var fixture = new SaveFileButtonFixture("The Drowned Mill");
