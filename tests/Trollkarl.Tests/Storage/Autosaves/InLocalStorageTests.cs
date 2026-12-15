@@ -1,9 +1,10 @@
 using Trollkarl.Model.Storage;
 using Trollkarl.Storage;
+using Trollkarl.Storage.Autosaves;
 
-namespace Trollkarl.Tests.Storage;
+namespace Trollkarl.Tests.Storage.Autosaves;
 
-internal sealed class AutosaveTests
+internal sealed class InLocalStorageTests
 {
     private const string DocumentKey = "trollkarl/document";
     private const string FileNameKey = "trollkarl/file-name";
@@ -12,7 +13,7 @@ internal sealed class AutosaveTests
     [Test]
     public async Task RestoringUnreadableAutosaveGivesEmptyWorkingCopy()
     {
-        using var fixture = new AutosaveFixture();
+        using var fixture = new InLocalStorageFixture();
         fixture.Serializer.LoadResult = new Failed("The file is not a valid mystery.");
         fixture.Keep(DocumentKey, "{}");
 
@@ -24,7 +25,7 @@ internal sealed class AutosaveTests
     [Test]
     public async Task RestoringGivesAutosavedFileName()
     {
-        using var fixture = new AutosaveFixture();
+        using var fixture = new InLocalStorageFixture();
         fixture.Keep(FileNameKey, "mill.vson");
 
         var restored = await fixture.Autosave.Restore();
@@ -35,7 +36,7 @@ internal sealed class AutosaveTests
     [Test]
     public async Task StoringWritesFileName()
     {
-        using var fixture = new AutosaveFixture();
+        using var fixture = new InLocalStorageFixture();
 
         await fixture.Autosave.Store(WorkingCopy.Empty with { FileName = new KnownFileName("mill.vson") });
 
@@ -45,7 +46,7 @@ internal sealed class AutosaveTests
     [Test]
     public async Task RestoringGivesAutosavedUnsavedChanges()
     {
-        using var fixture = new AutosaveFixture();
+        using var fixture = new InLocalStorageFixture();
         fixture.Keep(UnsavedChangesKey, bool.TrueString);
 
         var restored = await fixture.Autosave.Restore();
@@ -56,7 +57,7 @@ internal sealed class AutosaveTests
     [Test]
     public async Task StoringWritesUnsavedChanges()
     {
-        using var fixture = new AutosaveFixture();
+        using var fixture = new InLocalStorageFixture();
 
         await fixture.Autosave.Store(WorkingCopy.Empty with { HasUnsavedChanges = true });
 
@@ -66,7 +67,7 @@ internal sealed class AutosaveTests
     [Test]
     public async Task StoringWithoutFileNameRemovesStoredFileName()
     {
-        using var fixture = new AutosaveFixture();
+        using var fixture = new InLocalStorageFixture();
 
         await fixture.Autosave.Store(WorkingCopy.Empty);
 

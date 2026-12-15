@@ -1,6 +1,6 @@
 using Trollkarl.Components.Platform.Services;
 
-namespace Trollkarl.Storage;
+namespace Trollkarl.Storage.Autosaves;
 
 /// <summary>
 /// Autosaves through another autosave as busy work, so the app shows that it is busy while autosaving.

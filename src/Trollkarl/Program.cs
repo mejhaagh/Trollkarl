@@ -5,6 +5,7 @@ using Trollkarl;
 using Trollkarl.Components.Platform.Services;
 using Trollkarl.Model.Storage;
 using Trollkarl.Storage;
+using Trollkarl.Storage.Autosaves;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");
@@ -20,7 +21,7 @@ static Throttled ConfigureAutosave(IServiceProvider services)
     var serializer = services.GetRequiredService<IDocumentSerializer>();
     var localStorage = services.GetRequiredService<LocalStorage>();
     var busy = services.GetRequiredService<Busy>();
-    var core = new Autosave(serializer, localStorage);
+    var core = new InLocalStorage(serializer, localStorage);
     var asBusy = new ShownAsBusy(core, busy);
     var throttled = new Throttled(asBusy, TimeSpan.FromMilliseconds(500), DefaultScheduler.Instance);
     return throttled;

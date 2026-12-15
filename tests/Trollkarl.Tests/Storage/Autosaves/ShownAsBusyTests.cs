@@ -1,7 +1,8 @@
 using Trollkarl.Model;
 using Trollkarl.Storage;
+using Trollkarl.Storage.Autosaves;
 
-namespace Trollkarl.Tests.Storage;
+namespace Trollkarl.Tests.Storage.Autosaves;
 
 internal sealed class ShownAsBusyTests
 {

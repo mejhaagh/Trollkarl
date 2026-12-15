@@ -4,12 +4,12 @@ using Trollkarl.Components.Platform.Types;
 using Trollkarl.Model;
 using Trollkarl.Model.Storage;
 
-namespace Trollkarl.Storage;
+namespace Trollkarl.Storage.Autosaves;
 
 /// <summary>
 /// Autosaves the working copy in the browser's local storage.
 /// </summary>
-internal sealed class Autosave(IDocumentSerializer serializer, LocalStorage localStorage) : IAutosave
+internal sealed class InLocalStorage(IDocumentSerializer serializer, LocalStorage localStorage) : IAutosave
 {
     private const string DocumentKey = "trollkarl/document";
     private const string FileNameKey = "trollkarl/file-name";

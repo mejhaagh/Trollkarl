@@ -1,8 +1,9 @@
 using Trollkarl.Components.Platform.Services;
 using Trollkarl.Storage;
+using Trollkarl.Storage.Autosaves;
 using Trollkarl.Tests.Pages;
 
-namespace Trollkarl.Tests.Storage;
+namespace Trollkarl.Tests.Storage.Autosaves;
 
 internal sealed class ShownAsBusyFixture : IDisposable
 {

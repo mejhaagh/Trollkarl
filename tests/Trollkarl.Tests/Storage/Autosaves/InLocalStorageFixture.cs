@@ -2,28 +2,29 @@ using Microsoft.Extensions.DependencyInjection;
 using Trollkarl.Components.Platform.Services;
 using Trollkarl.Model.Storage;
 using Trollkarl.Storage;
+using Trollkarl.Storage.Autosaves;
 using Trollkarl.Tests.Pages;
 
-namespace Trollkarl.Tests.Storage;
+namespace Trollkarl.Tests.Storage.Autosaves;
 
-internal sealed class AutosaveFixture : IDisposable
+internal sealed class InLocalStorageFixture : IDisposable
 {
     private readonly BunitContext _context = new();
     private readonly BunitJSModuleInterop _localStorage;
 
-    public AutosaveFixture()
+    public InLocalStorageFixture()
     {
         _context.JSInterop.Mode = JSRuntimeMode.Loose;
         _localStorage = _context.JSInterop.SetupModule("./js/local-storage.js");
         _context.Services.AddPlatformServices();
         _context.Services.AddSingleton<IDocumentSerializer>(Serializer);
-        _context.Services.AddSingleton<Autosave>();
-        Autosave = _context.Services.GetRequiredService<Autosave>();
+        _context.Services.AddSingleton<InLocalStorage>();
+        Autosave = _context.Services.GetRequiredService<InLocalStorage>();
     }
 
     public StubDocumentSerializer Serializer { get; } = new();
 
-    public Autosave Autosave { get; }
+    public InLocalStorage Autosave { get; }
 
     public void Keep(string key, string text)
         => _localStorage.Setup<string?>("read", key).SetResult(text);

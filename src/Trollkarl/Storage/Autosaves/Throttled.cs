@@ -2,7 +2,7 @@ using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
 
-namespace Trollkarl.Storage;
+namespace Trollkarl.Storage.Autosaves;
 
 /// <summary>
 /// Autosaves through another autosave, but only once the working copy has stopped changing for the given delay, so a
