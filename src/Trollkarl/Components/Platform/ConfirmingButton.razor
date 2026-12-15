@@ -1,0 +1,7 @@
+<button type="button" @onclick="Click">@Label</button>
+
+@* asks to confirm before the click takes effect *@
+<ConfirmationOverlay @ref="_confirmation"
+                     Title="@ConfirmationTitle"
+                     Message="@ConfirmationMessage"
+                     OnConfirm="OnClick"/>
