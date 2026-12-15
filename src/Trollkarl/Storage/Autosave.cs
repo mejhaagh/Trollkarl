@@ -1,5 +1,6 @@
 using System.Text;
 using Trollkarl.Components.Platform.Services;
+using Trollkarl.Components.Platform.Types;
 using Trollkarl.Model;
 using Trollkarl.Model.Storage;
 
@@ -17,8 +18,8 @@ internal sealed class Autosave(IDocumentSerializer serializer, LocalStorage loca
         {
             Document = await localStorage.Read(DocumentKey) switch
             {
-                { } autosaved => await Load(autosaved),
-                null => Document.Empty,
+                KnownStoredText autosaved => await Load(autosaved.Text),
+                NoStoredText => Document.Empty,
             }
         };
 

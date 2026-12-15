@@ -1,3 +1,5 @@
+using Trollkarl.Components.Platform.Types;
+
 namespace Trollkarl.Components.Platform.Services;
 
 /// <summary>
@@ -8,8 +10,12 @@ public sealed class LocalStorage(JsModuleFactory moduleFactory)
 {
     private readonly JsModule _module = moduleFactory.Create("./js/local-storage.js");
 
-    internal Task<string?> Read(string key)
-        => _module.InvokeAsync<string?>("read", key);
+    internal async Task<StoredText> Read(string key)
+        => await _module.InvokeAsync<string?>("read", key) switch
+        {
+            { } text => new KnownStoredText(text),
+            null => new NoStoredText(),
+        };
 
     internal Task Write(string key, string value)
         => _module.InvokeVoidAsync("write", key, value);
