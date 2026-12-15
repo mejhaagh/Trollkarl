@@ -98,6 +98,14 @@ button {
     cursor: pointer;
 }
 
+button:enabled:hover {
+    filter: brightness(0.95);
+}
+
+button:enabled:active {
+    filter: brightness(0.88);
+}
+
 button:disabled {
     opacity: 0.5;
     cursor: default;
