@@ -13,14 +13,18 @@ internal sealed class Autosave(IDocumentSerializer serializer, LocalStorage loca
 {
     private const string DocumentKey = "trollkarl/document";
     private const string FileNameKey = "trollkarl/file-name";
+    private const string UnsavedChangesKey = "trollkarl/unsaved-changes";
 
-    public async Task<WorkingCopy> Restore()
-        => new(await RestoreDocument(), await RestoreFileName(), false);
+    public async Task<WorkingCopy> Restore() => new(
+            await RestoreDocument(),
+            await RestoreFileName(),
+            await RestoreSavedState());
 
     public async Task Store(WorkingCopy workingCopy)
     {
         await StoreDocument(workingCopy.Document);
         await StoreFileName(workingCopy.FileName);
+        await localStorage.Write(UnsavedChangesKey, workingCopy.HasUnsavedChanges.ToString());
     }
 
     private async Task<Document> RestoreDocument()
@@ -35,6 +39,13 @@ internal sealed class Autosave(IDocumentSerializer serializer, LocalStorage loca
         {
             KnownStoredText autosaved => new KnownFileName(autosaved.Text),
             NoStoredText => new NoFileName(),
+        };
+
+    private async Task<bool> RestoreSavedState()
+        => await localStorage.Read(UnsavedChangesKey) switch
+        {
+            KnownStoredText autosaved => autosaved.Text == bool.TrueString,
+            NoStoredText => false,
         };
 
     private async Task StoreDocument(Document document)
