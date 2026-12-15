@@ -183,4 +183,46 @@ internal sealed class HomeTests
 
         Assert.That(fixture.IsLoadingConfirmationRequired, Is.False);
     }
+
+    [Test]
+    public void StartingNewReplacesWorkingCopyWithEmptyOne()
+    {
+        using var fixture = HomeFixture.WithAutosave(new WorkingCopy(
+            Document.Empty with
+            {
+                Mystery = Mystery.Empty with { Title = "The Drowned Mill" }
+            },
+            new KnownFileName("mill.vson"),
+            false));
+
+        fixture.ClickNew();
+
+        Assert.That(fixture.Autosave.StoredWorkingCopy, Is.EqualTo(WorkingCopy.Empty));
+    }
+
+    [Test]
+    public void StartingNewShowsEmptyMystery()
+    {
+        using var fixture = HomeFixture.WithAutosave(WorkingCopy.Empty with
+        {
+            Document = Document.Empty with
+            {
+                Mystery = Mystery.Empty with { Title = "The Drowned Mill" }
+            }
+        });
+
+        fixture.ClickNew();
+
+        Assert.That(fixture.Title, Is.Empty);
+    }
+
+    [Test]
+    public void StartingNewAfterEditingRequiresConfirmation()
+    {
+        using var fixture = HomeFixture.WithoutAutosave();
+
+        fixture.TypeTitle("The Drowned Mill");
+
+        Assert.That(fixture.IsNewConfirmationRequired, Is.True);
+    }
 }

@@ -35,6 +35,11 @@ internal sealed class HomeFixture : IDisposable
 
     public bool IsLoadingConfirmationRequired => _home.FindComponent<OpenFileButton>().Instance.IsConfirmationRequired;
 
+    public bool IsNewConfirmationRequired => _home
+        .FindComponents<ConfirmingButton>()
+        .Single(button => button.Instance.Label == "New")
+        .Instance.IsConfirmationRequired;
+
     public static HomeFixture WithoutAutosave()
         => new(WorkingCopy.Empty);
 
@@ -51,11 +56,20 @@ internal sealed class HomeFixture : IDisposable
         => _home.Find("#file-name").Input(fileName);
 
     public void ClickSave()
-        => _home.Find("nav.toolbar > button").Click();
+        => ClickToolbarButton("Save");
+
+    public void ClickNew()
+        => ClickToolbarButton("New");
 
     public void ConfirmSaving()
         => _home.Find("dialog[aria-label='Save mystery'] form").Submit();
 
     public void Dispose()
         => _context.Dispose();
+
+    private void ClickToolbarButton(string label)
+        => _home
+            .FindAll("nav.toolbar > button")
+            .Single(button => button.TextContent == label)
+            .Click();
 }

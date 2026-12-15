@@ -9,6 +9,13 @@
     <header class="document-header">
         <Toolbar Label="Document">
 
+            @* new *@
+            <ConfirmingButton Label="New"
+                              IsConfirmationRequired="@_workingCopy.HasUnsavedChanges"
+                              ConfirmationTitle="New mystery"
+                              ConfirmationMessage="Starting a new mystery replaces the current one. Unsaved changes will be lost."
+                              OnClick="StartNew"/>
+
             @* load *@
             <OpenFileButton Label="Load"
                             Accept="@Names.FileExtension"

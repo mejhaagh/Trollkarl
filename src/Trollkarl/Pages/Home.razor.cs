@@ -23,6 +23,9 @@ public sealed partial class Home(IDocumentSerializer serializer, IAutosave autos
     protected override async Task OnInitializedAsync()
         => _workingCopy = await autosave.Restore();
 
+    private Task StartNew()
+        => SetWorkingCopy(WorkingCopy.Empty);
+
     private async Task Load(OpenedFile file)
     {
         switch (await serializer.Load(file.Content))
