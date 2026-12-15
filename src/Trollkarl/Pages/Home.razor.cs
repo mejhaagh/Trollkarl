@@ -18,7 +18,7 @@ public sealed partial class Home(IDocumentSerializer serializer, IAutosave autos
             ? "Unnamed mystery"
             : Document.Mystery.Title;
 
-    private string FileName => _workingCopy.FileName ?? TabTitle;
+    private string FileName => _workingCopy.FileName.NameOr(TabTitle);
 
     protected override async Task OnInitializedAsync()
         => _workingCopy = await autosave.Restore();
@@ -28,7 +28,7 @@ public sealed partial class Home(IDocumentSerializer serializer, IAutosave autos
         switch (await serializer.Load(file.Content))
         {
             case Loaded loaded:
-                await SetWorkingCopy(new WorkingCopy(loaded.Document, file.Name));
+                await SetWorkingCopy(new WorkingCopy(loaded.Document, new KnownFileName(file.Name)));
                 break;
             case Failed:
                 break;
@@ -41,7 +41,7 @@ public sealed partial class Home(IDocumentSerializer serializer, IAutosave autos
     private Task RememberFileName(string fileName)
         => SetWorkingCopy(_workingCopy with
         {
-            FileName = fileName
+            FileName = new KnownFileName(fileName)
         });
 
     private Task SetMystery(Mystery value)

@@ -107,7 +107,7 @@ internal sealed class HomeTests
     [Test]
     public void SavingAfterStartingOffersAutosavedFileName()
     {
-        using var fixture = HomeFixture.WithAutosave(WorkingCopy.Empty with { FileName = "mill.vson" });
+        using var fixture = HomeFixture.WithAutosave(WorkingCopy.Empty with { FileName = new KnownFileName("mill.vson") });
 
         fixture.ClickSave();
 
@@ -136,7 +136,7 @@ internal sealed class HomeTests
 
         fixture.LoadFile("mill.vson");
 
-        Assert.That(fixture.Autosave.StoredWorkingCopy, Is.EqualTo(new WorkingCopy(document, "mill.vson")));
+        Assert.That(fixture.Autosave.StoredWorkingCopy, Is.EqualTo(new WorkingCopy(document, new KnownFileName("mill.vson"))));
     }
 
     [Test]
@@ -148,6 +148,6 @@ internal sealed class HomeTests
 
         fixture.ConfirmSaving();
 
-        Assert.That(fixture.Autosave.StoredWorkingCopy?.FileName, Is.EqualTo("mill-draft.vson"));
+        Assert.That(fixture.Autosave.StoredWorkingCopy?.FileName, Is.EqualTo((FileName)new KnownFileName("mill-draft.vson")));
     }
 }
