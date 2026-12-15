@@ -14,7 +14,7 @@ internal sealed class HomeFixture : IDisposable
     private readonly BunitContext _context = new();
     private readonly IRenderedComponent<Home> _home;
 
-    private HomeFixture(WorkingCopy autosaved)
+    private HomeFixture(RestoreResult autosaved)
     {
         Autosave = new StubAutosave(autosaved);
         _context.JSInterop.Mode = JSRuntimeMode.Loose;
@@ -41,10 +41,13 @@ internal sealed class HomeFixture : IDisposable
         .Instance.IsConfirmationRequired;
 
     public static HomeFixture WithoutAutosave()
-        => new(WorkingCopy.Empty);
+        => new(new Restored(WorkingCopy.Empty));
 
     public static HomeFixture WithAutosave(WorkingCopy autosaved)
-        => new(autosaved);
+        => new(new Restored(autosaved));
+
+    public static HomeFixture WithUnreadableAutosave()
+        => new(new RestoreFailed());
 
     public void LoadFile(string fileName)
         => _home.FindComponent<InputFile>().UploadFiles(InputFileContent.CreateFromText("{}", fileName));

@@ -6,9 +6,9 @@ namespace Trollkarl.Storage;
 public interface IAutosave
 {
     /// <summary>
-    /// Gives the autosaved working copy, or the empty one when there is none or it can't be read.
+    /// Gives the autosaved working copy, the empty one when there is none, or a failure when it can't be read.
     /// </summary>
-    Task<WorkingCopy> Restore();
+    Task<RestoreResult> Restore();
 
     Task Store(WorkingCopy workingCopy);
 }

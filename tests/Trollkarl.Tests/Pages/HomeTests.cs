@@ -225,4 +225,12 @@ internal sealed class HomeTests
 
         Assert.That(fixture.IsNewConfirmationRequired, Is.True);
     }
+
+    [Test]
+    public void StartingWithUnreadableAutosaveShowsEmptyMystery()
+    {
+        using var fixture = HomeFixture.WithUnreadableAutosave();
+
+        Assert.That(fixture.Title, Is.Empty);
+    }
 }

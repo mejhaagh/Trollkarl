@@ -15,10 +15,15 @@ internal sealed class InLocalStorage(IDocumentSerializer serializer, LocalStorag
     private const string FileNameKey = "trollkarl/file-name";
     private const string UnsavedChangesKey = "trollkarl/unsaved-changes";
 
-    public async Task<WorkingCopy> Restore() => new(
-            await RestoreDocument(),
-            await RestoreFileName(),
-            await RestoreSavedState());
+    public async Task<RestoreResult> Restore()
+        => await RestoreDocument() switch
+        {
+            Loaded loaded => new Restored(new WorkingCopy(
+                loaded.Document,
+                await RestoreFileName(),
+                await RestoreSavedState())),
+            Failed => new RestoreFailed(),
+        };
 
     public async Task Store(WorkingCopy workingCopy)
     {
@@ -27,11 +32,12 @@ internal sealed class InLocalStorage(IDocumentSerializer serializer, LocalStorag
         await localStorage.Write(UnsavedChangesKey, workingCopy.HasUnsavedChanges.ToString());
     }
 
-    private async Task<Document> RestoreDocument()
+    private async Task<LoadResult> RestoreDocument()
         => await localStorage.Read(DocumentKey) switch
         {
-            KnownStoredText autosaved => await Load(autosaved.Text),
-            NoStoredText => Document.Empty,
+            KnownStoredText autosaved => await serializer.Load(
+                new MemoryStream(Encoding.UTF8.GetBytes(autosaved.Text))),
+            NoStoredText => new Loaded(Document.Empty),
         };
 
     private async Task<FileName> RestoreFileName()
@@ -60,12 +66,5 @@ internal sealed class InLocalStorage(IDocumentSerializer serializer, LocalStorag
         {
             KnownFileName known => localStorage.Write(FileNameKey, known.Name),
             NoFileName => localStorage.Remove(FileNameKey),
-        };
-
-    private async Task<Document> Load(string autosaved)
-        => await serializer.Load(new MemoryStream(Encoding.UTF8.GetBytes(autosaved))) switch
-        {
-            Loaded loaded => loaded.Document,
-            Failed => Document.Empty,
         };
 }

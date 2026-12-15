@@ -7,11 +7,11 @@ namespace Trollkarl.Storage.Autosaves;
 /// </summary>
 internal sealed class ShownAsBusy(IAutosave autosave, Busy busy) : IAutosave
 {
-    public async Task<WorkingCopy> Restore()
+    public async Task<RestoreResult> Restore()
     {
-        WorkingCopy restored = null!;
-        await busy.Run(async () => restored = await autosave.Restore());
-        return restored;
+        RestoreResult result = default;
+        await busy.Run(async () => result = await autosave.Restore());
+        return result;
     }
 
     public Task Store(WorkingCopy workingCopy)

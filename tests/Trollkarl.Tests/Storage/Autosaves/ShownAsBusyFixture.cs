@@ -11,7 +11,7 @@ internal sealed class ShownAsBusyFixture : IDisposable
 
     public ShownAsBusyFixture(WorkingCopy autosaved)
     {
-        Inner = new StubAutosave(autosaved);
+        Inner = new StubAutosave(new Restored(autosaved));
         Busy busy = new();
         Autosave = new ShownAsBusy(Inner, busy);
         _runs = busy.Runs.Subscribe(_ => IsBusy = true);

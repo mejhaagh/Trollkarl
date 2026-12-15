@@ -11,7 +11,7 @@ internal sealed class InLocalStorageTests
     private const string UnsavedChangesKey = "trollkarl/unsaved-changes";
 
     [Test]
-    public async Task RestoringUnreadableAutosaveGivesEmptyWorkingCopy()
+    public async Task RestoringUnreadableAutosaveFails()
     {
         using var fixture = new InLocalStorageFixture();
         fixture.Serializer.LoadResult = new Failed("The file is not a valid mystery.");
@@ -19,7 +19,7 @@ internal sealed class InLocalStorageTests
 
         var restored = await fixture.Autosave.Restore();
 
-        Assert.That(restored, Is.EqualTo(WorkingCopy.Empty));
+        Assert.That(restored, Is.EqualTo((RestoreResult)new RestoreFailed()));
     }
 
     [Test]
@@ -30,7 +30,10 @@ internal sealed class InLocalStorageTests
 
         var restored = await fixture.Autosave.Restore();
 
-        Assert.That(restored.FileName, Is.EqualTo((FileName)new KnownFileName("mill.vson")));
+        Assert.That(restored, Is.EqualTo((RestoreResult)new Restored(WorkingCopy.Empty with
+        {
+            FileName = new KnownFileName("mill.vson")
+        })));
     }
 
     [Test]
@@ -51,7 +54,7 @@ internal sealed class InLocalStorageTests
 
         var restored = await fixture.Autosave.Restore();
 
-        Assert.That(restored.HasUnsavedChanges, Is.True);
+        Assert.That(restored, Is.EqualTo((RestoreResult)new Restored(WorkingCopy.Empty with { HasUnsavedChanges = true })));
     }
 
     [Test]

@@ -30,7 +30,7 @@ internal sealed class ShownAsBusyTests
 
         var restored = await fixture.Autosave.Restore();
 
-        Assert.That(restored, Is.EqualTo(autosaved));
+        Assert.That(restored, Is.EqualTo((RestoreResult)new Restored(autosaved)));
     }
 
     [Test]

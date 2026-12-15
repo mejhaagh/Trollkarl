@@ -21,7 +21,11 @@ public sealed partial class Home(IDocumentSerializer serializer, IAutosave autos
     private string FileName => _workingCopy.FileName.NameOr(TabTitle);
 
     protected override async Task OnInitializedAsync()
-        => _workingCopy = await autosave.Restore();
+        => _workingCopy = await autosave.Restore() switch
+        {
+            Restored restored => restored.WorkingCopy,
+            RestoreFailed => WorkingCopy.Empty,
+        };
 
     private Task StartNew()
         => SetWorkingCopy(WorkingCopy.Empty);

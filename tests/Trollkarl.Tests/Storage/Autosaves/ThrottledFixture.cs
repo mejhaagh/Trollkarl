@@ -12,7 +12,7 @@ internal sealed class ThrottledFixture
     public ThrottledFixture()
         => Autosave = new Throttled(Inner, TimeSpan.FromMilliseconds(500), _scheduler);
 
-    public StubAutosave Inner { get; } = new(WorkingCopy.Empty);
+    public StubAutosave Inner { get; } = new(new Restored(WorkingCopy.Empty));
 
     public Throttled Autosave { get; }
 

@@ -23,7 +23,7 @@ internal sealed class Throttled : IAutosave
             .Subscribe();
     }
 
-    public Task<WorkingCopy> Restore()
+    public Task<RestoreResult> Restore()
         => _autosave.Restore();
 
     public Task Store(WorkingCopy workingCopy)
