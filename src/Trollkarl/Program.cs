@@ -23,6 +23,7 @@ static Throttled ConfigureAutosave(IServiceProvider services)
     var busy = services.GetRequiredService<Busy>();
     var core = new InLocalStorage(serializer, localStorage);
     var asBusy = new ShownAsBusy(core, busy);
-    var throttled = new Throttled(asBusy, TimeSpan.FromMilliseconds(500), DefaultScheduler.Instance);
+    var failsafe = new Failsafe(asBusy);
+    var throttled = new Throttled(failsafe, TimeSpan.FromMilliseconds(500), DefaultScheduler.Instance);
     return throttled;
 }
