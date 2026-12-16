@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using Trollkarl.Components.Platform;
 using Trollkarl.Components.Platform.Connectors;
 using Trollkarl.Components.Platform.Types;
 

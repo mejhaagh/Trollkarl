@@ -1,5 +1,4 @@
 using Trollkarl.Storage;
-using Trollkarl.Storage.Autosaves;
 
 namespace Trollkarl.Tests.Storage.Autosaves;
 
