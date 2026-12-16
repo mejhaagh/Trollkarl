@@ -9,7 +9,8 @@ internal sealed class BusyTests
     {
         var busy = CreateBusy();
         List<string> steps = [];
-        using var subscription = busy.Runs.Subscribe(_ => steps.Add("announced"));
+        using var subscription = busy.Runs.Subscribe(
+            _ => steps.Add("announced"));
 
         await busy.Run(() =>
         {
@@ -25,7 +26,10 @@ internal sealed class BusyTests
     {
         var busy = CreateBusy();
         var isCompleted = false;
-        using var subscription = busy.Runs.Subscribe(run => run.Subscribe(_ => { }, () => isCompleted = true));
+        using var subscription = busy.Runs.Subscribe(
+            run => run.Subscribe(
+                _ => { },
+                () => isCompleted = true));
 
         await busy.Run(() => Task.CompletedTask);
 
@@ -37,7 +41,10 @@ internal sealed class BusyTests
     {
         var busy = CreateBusy();
         Exception? failure = null;
-        using var subscription = busy.Runs.Subscribe(run => run.Subscribe(_ => { }, error => failure = error));
+        using var subscription = busy.Runs.Subscribe(
+            run => run.Subscribe(
+                _ => { },
+                error => failure = error));
 
         _ = busy.Run(() => throw new InvalidOperationException());
 
