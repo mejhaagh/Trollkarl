@@ -1,4 +1,4 @@
-<button type="button" @onclick="Click">@Label</button>
+<button type="button" disabled="@(!IsEnabled)" @onclick="Click">@Label</button>
 
 @* asks to confirm before the click takes effect *@
 <ConfirmationOverlay @ref="_confirmation"

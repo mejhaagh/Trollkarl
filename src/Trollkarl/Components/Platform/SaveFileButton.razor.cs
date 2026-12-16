@@ -40,8 +40,6 @@ public sealed partial class SaveFileButton(Downloads downloads, Busy busy)
     [Parameter]
     public EventCallback<string> OnSaved { get; set; }
 
-    private bool IsDisabled => !IsEnabled;
-
     private Task OpenSaving()
         => _savingOverlay.Open(FileName);
 

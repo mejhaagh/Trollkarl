@@ -256,6 +256,35 @@ internal sealed class HomeTests
     }
 
     [Test]
+    public void StartingNewIsUnavailableForEmptyDocument()
+    {
+        using var fixture = HomeFixture.WithoutAutosave();
+
+        Assert.That(fixture.IsNewEnabled, Is.False);
+    }
+
+    [Test]
+    public void StartingNewIsAvailableAfterEditing()
+    {
+        using var fixture = HomeFixture.WithoutAutosave();
+
+        fixture.TypeTitle("The Drowned Mill");
+
+        Assert.That(fixture.IsNewEnabled, Is.True);
+    }
+
+    [Test]
+    public void StartingNewIsUnavailableAfterUndoingEdits()
+    {
+        using var fixture = HomeFixture.WithoutAutosave();
+        fixture.TypeTitle("The Drowned Mill");
+
+        fixture.TypeTitle(string.Empty);
+
+        Assert.That(fixture.IsNewEnabled, Is.False);
+    }
+
+    [Test]
     public void StartingNewAfterEditingRequiresConfirmation()
     {
         using var fixture = HomeFixture.WithoutAutosave();

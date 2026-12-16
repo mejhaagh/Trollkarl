@@ -38,6 +38,8 @@ internal sealed class HomeFixture : IDisposable
 
     public bool IsSaveEnabled => !ToolbarButton("Save").HasAttribute("disabled");
 
+    public bool IsNewEnabled => !ToolbarButton("New").HasAttribute("disabled");
+
     public bool IsNewConfirmationRequired => _home
         .FindComponents<ConfirmingButton>()
         .Single(button => button.Instance.Label == "New")

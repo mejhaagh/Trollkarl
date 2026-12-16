@@ -13,6 +13,8 @@ public sealed partial class Home(IDocumentSerializer serializer, IAutosave autos
 
     private Document Document => _workingCopy.Document;
 
+    private bool HasContent => Document != Document.Empty;
+
     private string TabTitle
         => string.IsNullOrWhiteSpace(Document.Mystery.Title)
             ? "Unnamed mystery"

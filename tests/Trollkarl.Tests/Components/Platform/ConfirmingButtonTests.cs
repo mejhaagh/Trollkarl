@@ -27,6 +27,14 @@ internal sealed class ConfirmingButtonTests
     }
 
     [Test]
+    public void DisabledButtonCannotBeClicked()
+    {
+        using var fixture = new ConfirmingButtonFixture(isConfirmationRequired: false, isEnabled: false);
+
+        Assert.That(fixture.IsEnabled, Is.False);
+    }
+
+    [Test]
     public void ConfirmingReportsClick()
     {
         using var fixture = new ConfirmingButtonFixture(isConfirmationRequired: true);

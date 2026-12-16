@@ -22,6 +22,9 @@ public sealed partial class ConfirmingButton
     public string ConfirmationMessage { get; set; } = string.Empty;
 
     [Parameter]
+    public bool IsEnabled { get; set; } = true;
+
+    [Parameter]
     public EventCallback OnClick { get; set; }
 
     private Task Click()

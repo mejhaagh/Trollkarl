@@ -14,6 +14,7 @@
                               IsConfirmationRequired="@_workingCopy.HasUnsavedChanges"
                               ConfirmationTitle="New mystery"
                               ConfirmationMessage="Starting a new mystery replaces the current one. Unsaved changes will be lost."
+                              IsEnabled="@HasContent"
                               OnClick="StartNew"/>
 
             @* load *@
