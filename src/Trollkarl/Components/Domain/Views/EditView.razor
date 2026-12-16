@@ -3,9 +3,11 @@
 
 <ToolbarFrame>
     <Header>
-        <DocumentToolbar Title="@Title"
-                         @bind-Value:get="Value"
-                         @bind-Value:set="Change"/>
+        <Toolbar Label="Document">
+            <DocumentActions Title="@Title"
+                             @bind-Value:get="Value"
+                             @bind-Value:set="Change"/>
+        </Toolbar>
     </Header>
 
     <ChildContent>

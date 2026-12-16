@@ -4,7 +4,7 @@ using Trollkarl.Storage;
 
 namespace Trollkarl.Tests.Components.Domain;
 
-internal sealed class DocumentToolbarTests
+internal sealed class DocumentActionsTests
 {
     private static readonly Document Mill = Document.Empty with
     {
@@ -18,7 +18,7 @@ internal sealed class DocumentToolbarTests
     [Test]
     public void LoadingFileGivesSavedWorkingCopyOfLoadedDocument()
     {
-        using DocumentToolbarFixture fixture = new(WorkingCopy.Empty);
+        using DocumentActionsFixture fixture = new(WorkingCopy.Empty);
         fixture.Serializer.LoadResult = new Loaded(Mill);
 
         fixture.LoadFile("mill.vson");
@@ -29,7 +29,7 @@ internal sealed class DocumentToolbarTests
     [Test]
     public void LoadingFileThatFailsKeepsWorkingCopy()
     {
-        using DocumentToolbarFixture fixture = new(Edited);
+        using DocumentActionsFixture fixture = new(Edited);
         fixture.Serializer.LoadResult = new Failed("The file is not a valid mystery.");
 
         fixture.LoadFile("broken.vson");
@@ -40,7 +40,7 @@ internal sealed class DocumentToolbarTests
     [Test]
     public void LoadingWithUnsavedChangesRequiresConfirmation()
     {
-        using DocumentToolbarFixture fixture = new(Edited);
+        using DocumentActionsFixture fixture = new(Edited);
 
         Assert.That(fixture.IsLoadingConfirmationRequired, Is.True);
     }
@@ -48,7 +48,7 @@ internal sealed class DocumentToolbarTests
     [Test]
     public void LoadingWithoutUnsavedChangesRequiresNoConfirmation()
     {
-        using DocumentToolbarFixture fixture = new(Saved);
+        using DocumentActionsFixture fixture = new(Saved);
 
         Assert.That(fixture.IsLoadingConfirmationRequired, Is.False);
     }
@@ -56,7 +56,7 @@ internal sealed class DocumentToolbarTests
     [Test]
     public void SavingOffersFileName()
     {
-        using DocumentToolbarFixture fixture = new(Saved with { HasUnsavedChanges = true });
+        using DocumentActionsFixture fixture = new(Saved with { HasUnsavedChanges = true });
 
         fixture.ClickSave();
 
@@ -66,17 +66,17 @@ internal sealed class DocumentToolbarTests
     [Test]
     public void SavingWithoutFileNameOffersTitle()
     {
-        using DocumentToolbarFixture fixture = new(Edited);
+        using DocumentActionsFixture fixture = new(Edited);
 
         fixture.ClickSave();
 
-        Assert.That(fixture.OfferedFileName, Is.EqualTo(DocumentToolbarFixture.Title));
+        Assert.That(fixture.OfferedFileName, Is.EqualTo(DocumentActionsFixture.Title));
     }
 
     [Test]
     public void SavingSerializesDocument()
     {
-        using DocumentToolbarFixture fixture = new(Edited);
+        using DocumentActionsFixture fixture = new(Edited);
         fixture.ClickSave();
 
         fixture.ConfirmSaving();
@@ -87,7 +87,7 @@ internal sealed class DocumentToolbarTests
     [Test]
     public void SavingGivesSavedWorkingCopyWithChosenFileName()
     {
-        using DocumentToolbarFixture fixture = new(Edited);
+        using DocumentActionsFixture fixture = new(Edited);
         fixture.ClickSave();
         fixture.TypeFileName("mill");
 
@@ -99,7 +99,7 @@ internal sealed class DocumentToolbarTests
     [Test]
     public void SavingIsUnavailableWithoutUnsavedChanges()
     {
-        using DocumentToolbarFixture fixture = new(Saved);
+        using DocumentActionsFixture fixture = new(Saved);
 
         Assert.That(fixture.IsSaveEnabled, Is.False);
     }
@@ -107,7 +107,7 @@ internal sealed class DocumentToolbarTests
     [Test]
     public void SavingIsAvailableWithUnsavedChanges()
     {
-        using DocumentToolbarFixture fixture = new(Edited);
+        using DocumentActionsFixture fixture = new(Edited);
 
         Assert.That(fixture.IsSaveEnabled, Is.True);
     }
@@ -115,7 +115,7 @@ internal sealed class DocumentToolbarTests
     [Test]
     public void StartingNewGivesEmptyWorkingCopy()
     {
-        using DocumentToolbarFixture fixture = new(Saved);
+        using DocumentActionsFixture fixture = new(Saved);
 
         fixture.ClickNew();
 
@@ -125,7 +125,7 @@ internal sealed class DocumentToolbarTests
     [Test]
     public void StartingNewIsUnavailableForEmptyDocument()
     {
-        using DocumentToolbarFixture fixture = new(WorkingCopy.Empty);
+        using DocumentActionsFixture fixture = new(WorkingCopy.Empty);
 
         Assert.That(fixture.IsNewEnabled, Is.False);
     }
@@ -133,7 +133,7 @@ internal sealed class DocumentToolbarTests
     [Test]
     public void StartingNewIsAvailableForDocumentWithContent()
     {
-        using DocumentToolbarFixture fixture = new(Saved);
+        using DocumentActionsFixture fixture = new(Saved);
 
         Assert.That(fixture.IsNewEnabled, Is.True);
     }
@@ -141,7 +141,7 @@ internal sealed class DocumentToolbarTests
     [Test]
     public void StartingNewWithUnsavedChangesRequiresConfirmation()
     {
-        using DocumentToolbarFixture fixture = new(Edited);
+        using DocumentActionsFixture fixture = new(Edited);
 
         Assert.That(fixture.IsNewConfirmationRequired, Is.True);
     }

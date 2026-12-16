@@ -1,6 +1,16 @@
 <div class="toolbar-panel">
     <Panel>
         <nav class="toolbar" aria-label="@Label">
+
+            @* back, left open where there is nothing to go back to *@
+            <div class="back">
+                @if (CanGoBack)
+                {
+                    <button type="button" @onclick="OnBack">Back</button>
+                }
+            </div>
+
+            @* actions *@
             @ChildContent
         </nav>
     </Panel>

@@ -47,27 +47,27 @@ internal sealed class EditViewTests
     }
 
     [Test]
-    public void ToolbarGetsTitle()
+    public void ActionsGetTitle()
     {
         using EditViewFixture fixture = new(Mill);
 
-        Assert.That(fixture.ToolbarTitle, Is.EqualTo(EditViewFixture.Title));
+        Assert.That(fixture.ActionsTitle, Is.EqualTo(EditViewFixture.Title));
     }
 
     [Test]
-    public void ToolbarGetsWorkingCopy()
+    public void ActionsGetWorkingCopy()
     {
         using EditViewFixture fixture = new(Mill);
 
-        Assert.That(fixture.ToolbarValue, Is.EqualTo(Mill));
+        Assert.That(fixture.ActionsValue, Is.EqualTo(Mill));
     }
 
     [Test]
-    public void ChangingFromToolbarGivesToolbarsWorkingCopy()
+    public void ChangingFromActionsGivesTheirWorkingCopy()
     {
         using EditViewFixture fixture = new(WorkingCopy.Empty);
 
-        fixture.ChangeFromToolbar(Mill);
+        fixture.ChangeFromActions(Mill);
 
         Assert.That(fixture.Value, Is.EqualTo(Mill));
     }

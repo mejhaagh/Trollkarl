@@ -18,7 +18,7 @@ internal sealed class EditViewFixture : IDisposable
         Value = workingCopy;
         _context.JSInterop.Mode = JSRuntimeMode.Loose;
         _context.Services.AddPlatformServices();
-        _context.ComponentFactories.AddStub<DocumentToolbar>();
+        _context.ComponentFactories.AddStub<DocumentActions>();
         _context.ComponentFactories.AddStub<CluesAndSecrets>();
         _view = _context.Render<EditView>(parameters => parameters
             .Add(view => view.Title, Title)
@@ -27,20 +27,20 @@ internal sealed class EditViewFixture : IDisposable
 
     public WorkingCopy Value { get; private set; }
 
-    public string ToolbarTitle => Toolbar.Parameters.Get(toolbar => toolbar.Title);
+    public string ActionsTitle => Actions.Parameters.Get(actions => actions.Title);
 
-    public WorkingCopy ToolbarValue => Toolbar.Parameters.Get(toolbar => toolbar.Value);
+    public WorkingCopy ActionsValue => Actions.Parameters.Get(actions => actions.Value);
 
-    private Stub<DocumentToolbar> Toolbar => _view.FindComponent<Stub<DocumentToolbar>>().Instance;
+    private Stub<DocumentActions> Actions => _view.FindComponent<Stub<DocumentActions>>().Instance;
 
     private Stub<CluesAndSecrets> CluesAndSecrets => _view.FindComponent<Stub<CluesAndSecrets>>().Instance;
 
     public void TypeTitle(string title)
         => _view.Find("#title").Input(title);
 
-    public void ChangeFromToolbar(WorkingCopy workingCopy)
+    public void ChangeFromActions(WorkingCopy workingCopy)
     {
-        var valueChanged = Toolbar.Parameters.Get(toolbar => toolbar.ValueChanged);
+        var valueChanged = Actions.Parameters.Get(actions => actions.ValueChanged);
         _view.InvokeAsync(() => valueChanged.InvokeAsync(workingCopy)).Wait();
     }
 
