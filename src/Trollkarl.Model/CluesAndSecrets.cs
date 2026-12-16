@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Trollkarl.Model.Collections;
 
 namespace Trollkarl.Model;
 
@@ -8,6 +9,15 @@ public sealed record CluesAndSecrets(
     ImmutableHashSet<Link> Links)
 {
     public static CluesAndSecrets Empty { get; } = new(EmptyEntries<Clue>(), EmptyEntries<Secret>(), []);
+
+    public bool Equals(CluesAndSecrets? other)
+        => other is not null
+            && Clues.HasEqualEntries(other.Clues)
+            && Secrets.HasEqualEntries(other.Secrets)
+            && Links.SetEquals(other.Links);
+
+    public override int GetHashCode()
+        => HashCode.Combine(Clues.UnorderedHashCode(), Secrets.UnorderedHashCode(), Links.UnorderedHashCode());
 
     private static ImmutableDictionary<Id<T>, T> EmptyEntries<T>()
         where T : IFillable<T>

@@ -7,6 +7,56 @@ internal sealed class CluesAndSecretsTests
     private static readonly Id<Secret> SecretId = new(2);
 
     [Test]
+    public void SeparatelyBuiltEqualContentsAreEqual()
+    {
+        var cluesAndSecrets = WithClue("Wet footprints").AddLink(ClueId, SecretId);
+
+        var other = WithClue("Wet footprints").AddLink(ClueId, SecretId);
+
+        Assert.That(cluesAndSecrets, Is.EqualTo(other));
+    }
+
+    [Test]
+    public void SeparatelyBuiltEqualContentsHaveEqualHashCodes()
+    {
+        var cluesAndSecrets = WithClue("Wet footprints").AddLink(ClueId, SecretId);
+
+        var other = WithClue("Wet footprints").AddLink(ClueId, SecretId);
+
+        Assert.That(cluesAndSecrets.GetHashCode(), Is.EqualTo(other.GetHashCode()));
+    }
+
+    [Test]
+    public void DifferentCluesAreNotEqual()
+    {
+        var cluesAndSecrets = WithClue("Wet footprints");
+
+        var other = WithClue("A torn letter");
+
+        Assert.That(cluesAndSecrets, Is.Not.EqualTo(other));
+    }
+
+    [Test]
+    public void DifferentSecretsAreNotEqual()
+    {
+        var cluesAndSecrets = WithSecret("The miller drowned his brother");
+
+        var other = WithSecret("The mill wheel is cursed");
+
+        Assert.That(cluesAndSecrets, Is.Not.EqualTo(other));
+    }
+
+    [Test]
+    public void DifferentLinksAreNotEqual()
+    {
+        var cluesAndSecrets = CluesAndSecrets.Empty.AddLink(ClueId, SecretId);
+
+        var other = CluesAndSecrets.Empty.AddLink(OtherClueId, SecretId);
+
+        Assert.That(cluesAndSecrets, Is.Not.EqualTo(other));
+    }
+
+    [Test]
     public void AddingLinkLinksPair()
     {
         var cluesAndSecrets = CluesAndSecrets.Empty;
@@ -69,4 +119,16 @@ internal sealed class CluesAndSecretsTests
 
         Assert.That(filtered.IsLinked(ClueId, missingSecretId), Is.False);
     }
+
+    private static CluesAndSecrets WithClue(string text)
+        => CluesAndSecrets.Empty with
+        {
+            Clues = CluesAndSecrets.Empty.Clues.SetItem(ClueId, Clue.Empty with { Text = text })
+        };
+
+    private static CluesAndSecrets WithSecret(string text)
+        => CluesAndSecrets.Empty with
+        {
+            Secrets = CluesAndSecrets.Empty.Secrets.SetItem(SecretId, Secret.Empty with { Text = text })
+        };
 }
