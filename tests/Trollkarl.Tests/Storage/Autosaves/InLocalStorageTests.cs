@@ -7,7 +7,7 @@ internal sealed class InLocalStorageTests
 {
     private const string DocumentKey = "trollkarl/document";
     private const string FileNameKey = "trollkarl/file-name";
-    private const string UnsavedChangesKey = "trollkarl/unsaved-changes";
+    private const string UnsavedChangesKey = "trollkarl/unsaved-changes-flag";
 
     [Test]
     public async Task RestoringUnreadableAutosaveFails()
