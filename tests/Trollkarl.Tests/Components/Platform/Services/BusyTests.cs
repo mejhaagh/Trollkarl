@@ -17,7 +17,7 @@ internal sealed class BusyTests
             return Task.CompletedTask;
         });
 
-        Assert.That(steps, Is.EqualTo(new[] { "announced", "work" }));
+        Assert.That(steps, Is.EqualTo(["announced", "work"]));
     }
 
     [Test]

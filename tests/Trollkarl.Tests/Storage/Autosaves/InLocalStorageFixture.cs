@@ -28,10 +28,12 @@ internal sealed class InLocalStorageFixture : IDisposable
         => _localStorage.Setup<string?>("read", key).SetResult(text);
 
     public IReadOnlyList<object?> WrittenTo(string key)
-        => _localStorage.Invocations["write"]
-            .Where(write => Equals(write.Arguments[0], key))
-            .Select(write => write.Arguments[1])
-            .ToList();
+        =>
+        [
+            .. _localStorage.Invocations["write"]
+                .Where(write => Equals(write.Arguments[0], key))
+                .Select(write => write.Arguments[1])
+        ];
 
     public bool IsRemoved(string key)
         => _localStorage.Invocations["remove"].Any(remove => Equals(remove.Arguments[0], key));

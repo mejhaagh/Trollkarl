@@ -42,7 +42,7 @@ internal sealed class InLocalStorageTests
 
         await fixture.Autosave.Store(WorkingCopy.Empty with { FileName = new KnownFileName("mill.vson") });
 
-        Assert.That(fixture.WrittenTo(FileNameKey), Is.EqualTo(new[] { "mill.vson" }));
+        Assert.That(fixture.WrittenTo(FileNameKey), Is.EqualTo(["mill.vson"]));
     }
 
     [Test]
@@ -63,7 +63,7 @@ internal sealed class InLocalStorageTests
 
         await fixture.Autosave.Store(WorkingCopy.Empty with { HasUnsavedChanges = true });
 
-        Assert.That(fixture.WrittenTo(UnsavedChangesKey), Is.EqualTo(new[] { bool.TrueString }));
+        Assert.That(fixture.WrittenTo(UnsavedChangesKey), Is.EqualTo([bool.TrueString]));
     }
 
     [Test]
