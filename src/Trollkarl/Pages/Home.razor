@@ -1,5 +1,4 @@
 @page "/"
-@using Trollkarl.Model.Storage
 
 <PageTitle>@TabTitle</PageTitle>
 
@@ -7,36 +6,9 @@
 
     @* document actions *@
     <header class="document-header">
-        <Toolbar Label="Document">
-
-            @* new *@
-            <ConfirmingButton Label="New"
-                              IsConfirmationRequired="@_workingCopy.HasUnsavedChanges"
-                              ConfirmationTitle="New mystery"
-                              ConfirmationMessage="Starting a new mystery replaces the current one. Unsaved changes will be lost."
-                              IsEnabled="@HasContent"
-                              OnClick="StartNew"/>
-
-            @* load *@
-            <OpenFileButton Label="Load"
-                            Accept="@Names.FileExtension"
-                            IsConfirmationRequired="@_workingCopy.HasUnsavedChanges"
-                            ConfirmationTitle="Load mystery"
-                            ConfirmationMessage="Loading a file replaces the current mystery. Unsaved changes will be lost."
-                            OnOpen="Load"/>
-
-            @* save *@
-            <SaveFileButton Label="Save"
-                            Title="Save mystery"
-                            Extension="@Names.FileExtension"
-                            FileName="@FileName"
-                            Write="Write"
-                            IsEnabled="@_workingCopy.HasUnsavedChanges"
-                            OnSaved="MarkSaved"/>
-
-            @* busy *@
-            <BusyIndicator/>
-        </Toolbar>
+        <DocumentToolbar Title="@TabTitle"
+                         @bind-Value:get="_workingCopy"
+                         @bind-Value:set="SetWorkingCopy"/>
     </header>
 
     @* document *@
