@@ -14,6 +14,9 @@ public sealed partial class EditView
     [Parameter, EditorRequired]
     public string Title { get; set; } = string.Empty;
 
+    [Parameter, EditorRequired]
+    public EventCallback OnOpenPlaceholder { get; set; }
+
     private Document Document => Value.Document;
 
     private Task SetMystery(Model.Mystery value)

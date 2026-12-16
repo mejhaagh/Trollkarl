@@ -7,6 +7,14 @@ namespace Trollkarl.Pages;
 public sealed partial class Home(IAutosave autosave)
 {
     private WorkingCopy _workingCopy = WorkingCopy.Empty;
+    private View _view = View.Editing;
+
+    // The view the page shows; every view other than editing returns to editing.
+    private enum View
+    {
+        Editing,
+        Placeholder,
+    }
 
     private string TabTitle
         => string.IsNullOrWhiteSpace(_workingCopy.Document.Mystery.Title)
@@ -25,4 +33,10 @@ public sealed partial class Home(IAutosave autosave)
         _workingCopy = value;
         return autosave.Store(value);
     }
+
+    private void OpenPlaceholder()
+        => _view = View.Placeholder;
+
+    private void ReturnToEditing()
+        => _view = View.Editing;
 }

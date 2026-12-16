@@ -16,6 +16,7 @@ internal sealed class HomeFixture : IDisposable
         Autosave = new StubAutosave(autosaved);
         _context.Services.AddSingleton<IAutosave>(Autosave);
         _context.ComponentFactories.AddStub<EditView>();
+        _context.ComponentFactories.AddStub<PlaceholderView>();
         _home = _context.Render<Home>();
     }
 
@@ -24,6 +25,10 @@ internal sealed class HomeFixture : IDisposable
     public string ViewTitle => View.Parameters.Get(view => view.Title);
 
     public WorkingCopy ViewValue => View.Parameters.Get(view => view.Value);
+
+    public bool IsEditing => _home.HasComponent<Stub<EditView>>();
+
+    public bool IsShowingPlaceholder => _home.HasComponent<Stub<PlaceholderView>>();
 
     private Stub<EditView> View => _home.FindComponent<Stub<EditView>>().Instance;
 
@@ -40,6 +45,21 @@ internal sealed class HomeFixture : IDisposable
     {
         var valueChanged = View.Parameters.Get(view => view.ValueChanged);
         _home.InvokeAsync(() => valueChanged.InvokeAsync(workingCopy)).Wait();
+    }
+
+    public void OpenPlaceholder()
+    {
+        var open = View.Parameters.Get(view => view.OnOpenPlaceholder);
+        _home.InvokeAsync(() => open.InvokeAsync()).Wait();
+    }
+
+    public void GoBack()
+    {
+        var goBack = _home
+            .FindComponent<Stub<PlaceholderView>>()
+            .Instance.Parameters
+            .Get(view => view.OnBack);
+        _home.InvokeAsync(() => goBack.InvokeAsync()).Wait();
     }
 
     public void Dispose()

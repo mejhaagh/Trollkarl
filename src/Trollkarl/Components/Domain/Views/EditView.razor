@@ -3,7 +3,12 @@
 
 <ToolbarFrame>
     <Header>
-        <Toolbar Label="Document">
+        <Toolbar Label="Edit">
+
+            @* views *@
+            <button type="button" @onclick="OnOpenPlaceholder">Placeholder</button>
+
+            @* document *@
             <DocumentActions Title="@Title"
                              @bind-Value:get="Value"
                              @bind-Value:set="Change"/>

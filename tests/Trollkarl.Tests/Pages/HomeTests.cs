@@ -65,4 +65,44 @@ internal sealed class HomeTests
 
         Assert.That(fixture.Autosave.StoredWorkingCopy, Is.EqualTo(Mill));
     }
+
+    [Test]
+    public void StartingShowsEditView()
+    {
+        using var fixture = HomeFixture.WithAutosave(Mill);
+
+        Assert.That(fixture.IsEditing, Is.True);
+    }
+
+    [Test]
+    public void OpeningViewFromEditViewShowsIt()
+    {
+        using var fixture = HomeFixture.WithoutAutosave();
+
+        fixture.OpenPlaceholder();
+
+        Assert.That(fixture.IsShowingPlaceholder, Is.True);
+    }
+
+    [Test]
+    public void GoingBackShowsEditView()
+    {
+        using var fixture = HomeFixture.WithoutAutosave();
+        fixture.OpenPlaceholder();
+
+        fixture.GoBack();
+
+        Assert.That(fixture.IsEditing, Is.True);
+    }
+
+    [Test]
+    public void GoingBackKeepsWorkingCopy()
+    {
+        using var fixture = HomeFixture.WithAutosave(Mill);
+        fixture.OpenPlaceholder();
+
+        fixture.GoBack();
+
+        Assert.That(fixture.ViewValue, Is.EqualTo(Mill));
+    }
 }

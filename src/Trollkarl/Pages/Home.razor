@@ -4,7 +4,16 @@
 <PageTitle>@TabTitle</PageTitle>
 
 <div class="page">
-    <EditView Title="@TabTitle"
-              @bind-Value:get="_workingCopy"
-              @bind-Value:set="SetWorkingCopy"/>
+    @switch (_view)
+    {
+        case View.Editing:
+            <EditView Title="@TabTitle"
+                      @bind-Value:get="_workingCopy"
+                      @bind-Value:set="SetWorkingCopy"
+                      OnOpenPlaceholder="OpenPlaceholder"/>
+            break;
+        case View.Placeholder:
+            <PlaceholderView OnBack="ReturnToEditing"/>
+            break;
+    }
 </div>
