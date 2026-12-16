@@ -19,77 +19,49 @@ internal sealed class HomeTests
     {
         using var fixture = HomeFixture.WithAutosave(Mill);
 
-        Assert.That(fixture.ToolbarValue, Is.EqualTo(Mill));
+        Assert.That(fixture.ViewValue, Is.EqualTo(Mill));
     }
 
     [Test]
-    public void StartingShowsAutosavedDocument()
-    {
-        using var fixture = HomeFixture.WithAutosave(Mill);
-
-        Assert.That(fixture.Title, Is.EqualTo("The Drowned Mill"));
-    }
-
-    [Test]
-    public void StartingWithUnreadableAutosaveShowsEmptyMystery()
+    public void StartingWithUnreadableAutosaveGivesEmptyWorkingCopy()
     {
         using var fixture = HomeFixture.WithUnreadableAutosave();
 
-        Assert.That(fixture.Title, Is.Empty);
+        Assert.That(fixture.ViewValue, Is.EqualTo(WorkingCopy.Empty));
     }
 
     [Test]
-    public void EditingMarksUnsavedChanges()
-    {
-        using var fixture = HomeFixture.WithoutAutosave();
-
-        fixture.TypeTitle("The Drowned Mill");
-
-        Assert.That(fixture.ToolbarValue.HasUnsavedChanges, Is.True);
-    }
-
-    [Test]
-    public void EditingAutosavesDocument()
-    {
-        using var fixture = HomeFixture.WithoutAutosave();
-
-        fixture.TypeTitle("The Drowned Mill");
-
-        Assert.That(fixture.Autosave.StoredWorkingCopy?.Document.Mystery.Title, Is.EqualTo("The Drowned Mill"));
-    }
-
-    [Test]
-    public void ToolbarIsTitledAfterMystery()
+    public void ViewIsTitledAfterMystery()
     {
         using var fixture = HomeFixture.WithAutosave(Mill);
 
-        Assert.That(fixture.ToolbarTitle, Is.EqualTo("The Drowned Mill"));
+        Assert.That(fixture.ViewTitle, Is.EqualTo("The Drowned Mill"));
     }
 
     [Test]
-    public void ToolbarOfUntitledMysteryIsTitledUnnamed()
+    public void ViewOfUntitledMysteryIsTitledUnnamed()
     {
         using var fixture = HomeFixture.WithoutAutosave();
 
-        Assert.That(fixture.ToolbarTitle, Is.EqualTo("Unnamed mystery"));
+        Assert.That(fixture.ViewTitle, Is.EqualTo("Unnamed mystery"));
     }
 
     [Test]
-    public void ChangingFromToolbarShowsNewDocument()
+    public void ChangingFromViewGivesViewNewWorkingCopy()
     {
         using var fixture = HomeFixture.WithoutAutosave();
 
-        fixture.ChangeFromToolbar(Mill);
+        fixture.ChangeFromView(Mill);
 
-        Assert.That(fixture.Title, Is.EqualTo("The Drowned Mill"));
+        Assert.That(fixture.ViewValue, Is.EqualTo(Mill));
     }
 
     [Test]
-    public void ChangingFromToolbarAutosavesWorkingCopy()
+    public void ChangingFromViewAutosavesWorkingCopy()
     {
         using var fixture = HomeFixture.WithoutAutosave();
 
-        fixture.ChangeFromToolbar(Mill);
+        fixture.ChangeFromView(Mill);
 
         Assert.That(fixture.Autosave.StoredWorkingCopy, Is.EqualTo(Mill));
     }

@@ -1,7 +1,6 @@
 using Bunit.TestDoubles;
 using Microsoft.Extensions.DependencyInjection;
-using Trollkarl.Components.Domain;
-using Trollkarl.Components.Platform.Services;
+using Trollkarl.Components.Domain.Views;
 using Trollkarl.Pages;
 using Trollkarl.Storage;
 
@@ -15,23 +14,18 @@ internal sealed class HomeFixture : IDisposable
     private HomeFixture(RestoreResult autosaved)
     {
         Autosave = new StubAutosave(autosaved);
-        _context.JSInterop.Mode = JSRuntimeMode.Loose;
-        _context.Services.AddPlatformServices();
         _context.Services.AddSingleton<IAutosave>(Autosave);
-        _context.ComponentFactories.AddStub<DocumentToolbar>();
-        _context.ComponentFactories.AddStub<CluesAndSecrets>();
+        _context.ComponentFactories.AddStub<EditView>();
         _home = _context.Render<Home>();
     }
 
     public StubAutosave Autosave { get; }
 
-    public string? Title => _home.Find("#title").GetAttribute("value");
+    public string ViewTitle => View.Parameters.Get(view => view.Title);
 
-    public string ToolbarTitle => Toolbar.Parameters.Get(toolbar => toolbar.Title);
+    public WorkingCopy ViewValue => View.Parameters.Get(view => view.Value);
 
-    public WorkingCopy ToolbarValue => Toolbar.Parameters.Get(toolbar => toolbar.Value);
-
-    private Stub<DocumentToolbar> Toolbar => _home.FindComponent<Stub<DocumentToolbar>>().Instance;
+    private Stub<EditView> View => _home.FindComponent<Stub<EditView>>().Instance;
 
     public static HomeFixture WithoutAutosave()
         => new(new Restored(WorkingCopy.Empty));
@@ -42,12 +36,9 @@ internal sealed class HomeFixture : IDisposable
     public static HomeFixture WithUnreadableAutosave()
         => new(new RestoreFailed());
 
-    public void TypeTitle(string title)
-        => _home.Find("#title").Input(title);
-
-    public void ChangeFromToolbar(WorkingCopy workingCopy)
+    public void ChangeFromView(WorkingCopy workingCopy)
     {
-        var valueChanged = Toolbar.Parameters.Get(toolbar => toolbar.ValueChanged);
+        var valueChanged = View.Parameters.Get(view => view.ValueChanged);
         _home.InvokeAsync(() => valueChanged.InvokeAsync(workingCopy)).Wait();
     }
 

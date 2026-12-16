@@ -1,29 +1,10 @@
 @page "/"
+@using Trollkarl.Components.Domain.Views
 
 <PageTitle>@TabTitle</PageTitle>
 
 <div class="page">
-
-    @* document actions *@
-    <header class="document-header">
-        <DocumentToolbar Title="@TabTitle"
-                         @bind-Value:get="_workingCopy"
-                         @bind-Value:set="SetWorkingCopy"/>
-    </header>
-
-    @* document *@
-    <main class="mystery">
-
-        @* mystery *@
-        <Panel Title="Mystery">
-            <Mystery @bind-Value:get="Document.Mystery"
-                     @bind-Value:set="SetMystery"/>
-        </Panel>
-
-        @* clues and secrets *@
-        <Panel Title="Clues & Secrets">
-            <CluesAndSecrets @bind-Value:get="Document.CluesAndSecrets"
-                             @bind-Value:set="SetCluesAndSecrets"/>
-        </Panel>
-    </main>
+    <EditView Title="@TabTitle"
+              @bind-Value:get="_workingCopy"
+              @bind-Value:set="SetWorkingCopy"/>
 </div>

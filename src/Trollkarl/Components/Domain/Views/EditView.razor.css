@@ -1,0 +1,25 @@
+.document-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 1rem 0 0.5rem;
+    background: var(--background);
+}
+
+.document-header::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 0.5rem;
+    background: linear-gradient(var(--background), transparent);
+    pointer-events: none;
+}
+
+.mystery {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 2rem 0;
+}
