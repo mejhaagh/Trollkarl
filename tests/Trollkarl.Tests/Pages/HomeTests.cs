@@ -1,155 +1,51 @@
 using Trollkarl.Model;
-using Trollkarl.Model.Storage;
 using Trollkarl.Storage;
 
 namespace Trollkarl.Tests.Pages;
 
 internal sealed class HomeTests
 {
-    [Test]
-    public void LoadingFileReplacesDocument()
+    private static readonly WorkingCopy Mill = WorkingCopy.Empty with
     {
-        using var fixture = HomeFixture.WithoutAutosave();
-        fixture.Serializer.LoadResult = new Loaded(Document.Empty with
+        Document = Document.Empty with
         {
             Mystery = Mystery.Empty with { Title = "The Drowned Mill" }
-        });
+        },
+        FileName = new KnownFileName("mill.vson")
+    };
 
-        fixture.LoadFile("mill.vson");
+    [Test]
+    public void StartingRestoresAutosavedWorkingCopy()
+    {
+        using var fixture = HomeFixture.WithAutosave(Mill);
+
+        Assert.That(fixture.ToolbarValue, Is.EqualTo(Mill));
+    }
+
+    [Test]
+    public void StartingShowsAutosavedDocument()
+    {
+        using var fixture = HomeFixture.WithAutosave(Mill);
 
         Assert.That(fixture.Title, Is.EqualTo("The Drowned Mill"));
     }
 
     [Test]
-    public void LoadingFileThatFailsKeepsDocument()
+    public void StartingWithUnreadableAutosaveShowsEmptyMystery()
     {
-        using var fixture = HomeFixture.WithoutAutosave();
-        fixture.Serializer.LoadResult = new Failed("The file is not a valid mystery.");
-        fixture.TypeTitle("The Drowned Mill");
+        using var fixture = HomeFixture.WithUnreadableAutosave();
 
-        fixture.LoadFile("broken.vson");
-
-        Assert.That(fixture.Title, Is.EqualTo("The Drowned Mill"));
+        Assert.That(fixture.Title, Is.Empty);
     }
 
     [Test]
-    public void SavingAfterLoadingOffersLoadedFileName()
-    {
-        using var fixture = HomeFixture.WithoutAutosave();
-        fixture.LoadFile("mill.vson");
-        fixture.TypeTitle("The Drowned Mill");
-
-        fixture.ClickSave();
-
-        Assert.That(fixture.OfferedFileName, Is.EqualTo("mill"));
-    }
-
-    [Test]
-    public void SavingOffersTitleAsFileName()
-    {
-        using var fixture = HomeFixture.WithoutAutosave();
-        fixture.TypeTitle("The Drowned Mill");
-
-        fixture.ClickSave();
-
-        Assert.That(fixture.OfferedFileName, Is.EqualTo("The Drowned Mill"));
-    }
-
-    [Test]
-    public void SavingUntitledMysteryOffersUnnamedFileName()
-    {
-        using var fixture = HomeFixture.WithoutAutosave();
-        fixture.TypeTitle("The Drowned Mill");
-        fixture.TypeTitle(string.Empty);
-
-        fixture.ClickSave();
-
-        Assert.That(fixture.OfferedFileName, Is.EqualTo("Unnamed mystery"));
-    }
-
-    [Test]
-    public void SavingAgainOffersLastFileName()
-    {
-        using var fixture = HomeFixture.WithoutAutosave();
-        fixture.TypeTitle("The Drowned Mill");
-        fixture.ClickSave();
-        fixture.TypeFileName("mill-draft");
-        fixture.ConfirmSaving();
-        fixture.TypeTitle("The Flooded Mill");
-
-        fixture.ClickSave();
-
-        Assert.That(fixture.OfferedFileName, Is.EqualTo("mill-draft"));
-    }
-
-    [Test]
-    public void SavingSerializesCurrentDocument()
-    {
-        using var fixture = HomeFixture.WithoutAutosave();
-        fixture.TypeTitle("The Drowned Mill");
-        fixture.ClickSave();
-
-        fixture.ConfirmSaving();
-
-        Assert.That(fixture.Serializer.SavedDocument?.Mystery.Title, Is.EqualTo("The Drowned Mill"));
-    }
-
-    [Test]
-    public void SavingIsUnavailableWithoutChanges()
-    {
-        using var fixture = HomeFixture.WithoutAutosave();
-
-        Assert.That(fixture.IsSaveEnabled, Is.False);
-    }
-
-    [Test]
-    public void SavingIsAvailableAfterEditing()
+    public void EditingMarksUnsavedChanges()
     {
         using var fixture = HomeFixture.WithoutAutosave();
 
         fixture.TypeTitle("The Drowned Mill");
 
-        Assert.That(fixture.IsSaveEnabled, Is.True);
-    }
-
-    [Test]
-    public void SavingIsUnavailableAfterSaving()
-    {
-        using var fixture = HomeFixture.WithoutAutosave();
-        fixture.TypeTitle("The Drowned Mill");
-        fixture.ClickSave();
-
-        fixture.ConfirmSaving();
-
-        Assert.That(fixture.IsSaveEnabled, Is.False);
-    }
-
-    [Test]
-    public void StartingRestoresAutosavedDocument()
-    {
-        using var fixture = HomeFixture.WithAutosave(WorkingCopy.Empty with
-        {
-            Document = Document.Empty with
-            {
-                Mystery = Mystery.Empty with { Title = "The Drowned Mill" }
-            }
-        });
-
-        Assert.That(fixture.Title, Is.EqualTo("The Drowned Mill"));
-    }
-
-    [Test]
-    public void SavingAfterStartingOffersAutosavedFileName()
-    {
-        using var fixture = HomeFixture.WithAutosave(WorkingCopy.Empty with
-        {
-            FileName = new KnownFileName("mill.vson"),
-            HasUnsavedChanges = true
-        });
-
-        fixture.ClickSave();
-
-        Assert.That(fixture.OfferedFileName, Is.EqualTo("mill"));
+        Assert.That(fixture.ToolbarValue.HasUnsavedChanges, Is.True);
     }
 
     [Test]
@@ -163,142 +59,38 @@ internal sealed class HomeTests
     }
 
     [Test]
-    public void LoadingFileAutosavesDocumentAndFileName()
+    public void ToolbarIsTitledAfterMystery()
     {
-        using var fixture = HomeFixture.WithoutAutosave();
-        var document = Document.Empty with
-        {
-            Mystery = Mystery.Empty with { Title = "The Drowned Mill" }
-        };
-        fixture.Serializer.LoadResult = new Loaded(document);
+        using var fixture = HomeFixture.WithAutosave(Mill);
 
-        fixture.LoadFile("mill.vson");
-
-        Assert.That(fixture.Autosave.StoredWorkingCopy, Is.EqualTo(new WorkingCopy(document, new KnownFileName("mill.vson"), false)));
+        Assert.That(fixture.ToolbarTitle, Is.EqualTo("The Drowned Mill"));
     }
 
     [Test]
-    public void SavingAutosavesFileName()
-    {
-        using var fixture = HomeFixture.WithoutAutosave();
-        fixture.TypeTitle("The Drowned Mill");
-        fixture.ClickSave();
-        fixture.TypeFileName("mill-draft");
-
-        fixture.ConfirmSaving();
-
-        Assert.That(fixture.Autosave.StoredWorkingCopy?.FileName, Is.EqualTo((FileName)new KnownFileName("mill-draft.vson")));
-    }
-
-    [Test]
-    public void LoadingAfterEditingRequiresConfirmation()
+    public void ToolbarOfUntitledMysteryIsTitledUnnamed()
     {
         using var fixture = HomeFixture.WithoutAutosave();
 
-        fixture.TypeTitle("The Drowned Mill");
-
-        Assert.That(fixture.IsLoadingConfirmationRequired, Is.True);
+        Assert.That(fixture.ToolbarTitle, Is.EqualTo("Unnamed mystery"));
     }
 
     [Test]
-    public void LoadingAfterLoadingRequiresNoConfirmation()
-    {
-        using var fixture = HomeFixture.WithoutAutosave();
-        fixture.TypeTitle("The Drowned Mill");
-
-        fixture.LoadFile("mill.vson");
-
-        Assert.That(fixture.IsLoadingConfirmationRequired, Is.False);
-    }
-
-    [Test]
-    public void LoadingAfterSavingRequiresNoConfirmation()
-    {
-        using var fixture = HomeFixture.WithoutAutosave();
-        fixture.TypeTitle("The Drowned Mill");
-        fixture.ClickSave();
-
-        fixture.ConfirmSaving();
-
-        Assert.That(fixture.IsLoadingConfirmationRequired, Is.False);
-    }
-
-    [Test]
-    public void StartingNewReplacesWorkingCopyWithEmptyOne()
-    {
-        using var fixture = HomeFixture.WithAutosave(new WorkingCopy(
-            Document.Empty with
-            {
-                Mystery = Mystery.Empty with { Title = "The Drowned Mill" }
-            },
-            new KnownFileName("mill.vson"),
-            false));
-
-        fixture.ClickNew();
-
-        Assert.That(fixture.Autosave.StoredWorkingCopy, Is.EqualTo(WorkingCopy.Empty));
-    }
-
-    [Test]
-    public void StartingNewShowsEmptyMystery()
-    {
-        using var fixture = HomeFixture.WithAutosave(WorkingCopy.Empty with
-        {
-            Document = Document.Empty with
-            {
-                Mystery = Mystery.Empty with { Title = "The Drowned Mill" }
-            }
-        });
-
-        fixture.ClickNew();
-
-        Assert.That(fixture.Title, Is.Empty);
-    }
-
-    [Test]
-    public void StartingNewIsUnavailableForEmptyDocument()
+    public void ChangingFromToolbarShowsNewDocument()
     {
         using var fixture = HomeFixture.WithoutAutosave();
 
-        Assert.That(fixture.IsNewEnabled, Is.False);
+        fixture.ChangeFromToolbar(Mill);
+
+        Assert.That(fixture.Title, Is.EqualTo("The Drowned Mill"));
     }
 
     [Test]
-    public void StartingNewIsAvailableAfterEditing()
+    public void ChangingFromToolbarAutosavesWorkingCopy()
     {
         using var fixture = HomeFixture.WithoutAutosave();
 
-        fixture.TypeTitle("The Drowned Mill");
+        fixture.ChangeFromToolbar(Mill);
 
-        Assert.That(fixture.IsNewEnabled, Is.True);
-    }
-
-    [Test]
-    public void StartingNewIsUnavailableAfterUndoingEdits()
-    {
-        using var fixture = HomeFixture.WithoutAutosave();
-        fixture.TypeTitle("The Drowned Mill");
-
-        fixture.TypeTitle(string.Empty);
-
-        Assert.That(fixture.IsNewEnabled, Is.False);
-    }
-
-    [Test]
-    public void StartingNewAfterEditingRequiresConfirmation()
-    {
-        using var fixture = HomeFixture.WithoutAutosave();
-
-        fixture.TypeTitle("The Drowned Mill");
-
-        Assert.That(fixture.IsNewConfirmationRequired, Is.True);
-    }
-
-    [Test]
-    public void StartingWithUnreadableAutosaveShowsEmptyMystery()
-    {
-        using var fixture = HomeFixture.WithUnreadableAutosave();
-
-        Assert.That(fixture.Title, Is.Empty);
+        Assert.That(fixture.Autosave.StoredWorkingCopy, Is.EqualTo(Mill));
     }
 }

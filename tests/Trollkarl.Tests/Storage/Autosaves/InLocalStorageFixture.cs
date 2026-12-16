@@ -3,7 +3,7 @@ using Trollkarl.Components.Platform.Services;
 using Trollkarl.Model.Storage;
 using Trollkarl.Storage;
 using Trollkarl.Storage.Autosaves;
-using Trollkarl.Tests.Pages;
+using Trollkarl.Tests.Storage;
 
 namespace Trollkarl.Tests.Storage.Autosaves;
 

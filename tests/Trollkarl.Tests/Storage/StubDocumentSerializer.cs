@@ -1,7 +1,7 @@
 using Trollkarl.Model;
 using Trollkarl.Model.Storage;
 
-namespace Trollkarl.Tests.Pages;
+namespace Trollkarl.Tests.Storage;
 
 internal sealed class StubDocumentSerializer : IDocumentSerializer
 {
