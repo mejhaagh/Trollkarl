@@ -1,4 +1,4 @@
-.document-header {
+.toolbar-header {
     position: sticky;
     top: 0;
     z-index: 1;
@@ -6,7 +6,7 @@
     background: var(--background);
 }
 
-.document-header::after {
+.toolbar-header::after {
     content: "";
     position: absolute;
     top: 100%;
@@ -17,7 +17,7 @@
     pointer-events: none;
 }
 
-.mystery {
+.content {
     display: flex;
     flex-direction: column;
     gap: 1rem;

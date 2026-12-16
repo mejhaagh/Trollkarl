@@ -1,25 +1,25 @@
 @using Trollkarl.Storage
 @inherits ValueComponent<WorkingCopy>
 
-@* document actions *@
-<header class="document-header">
-    <DocumentToolbar Title="@Title"
-                     @bind-Value:get="Value"
-                     @bind-Value:set="Change"/>
-</header>
+<ToolbarFrame>
+    <Header>
+        <DocumentToolbar Title="@Title"
+                         @bind-Value:get="Value"
+                         @bind-Value:set="Change"/>
+    </Header>
 
-@* document *@
-<main class="mystery">
+    <ChildContent>
 
-    @* mystery *@
-    <Panel Title="Mystery">
-        <Mystery @bind-Value:get="Document.Mystery"
-                 @bind-Value:set="SetMystery"/>
-    </Panel>
+        @* mystery *@
+        <Panel Title="Mystery">
+            <Mystery @bind-Value:get="Document.Mystery"
+                     @bind-Value:set="SetMystery"/>
+        </Panel>
 
-    @* clues and secrets *@
-    <Panel Title="Clues & Secrets">
-        <CluesAndSecrets @bind-Value:get="Document.CluesAndSecrets"
-                         @bind-Value:set="SetCluesAndSecrets"/>
-    </Panel>
-</main>
+        @* clues and secrets *@
+        <Panel Title="Clues & Secrets">
+            <CluesAndSecrets @bind-Value:get="Document.CluesAndSecrets"
+                             @bind-Value:set="SetCluesAndSecrets"/>
+        </Panel>
+    </ChildContent>
+</ToolbarFrame>
