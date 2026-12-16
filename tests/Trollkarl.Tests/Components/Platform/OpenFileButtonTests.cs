@@ -105,8 +105,18 @@ internal sealed class OpenFileButtonTests
         Assert.That(filePickers.Invocations["show"], Has.Count.EqualTo(1));
     }
 
+    [Test]
+    public void DisabledButtonCannotBeClicked()
+    {
+        using BunitContext context = new();
+
+        var button = RenderOpenFileButton(context, _ => Task.CompletedTask, isEnabled: false);
+
+        Assert.That(button.Find("button").HasAttribute("disabled"), Is.True);
+    }
+
     private static IRenderedComponent<OpenFileButton> RenderOpenFileButton(BunitContext context,
-        Func<OpenedFile, Task> onOpen, bool isConfirmationRequired = false)
+        Func<OpenedFile, Task> onOpen, bool isConfirmationRequired = false, bool isEnabled = true)
     {
         context.JSInterop.Mode = JSRuntimeMode.Loose;
         context.Services.AddPlatformServices();
@@ -116,6 +126,7 @@ internal sealed class OpenFileButtonTests
             .Add(button => button.IsConfirmationRequired, isConfirmationRequired)
             .Add(button => button.ConfirmationTitle, "Load mystery")
             .Add(button => button.ConfirmationMessage, "Unsaved changes will be lost.")
+            .Add(button => button.IsEnabled, isEnabled)
             .Add(button => button.OnOpen, onOpen));
     }
 }

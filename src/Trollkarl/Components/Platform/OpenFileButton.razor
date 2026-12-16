@@ -1,3 +1,5 @@
+@inherits ActionButton
+
 <div class="open-file-button">
 
     @* button *@
@@ -5,6 +7,7 @@
                       IsConfirmationRequired="@IsConfirmationRequired"
                       ConfirmationTitle="@ConfirmationTitle"
                       ConfirmationMessage="@ConfirmationMessage"
+                      IsEnabled="@IsEnabled"
                       OnClick="ShowPicker"/>
 
     @* hidden file input whose picker the button opens *@

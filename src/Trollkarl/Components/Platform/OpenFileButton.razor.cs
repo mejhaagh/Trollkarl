@@ -13,9 +13,6 @@ public sealed partial class OpenFileButton(FilePickers filePickers, Busy busy)
 {
     private InputFile _input = null!;
 
-    [Parameter, EditorRequired]
-    public string Label { get; set; } = string.Empty;
-
     /// <summary>
     /// The file types the picker offers, such as <c>.txt</c>, as in the <c>accept</c> attribute of a file input.
     /// </summary>

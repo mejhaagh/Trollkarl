@@ -10,9 +10,6 @@ public sealed partial class SaveFileButton(Downloads downloads, Busy busy)
 {
     private SavingOverlay _savingOverlay = null!;
 
-    [Parameter, EditorRequired]
-    public string Label { get; set; } = string.Empty;
-
     /// <summary>
     /// The title of the overlay that asks for the file name.
     /// </summary>
@@ -30,9 +27,6 @@ public sealed partial class SaveFileButton(Downloads downloads, Busy busy)
 
     [Parameter, EditorRequired]
     public Func<Stream, Task> Write { get; set; } = null!;
-
-    [Parameter]
-    public bool IsEnabled { get; set; } = true;
 
     /// <summary>
     /// Receives the name the file was saved under, including the extension.

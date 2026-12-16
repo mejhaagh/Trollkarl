@@ -9,9 +9,6 @@ public sealed partial class ConfirmingButton
 {
     private ConfirmationOverlay _confirmation = null!;
 
-    [Parameter, EditorRequired]
-    public string Label { get; set; } = string.Empty;
-
     [Parameter]
     public bool IsConfirmationRequired { get; set; }
 
@@ -20,9 +17,6 @@ public sealed partial class ConfirmingButton
 
     [Parameter]
     public string ConfirmationMessage { get; set; } = string.Empty;
-
-    [Parameter]
-    public bool IsEnabled { get; set; } = true;
 
     [Parameter]
     public EventCallback OnClick { get; set; }
