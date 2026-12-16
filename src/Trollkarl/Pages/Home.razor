@@ -4,16 +4,12 @@
 <PageTitle>@TabTitle</PageTitle>
 
 <div class="page">
-    @switch (_view)
+    @(_view switch
     {
-        case View.Editing:
-            <EditView Title="@TabTitle"
-                      @bind-Value:get="_workingCopy"
-                      @bind-Value:set="SetWorkingCopy"
-                      OnOpenPlaceholder="OpenPlaceholder"/>
-            break;
-        case View.Placeholder:
-            <PlaceholderView OnBack="ReturnToEditing"/>
-            break;
-    }
+        Editing => @<EditView Title="@TabTitle"
+                              @bind-Value:get="_workingCopy"
+                              @bind-Value:set="SetWorkingCopy"
+                              OnOpenPlaceholder="OpenPlaceholder"/>,
+        Placeholder => @<PlaceholderView OnBack="ReturnToEditing"/>,
+    })
 </div>
