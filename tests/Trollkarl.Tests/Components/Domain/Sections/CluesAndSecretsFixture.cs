@@ -1,11 +1,11 @@
 using AngleSharp.Dom;
 using Bunit.TestDoubles;
-using Trollkarl.Components.Domain;
+using Trollkarl.Components.Domain.Sections;
 using Trollkarl.Components.Platform;
 using Trollkarl.Components.Platform.Connectors;
 using Trollkarl.Components.Platform.Services;
 
-namespace Trollkarl.Tests.Components.Domain;
+namespace Trollkarl.Tests.Components.Domain.Sections;
 
 internal sealed class CluesAndSecretsFixture : IDisposable
 {

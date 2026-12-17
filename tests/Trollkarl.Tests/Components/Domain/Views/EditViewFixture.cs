@@ -1,5 +1,6 @@
 using Bunit.TestDoubles;
 using Trollkarl.Components.Domain;
+using Trollkarl.Components.Domain.Sections;
 using Trollkarl.Components.Domain.Views;
 using Trollkarl.Components.Platform.Services;
 using Trollkarl.Storage;
@@ -18,7 +19,7 @@ internal sealed class EditViewFixture : IDisposable
         Value = workingCopy;
         _context.JSInterop.Mode = JSRuntimeMode.Loose;
         _context.Services.AddPlatformServices();
-        _context.ComponentFactories.AddStub<DocumentActions>();
+        _context.ComponentFactories.AddStub<FileActions>();
         _context.ComponentFactories.AddStub<CluesAndSecrets>();
         _view = _context.Render<EditView>(parameters => parameters
             .Add(view => view.Title, Title)
@@ -31,7 +32,7 @@ internal sealed class EditViewFixture : IDisposable
 
     public WorkingCopy ActionsValue => Actions.Parameters.Get(actions => actions.Value);
 
-    private Stub<DocumentActions> Actions => _view.FindComponent<Stub<DocumentActions>>().Instance;
+    private Stub<FileActions> Actions => _view.FindComponent<Stub<FileActions>>().Instance;
 
     private Stub<CluesAndSecrets> CluesAndSecrets => _view.FindComponent<Stub<CluesAndSecrets>>().Instance;
 

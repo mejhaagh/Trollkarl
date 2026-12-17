@@ -1,3 +1,4 @@
+@using Trollkarl.Components.Domain.Sections
 @using Trollkarl.Storage
 @inherits ValueComponent<WorkingCopy>
 
@@ -9,7 +10,7 @@
             <button type="button" @onclick="OnOpenPlaceholder">Placeholder</button>
 
             @* document *@
-            <DocumentActions Title="@Title"
+            <FileActions Title="@Title"
                              @bind-Value:get="Value"
                              @bind-Value:set="Change"/>
         </Toolbar>

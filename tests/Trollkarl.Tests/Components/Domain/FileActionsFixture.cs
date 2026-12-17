@@ -10,20 +10,20 @@ using Trollkarl.Tests.Storage;
 
 namespace Trollkarl.Tests.Components.Domain;
 
-internal sealed class DocumentActionsFixture : IDisposable
+internal sealed class FileActionsFixture : IDisposable
 {
     public const string Title = "The Drowned Mill";
 
     private readonly BunitContext _context = new();
-    private readonly IRenderedComponent<DocumentActions> _actions;
+    private readonly IRenderedComponent<FileActions> _actions;
 
-    public DocumentActionsFixture(WorkingCopy workingCopy)
+    public FileActionsFixture(WorkingCopy workingCopy)
     {
         Value = workingCopy;
         _context.JSInterop.Mode = JSRuntimeMode.Loose;
         _context.Services.AddPlatformServices();
         _context.Services.AddSingleton<IDocumentSerializer>(Serializer);
-        _actions = _context.Render<DocumentActions>(parameters => parameters
+        _actions = _context.Render<FileActions>(parameters => parameters
             .Add(actions => actions.Title, Title)
             .Bind(actions => actions.Value, Value, changed => Value = changed));
     }

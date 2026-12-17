@@ -7,7 +7,7 @@ using Trollkarl.Components.Platform.Types;
 using Trollkarl.Model;
 using static Trollkarl.Components.Platform.Types.LinkState;
 
-namespace Trollkarl.Components.Domain;
+namespace Trollkarl.Components.Domain.Sections;
 
 public sealed partial class CluesAndSecrets(Clicks clicks) : IDisposable
 {

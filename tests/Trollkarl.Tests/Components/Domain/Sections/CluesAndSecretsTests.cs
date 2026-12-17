@@ -2,7 +2,7 @@ using Trollkarl.Components.Platform.Connectors;
 using Trollkarl.Components.Platform.Types;
 using Trollkarl.Model;
 
-namespace Trollkarl.Tests.Components.Domain;
+namespace Trollkarl.Tests.Components.Domain.Sections;
 
 internal sealed class CluesAndSecretsTests
 {

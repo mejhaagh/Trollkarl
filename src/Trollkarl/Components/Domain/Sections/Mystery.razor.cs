@@ -1,4 +1,4 @@
-namespace Trollkarl.Components.Domain;
+namespace Trollkarl.Components.Domain.Sections;
 
 public sealed partial class Mystery
 {

@@ -9,7 +9,7 @@ namespace Trollkarl.Components.Domain;
 /// <summary>
 /// The actions that replace, load or save the working copy as a whole.
 /// </summary>
-public sealed partial class DocumentActions(IDocumentSerializer serializer)
+public sealed partial class FileActions(IDocumentSerializer serializer)
 {
     /// <summary>
     /// The mystery's title as shown to the user, offered as the file name when the working copy has none.
