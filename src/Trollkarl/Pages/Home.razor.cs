@@ -1,4 +1,5 @@
 using JetBrains.Annotations;
+using Trollkarl.Model;
 using Trollkarl.Storage;
 
 namespace Trollkarl.Pages;
@@ -8,10 +9,7 @@ public sealed partial class Home(IAutosave autosave)
 {
     private WorkingCopy _workingCopy = WorkingCopy.Empty;
 
-    private string TabTitle
-        => string.IsNullOrWhiteSpace(_workingCopy.Document.Mystery.Title)
-            ? "Unnamed mystery"
-            : _workingCopy.Document.Mystery.Title;
+    private string TabTitle => _workingCopy.Document.Mystery.ShownTitle;
 
     protected override async Task OnInitializedAsync()
         => _workingCopy = await autosave.Restore() switch
