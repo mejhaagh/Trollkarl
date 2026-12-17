@@ -15,13 +15,29 @@ internal sealed class EditViewTests
     };
 
     [Test]
+    public void TabIsTitledEditingMystery()
+    {
+        using EditViewFixture fixture = new(Mill);
+
+        Assert.That(fixture.TabTitle, Is.EqualTo("Editing: The Drowned Mill"));
+    }
+
+    [Test]
+    public void TabOfUntitledMysteryIsTitledEditingUnnamed()
+    {
+        using EditViewFixture fixture = new(WorkingCopy.Empty);
+
+        Assert.That(fixture.TabTitle, Is.EqualTo("Editing: Unnamed mystery"));
+    }
+
+    [Test]
     public void EditingMysteryChangesDocument()
     {
         using EditViewFixture fixture = new(WorkingCopy.Empty);
 
         fixture.TypeTitle("The Drowned Mill");
 
-        Assert.That(fixture.Value.Document.Mystery.Title, Is.EqualTo("The Drowned Mill"));
+        Assert.That(fixture.ActiveWorkingCopy.Document.Mystery.Title, Is.EqualTo("The Drowned Mill"));
     }
 
     [Test]
@@ -33,7 +49,7 @@ internal sealed class EditViewTests
 
         fixture.ChangeCluesAndSecrets(cluesAndSecrets);
 
-        Assert.That(fixture.Value.Document.CluesAndSecrets, Is.EqualTo(cluesAndSecrets));
+        Assert.That(fixture.ActiveWorkingCopy.Document.CluesAndSecrets, Is.EqualTo(cluesAndSecrets));
     }
 
     [Test]
@@ -43,15 +59,15 @@ internal sealed class EditViewTests
 
         fixture.TypeTitle("The Drowned Mill");
 
-        Assert.That(fixture.Value.HasUnsavedChanges, Is.True);
+        Assert.That(fixture.ActiveWorkingCopy.HasUnsavedChanges, Is.True);
     }
 
     [Test]
-    public void ActionsGetTitle()
+    public void ActionsGetMysteryTitle()
     {
         using EditViewFixture fixture = new(Mill);
 
-        Assert.That(fixture.ActionsTitle, Is.EqualTo(EditViewFixture.Title));
+        Assert.That(fixture.ActionsTitle, Is.EqualTo("The Drowned Mill"));
     }
 
     [Test]
@@ -69,6 +85,6 @@ internal sealed class EditViewTests
 
         fixture.ChangeFromActions(Mill);
 
-        Assert.That(fixture.Value, Is.EqualTo(Mill));
+        Assert.That(fixture.ActiveWorkingCopy, Is.EqualTo(Mill));
     }
 }

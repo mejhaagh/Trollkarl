@@ -1,16 +1,11 @@
 @page "/"
 @using Trollkarl.Components.Domain.Views
 
-<PageTitle>@TabTitle</PageTitle>
-
 <div class="page">
     <Navigator TView="View" Home="new Editing()" Context="navigator">
         @(navigator.View switch
         {
-            Editing => @<EditView Title="@TabTitle"
-                                  @bind-Value:get="_workingCopy"
-                                  @bind-Value:set="SetWorkingCopy"
-                                  OnOpenPlaceholder="() => navigator.Open(new Placeholder())"/>,
+            Editing => @<EditView OnOpenPlaceholder="() => navigator.Open(new Placeholder())"/>,
             Placeholder => @<PlaceholderView OnBack="navigator.Back"/>,
         })
     </Navigator>

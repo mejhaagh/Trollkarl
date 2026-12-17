@@ -37,7 +37,7 @@ internal sealed class DocumentViewFixture : IDisposable
         _activeDocument.Dispose();
     }
 
-    private sealed class TitleView : DocumentView
+    private sealed class TitleView() : DocumentView("Viewing")
     {
         public Task ChangeTo(WorkingCopy value)
             => Change(value);

@@ -6,18 +6,14 @@ namespace Trollkarl.Components.Domain.Views;
 /// <summary>
 /// The view in which the working copy's document is edited.
 /// </summary>
-public sealed partial class EditView
+public sealed partial class EditView() : DocumentView("Editing")
 {
-    /// <summary>
-    /// The mystery's title as shown to the user.
-    /// </summary>
-    [Parameter, EditorRequired]
-    public string Title { get; set; } = string.Empty;
-
     [Parameter, EditorRequired]
     public EventCallback OnOpenPlaceholder { get; set; }
 
-    private Document Document => Value.Document;
+    private string MysteryTitle => Document.Mystery.ShownTitle;
+
+    private Document Document => WorkingCopy.Document;
 
     private Task SetMystery(Model.Mystery value)
         => SetDocument(Document with
@@ -32,7 +28,7 @@ public sealed partial class EditView
         });
 
     private Task SetDocument(Document value)
-        => Change(Value with
+        => Change(WorkingCopy with
         {
             Document = value,
             HasUnsavedChanges = true

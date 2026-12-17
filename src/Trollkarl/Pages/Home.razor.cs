@@ -1,29 +1,10 @@
 using JetBrains.Annotations;
-using Trollkarl.Model;
-using Trollkarl.Storage;
 
 namespace Trollkarl.Pages;
 
 [UsedImplicitly]
-public sealed partial class Home(IAutosave autosave)
+public sealed partial class Home
 {
-    private WorkingCopy _workingCopy = WorkingCopy.Empty;
-
-    private string TabTitle => _workingCopy.Document.Mystery.ShownTitle;
-
-    protected override async Task OnInitializedAsync()
-        => _workingCopy = await autosave.Restore() switch
-        {
-            Restored restored => restored.WorkingCopy,
-            RestoreFailed => WorkingCopy.Empty,
-        };
-
-    private Task SetWorkingCopy(WorkingCopy value)
-    {
-        _workingCopy = value;
-        return autosave.Store(value);
-    }
-
     private union View(Editing, Placeholder);
     private sealed record Editing;
     private sealed record Placeholder;

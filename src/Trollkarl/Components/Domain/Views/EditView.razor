@@ -1,6 +1,7 @@
 @using Trollkarl.Components.Domain.Sections
-@using Trollkarl.Storage
-@inherits ValueComponent<WorkingCopy>
+@inherits DocumentView
+
+<PageTitle>@TabTitle</PageTitle>
 
 <ViewFrame>
     <Toolbar>
@@ -10,9 +11,9 @@
             <button type="button" @onclick="OnOpenPlaceholder">Placeholder</button>
 
             @* document *@
-            <FileActions Title="@Title"
-                             @bind-Value:get="Value"
-                             @bind-Value:set="Change"/>
+            <FileActions Title="@MysteryTitle"
+                         @bind-Value:get="WorkingCopy"
+                         @bind-Value:set="Change"/>
         </Toolbar>
     </Toolbar>
 

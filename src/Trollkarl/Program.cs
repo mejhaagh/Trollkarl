@@ -13,8 +13,11 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 builder.Services.AddPlatformServices();
 builder.Services.AddSingleton<IDocumentSerializer, DocumentSerializer>();
 builder.Services.AddSingleton<IAutosave>(ConfigureAutosave);
+builder.Services.AddSingleton<ActiveDocument>();
 
-await builder.Build().RunAsync();
+var host = builder.Build();
+await RestoreDocument(host.Services);
+await host.RunAsync();
 
 static Throttled ConfigureAutosave(IServiceProvider services)
 {
@@ -27,3 +30,7 @@ static Throttled ConfigureAutosave(IServiceProvider services)
     var throttled = new Throttled(failsafe, TimeSpan.FromMilliseconds(500), DefaultScheduler.Instance);
     return throttled;
 }
+
+static Task RestoreDocument(IServiceProvider services) => services
+    .GetRequiredService<ActiveDocument>()
+    .Restore();
