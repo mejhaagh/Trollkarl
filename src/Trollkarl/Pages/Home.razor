@@ -4,12 +4,14 @@
 <PageTitle>@TabTitle</PageTitle>
 
 <div class="page">
-    @(_view switch
-    {
-        Editing => @<EditView Title="@TabTitle"
-                              @bind-Value:get="_workingCopy"
-                              @bind-Value:set="SetWorkingCopy"
-                              OnOpenPlaceholder="OpenPlaceholder"/>,
-        Placeholder => @<PlaceholderView OnBack="ReturnToEditing"/>,
-    })
+    <Navigator TView="View" Home="new Editing()" Context="navigator">
+        @(navigator.View switch
+        {
+            Editing => @<EditView Title="@TabTitle"
+                                  @bind-Value:get="_workingCopy"
+                                  @bind-Value:set="SetWorkingCopy"
+                                  OnOpenPlaceholder="() => navigator.Open(new Placeholder())"/>,
+            Placeholder => @<PlaceholderView OnBack="navigator.Back"/>,
+        })
+    </Navigator>
 </div>
