@@ -1,8 +1,8 @@
 @using Trollkarl.Storage
 @inherits ValueComponent<WorkingCopy>
 
-<ToolbarFrame>
-    <Header>
+<ViewFrame>
+    <Toolbar>
         <Toolbar Label="Edit">
 
             @* views *@
@@ -13,9 +13,9 @@
                              @bind-Value:get="Value"
                              @bind-Value:set="Change"/>
         </Toolbar>
-    </Header>
+    </Toolbar>
 
-    <ChildContent>
+    <Body>
 
         @* mystery *@
         <Panel Title="Mystery">
@@ -28,5 +28,5 @@
             <CluesAndSecrets @bind-Value:get="Document.CluesAndSecrets"
                              @bind-Value:set="SetCluesAndSecrets"/>
         </Panel>
-    </ChildContent>
-</ToolbarFrame>
+    </Body>
+</ViewFrame>
