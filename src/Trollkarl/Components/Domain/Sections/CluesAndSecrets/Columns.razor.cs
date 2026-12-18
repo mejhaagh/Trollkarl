@@ -12,16 +12,16 @@ namespace Trollkarl.Components.Domain.Sections.CluesAndSecrets;
 public sealed partial class Columns
 {
     [Parameter, EditorRequired]
-    public Model.CluesAndSecrets Value { get; set; } = default!;
+    public Model.CluesAndSecrets Value { get; set; } = null!;
 
     [Parameter, EditorRequired]
-    public IReadOnlySet<Link> HighlightedLinks { get; set; } = default!;
+    public IReadOnlySet<Link> HighlightedLinks { get; set; } = null!;
 
     [Parameter, EditorRequired]
-    public RenderFragment<Entry<Clue>> ClueTemplate { get; set; } = default!;
+    public RenderFragment<Entry<Clue>> ClueTemplate { get; set; } = null!;
 
     [Parameter, EditorRequired]
-    public RenderFragment<Entry<Secret>> SecretTemplate { get; set; } = default!;
+    public RenderFragment<Entry<Secret>> SecretTemplate { get; set; } = null!;
 
     private IEnumerable<Entry<Clue>> ClueEntries => Value.Clues
         .Select((pair, position) => new Entry<Clue>(

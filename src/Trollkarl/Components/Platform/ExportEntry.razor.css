@@ -1,0 +1,11 @@
+.export-entry {
+    margin: 0;
+}
+
+.label {
+    margin-right: 0.5rem;
+}
+
+.text {
+    white-space: pre-line;
+}
