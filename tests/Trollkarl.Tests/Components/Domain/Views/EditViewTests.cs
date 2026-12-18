@@ -1,5 +1,14 @@
+using Bunit.TestDoubles;
+using Microsoft.AspNetCore.Components.Web;
+using Microsoft.Extensions.DependencyInjection;
+using System.Reactive.Linq;
+using Trollkarl.Components.Domain;
+using Trollkarl.Components.Domain.Views;
+using Trollkarl.Components.Platform.Services;
 using Trollkarl.Model;
 using Trollkarl.Storage;
+using Trollkarl.Tests.Pages;
+using CluesAndSecrets = Trollkarl.Components.Domain.Sections.CluesAndSecrets;
 
 namespace Trollkarl.Tests.Components.Domain.Views;
 
@@ -17,7 +26,7 @@ internal sealed class EditViewTests
     [Test]
     public void TabIsTitledEditingMystery()
     {
-        using EditViewFixture fixture = new(Mill);
+        using Fixture fixture = new(Mill);
 
         Assert.That(fixture.TabTitle, Is.EqualTo("Editing: The Drowned Mill"));
     }
@@ -25,7 +34,7 @@ internal sealed class EditViewTests
     [Test]
     public void TabOfUntitledMysteryIsTitledEditingUnnamed()
     {
-        using EditViewFixture fixture = new(WorkingCopy.Empty);
+        using Fixture fixture = new(WorkingCopy.Empty);
 
         Assert.That(fixture.TabTitle, Is.EqualTo("Editing: Unnamed mystery"));
     }
@@ -33,7 +42,7 @@ internal sealed class EditViewTests
     [Test]
     public void EditingMysteryChangesDocument()
     {
-        using EditViewFixture fixture = new(WorkingCopy.Empty);
+        using Fixture fixture = new(WorkingCopy.Empty);
 
         fixture.TypeTitle("The Drowned Mill");
 
@@ -43,7 +52,7 @@ internal sealed class EditViewTests
     [Test]
     public void EditingCluesAndSecretsChangesDocument()
     {
-        using EditViewFixture fixture = new(WorkingCopy.Empty);
+        using Fixture fixture = new(WorkingCopy.Empty);
         var empty = Model.CluesAndSecrets.Empty;
         var cluesAndSecrets = empty.AddLink(empty.Clues.Keys.First(), empty.Secrets.Keys.First());
 
@@ -55,7 +64,7 @@ internal sealed class EditViewTests
     [Test]
     public void EditingMarksUnsavedChanges()
     {
-        using EditViewFixture fixture = new(WorkingCopy.Empty);
+        using Fixture fixture = new(WorkingCopy.Empty);
 
         fixture.TypeTitle("The Drowned Mill");
 
@@ -65,7 +74,7 @@ internal sealed class EditViewTests
     [Test]
     public void ActionsGetMysteryTitle()
     {
-        using EditViewFixture fixture = new(Mill);
+        using Fixture fixture = new(Mill);
 
         Assert.That(fixture.ActionsTitle, Is.EqualTo("The Drowned Mill"));
     }
@@ -73,7 +82,7 @@ internal sealed class EditViewTests
     [Test]
     public void ActionsGetWorkingCopy()
     {
-        using EditViewFixture fixture = new(Mill);
+        using Fixture fixture = new(Mill);
 
         Assert.That(fixture.ActionsValue, Is.EqualTo(Mill));
     }
@@ -81,10 +90,69 @@ internal sealed class EditViewTests
     [Test]
     public void ChangingFromActionsGivesTheirWorkingCopy()
     {
-        using EditViewFixture fixture = new(WorkingCopy.Empty);
+        using Fixture fixture = new(WorkingCopy.Empty);
 
         fixture.ChangeFromActions(Mill);
 
         Assert.That(fixture.ActiveWorkingCopy, Is.EqualTo(Mill));
+    }
+
+    private sealed class Fixture : IDisposable
+    {
+        private readonly BunitContext _context = new();
+        private readonly ActiveDocument _activeDocument;
+        private readonly IRenderedComponent<EditView> _view;
+
+        public Fixture(WorkingCopy active)
+        {
+            _activeDocument = new ActiveDocument(new StubAutosave(new Restored(active)));
+            _activeDocument.Restore().Wait();
+            _context.JSInterop.Mode = JSRuntimeMode.Loose;
+            _context.Services.AddPlatformServices();
+            _context.Services.AddSingleton(_activeDocument);
+            _context.ComponentFactories.AddStub<FileActions>();
+            _context.ComponentFactories.AddStub<CluesAndSecrets>();
+            _view = _context.Render<EditView>();
+        }
+
+        public WorkingCopy ActiveWorkingCopy => _activeDocument.WorkingCopies.FirstAsync().Wait();
+
+        public string TabTitle
+        {
+            get
+            {
+                var pageTitle = _view.FindComponent<PageTitle>().Instance;
+                return _context.Render(pageTitle.ChildContent!).Markup;
+            }
+        }
+
+        public string ActionsTitle => Actions.Parameters.Get(actions => actions.Title);
+
+        public WorkingCopy ActionsValue => Actions.Parameters.Get(actions => actions.Value);
+
+        private Stub<FileActions> Actions => _view.FindComponent<Stub<FileActions>>().Instance;
+
+        private Stub<CluesAndSecrets> CluesAndSecrets => _view.FindComponent<Stub<CluesAndSecrets>>().Instance;
+
+        public void TypeTitle(string title)
+            => _view.Find("#title").Input(title);
+
+        public void ChangeFromActions(WorkingCopy workingCopy)
+        {
+            var valueChanged = Actions.Parameters.Get(actions => actions.ValueChanged);
+            _view.InvokeAsync(() => valueChanged.InvokeAsync(workingCopy)).Wait();
+        }
+
+        public void ChangeCluesAndSecrets(Model.CluesAndSecrets cluesAndSecrets)
+        {
+            var valueChanged = CluesAndSecrets.Parameters.Get(component => component.ValueChanged);
+            _view.InvokeAsync(() => valueChanged.InvokeAsync(cluesAndSecrets)).Wait();
+        }
+
+        public void Dispose()
+        {
+            _context.Dispose();
+            _activeDocument.Dispose();
+        }
     }
 }

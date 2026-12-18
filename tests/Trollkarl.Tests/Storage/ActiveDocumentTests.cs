@@ -1,5 +1,7 @@
+using System.Reactive.Linq;
 using Trollkarl.Model;
 using Trollkarl.Storage;
+using Trollkarl.Tests.Pages;
 
 namespace Trollkarl.Tests.Storage;
 
@@ -17,7 +19,7 @@ internal sealed class ActiveDocumentTests
     [Test]
     public async Task RestoringGivesAutosavedWorkingCopy()
     {
-        using ActiveDocumentFixture fixture = new(new Restored(Mill));
+        using Fixture fixture = new(new Restored(Mill));
 
         await fixture.ActiveDocument.Restore();
 
@@ -27,7 +29,7 @@ internal sealed class ActiveDocumentTests
     [Test]
     public async Task RestoringUnreadableAutosaveGivesEmptyWorkingCopy()
     {
-        using ActiveDocumentFixture fixture = new(new RestoreFailed());
+        using Fixture fixture = new(new RestoreFailed());
 
         await fixture.ActiveDocument.Restore();
 
@@ -37,7 +39,7 @@ internal sealed class ActiveDocumentTests
     [Test]
     public async Task ChangingGivesNewWorkingCopy()
     {
-        using ActiveDocumentFixture fixture = new(new Restored(WorkingCopy.Empty));
+        using Fixture fixture = new(new Restored(WorkingCopy.Empty));
 
         await fixture.ActiveDocument.Change(Mill);
 
@@ -47,10 +49,28 @@ internal sealed class ActiveDocumentTests
     [Test]
     public async Task ChangingAutosavesNewWorkingCopy()
     {
-        using ActiveDocumentFixture fixture = new(new Restored(WorkingCopy.Empty));
+        using Fixture fixture = new(new Restored(WorkingCopy.Empty));
 
         await fixture.ActiveDocument.Change(Mill);
 
         Assert.That(fixture.Autosave.StoredWorkingCopy, Is.EqualTo(Mill));
+    }
+
+    private sealed class Fixture : IDisposable
+    {
+        public Fixture(RestoreResult autosaved)
+        {
+            Autosave = new StubAutosave(autosaved);
+            ActiveDocument = new ActiveDocument(Autosave);
+        }
+
+        public StubAutosave Autosave { get; }
+
+        public ActiveDocument ActiveDocument { get; }
+
+        public WorkingCopy WorkingCopy => ActiveDocument.WorkingCopies.FirstAsync().Wait();
+
+        public void Dispose()
+            => ActiveDocument.Dispose();
     }
 }

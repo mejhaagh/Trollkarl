@@ -1,4 +1,7 @@
+using Microsoft.Reactive.Testing;
 using Trollkarl.Storage;
+using Trollkarl.Storage.Autosaves;
+using Trollkarl.Tests.Pages;
 
 namespace Trollkarl.Tests.Storage.Autosaves;
 
@@ -7,7 +10,7 @@ internal sealed class ThrottledTests
     [Test]
     public void StoringStoresNothingWhileChangesContinue()
     {
-        var fixture = new ThrottledFixture();
+        var fixture = new Fixture();
 
         fixture.Autosave.Store(WorkingCopy.Empty with { HasUnsavedChanges = true });
 
@@ -17,7 +20,7 @@ internal sealed class ThrottledTests
     [Test]
     public void StoringInQuickSuccessionStoresOnlyLastWorkingCopy()
     {
-        var fixture = new ThrottledFixture();
+        var fixture = new Fixture();
         fixture.Autosave.Store(WorkingCopy.Empty with { HasUnsavedChanges = true });
         fixture.Autosave.Store(WorkingCopy.Empty with { FileName = new KnownFileName("mill.vson") });
 
@@ -29,5 +32,20 @@ internal sealed class ThrottledTests
             Assert.That(fixture.Inner.StoredWorkingCopy?.FileName,
                 Is.EqualTo((FileName)new KnownFileName("mill.vson")), "stored");
         }
+    }
+
+    private sealed class Fixture
+    {
+        private readonly TestScheduler _scheduler = new();
+
+        public Fixture()
+            => Autosave = new Throttled(Inner, TimeSpan.FromMilliseconds(500), _scheduler);
+
+        public StubAutosave Inner { get; } = new(new Restored(WorkingCopy.Empty));
+
+        public Throttled Autosave { get; }
+
+        public void WaitUntilQuiet()
+            => _scheduler.Start();
     }
 }
