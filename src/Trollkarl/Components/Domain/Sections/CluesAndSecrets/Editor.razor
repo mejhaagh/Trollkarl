@@ -1,44 +1,26 @@
-@using Trollkarl.Components.Domain.Linking
 @using Trollkarl.Components.Platform.Types
 @inherits ValueComponent<Model.CluesAndSecrets>
 
-<div class="entries">
-    <section class="entry-column">
-        <h3 class="field-label">Clues</h3>
-        @foreach (var (position, (clueId, clue)) in Value.Clues.Index())
-        {
-            <LinkableEntry Label="@ClueLabel(position)"
-                           CheckLabel="Central"
-                           @bind-Text:get="clue.Text"
-                           @bind-Text:set="text => SetClueText(clueId, text)"
-                           @bind-IsChecked:get="clue.IsCentral"
-                           @bind-IsChecked:set="isCentral => SetClueCentral(clueId, isCentral)"
-                           LinkId="@clueId.ToAnchorId()"
-                           LinkLabel="@ClueLinkLabel(position)"
-                           LinkState="@ClueLinkState(clueId)"
-                           OnLinkClick="() => ClickClueLink(clueId)"
-                           LinkSide="LinkSide.End"/>
-        }
-    </section>
+<Columns Value="@Value"
+         HighlightedLinks="@HighlightedLinks">
 
-    @* arrows between linked clues and secrets *@
-    <ConnectorLane Connections="@Connections"/>
+    @* clue entry *@
+    <ClueTemplate Context="entry">
+        <EntryEditor Entry="@entry"
+                     TextChanged="text => SetClueText(entry.Id, text)"
+                     IsCentralChanged="isCentral => SetClueCentral(entry.Id, isCentral)"
+                     LinkState="@ClueLinkState(entry.Id)"
+                     OnLinkClick="() => ClickClueLink(entry.Id)"
+                     LinkSide="LinkSide.End"/>
+    </ClueTemplate>
 
-    <section class="entry-column">
-        <h3 class="field-label">Secrets</h3>
-        @foreach (var (position, (secretId, secret)) in Value.Secrets.Index())
-        {
-            <LinkableEntry Label="@SecretLabel(position)"
-                           CheckLabel="Central"
-                           @bind-Text:get="secret.Text"
-                           @bind-Text:set="text => SetSecretText(secretId, text)"
-                           @bind-IsChecked:get="secret.IsCentral"
-                           @bind-IsChecked:set="isCentral => SetSecretCentral(secretId, isCentral)"
-                           LinkId="@secretId.ToAnchorId()"
-                           LinkLabel="@SecretLinkLabel(position)"
-                           LinkState="@SecretLinkState(secretId)"
-                           OnLinkClick="() => ClickSecretLink(secretId)"
-                           LinkSide="LinkSide.Start"/>
-        }
-    </section>
-</div>
+    @* secret entry *@
+    <SecretTemplate Context="entry">
+        <EntryEditor Entry="@entry"
+                     TextChanged="text => SetSecretText(entry.Id, text)"
+                     IsCentralChanged="isCentral => SetSecretCentral(entry.Id, isCentral)"
+                     LinkState="@SecretLinkState(entry.Id)"
+                     OnLinkClick="() => ClickSecretLink(entry.Id)"
+                     LinkSide="LinkSide.Start"/>
+    </SecretTemplate>
+</Columns>

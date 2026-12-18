@@ -2,9 +2,7 @@ using AngleSharp.Dom;
 using Bunit.TestDoubles;
 using Trollkarl.Components.Domain.Sections.CluesAndSecrets;
 using Trollkarl.Components.Platform;
-using Trollkarl.Components.Platform.Connectors;
 using Trollkarl.Components.Platform.Services;
-using Trollkarl.Components.Platform.Types;
 using Trollkarl.Model;
 
 namespace Trollkarl.Tests.Components.Domain.Sections.CluesAndSecrets;
@@ -112,29 +110,6 @@ internal sealed class EditorTests
     }
 
     [Test]
-    public void LinkIsDrawnFromClueLinkToSecretLink()
-    {
-        using Fixture fixture = new();
-        fixture.ClickSecretLink(0);
-
-        fixture.ClickClueLink(3);
-
-        AssertConnects(fixture.Connections.Single(), fixture.ClueLink(3).Id, fixture.SecretLink(0).Id);
-    }
-
-    [Test]
-    public void LinkIsDrawnFaintWithoutSelection()
-    {
-        using Fixture fixture = new();
-        fixture.ClickSecretLink(0);
-        fixture.ClickClueLink(3);
-
-        fixture.ClickSecretLink(0);
-
-        Assert.That(fixture.Connections.Single().CssClass, Is.EqualTo(CssClass.Faint));
-    }
-
-    [Test]
     public void LinkOfSelectedSecretIsHighlighted()
     {
         using Fixture fixture = new();
@@ -142,7 +117,7 @@ internal sealed class EditorTests
 
         fixture.ClickClueLink(3);
 
-        Assert.That(fixture.Connections.Single().CssClass, Is.EqualTo(CssClass.Highlighted));
+        Assert.That(fixture.HighlightedLinks, Is.EquivalentTo(new[] { fixture.LinkBetween(3, 0) }));
     }
 
     [Test]
@@ -153,11 +128,11 @@ internal sealed class EditorTests
 
         fixture.ClickSecretLink(0);
 
-        Assert.That(fixture.Connections.Single().CssClass, Is.EqualTo(CssClass.Highlighted));
+        Assert.That(fixture.HighlightedLinks, Is.EquivalentTo(new[] { fixture.LinkBetween(3, 0) }));
     }
 
     [Test]
-    public void LinkOfOtherSecretStaysFaint()
+    public void LinkOfOtherSecretIsNotHighlighted()
     {
         using Fixture fixture = new();
         fixture.ClickSecretLink(0);
@@ -165,49 +140,40 @@ internal sealed class EditorTests
 
         fixture.ClickSecretLink(1);
 
-        Assert.That(fixture.Connections.Single().CssClass, Is.EqualTo(CssClass.Faint));
+        Assert.That(fixture.HighlightedLinks, Is.Empty);
     }
 
     [Test]
-    public void LinkBetweenCentralClueAndCentralSecretIsBoldInsteadOfFaint()
+    public void NoLinkIsHighlightedWithoutSelection()
     {
         using Fixture fixture = new();
+        fixture.ClickSecretLink(0);
+        fixture.ClickClueLink(3);
+
+        fixture.ClickSecretLink(0);
+
+        Assert.That(fixture.HighlightedLinks, Is.Empty);
+    }
+
+    [Test]
+    public void CheckingCentralMarksClueCentral()
+    {
+        using Fixture fixture = new();
+
         fixture.MarkClueCentral(3);
-        fixture.MarkSecretCentral(0);
-        fixture.ClickSecretLink(0);
-        fixture.ClickClueLink(3);
 
-        fixture.ClickSecretLink(0);
-
-        Assert.That(fixture.Connections.Single().CssClass, Is.EqualTo(CssClass.Bold));
+        Assert.That(fixture.Value.Clues[fixture.ClueIdAt(3)].IsCentral, Is.True);
     }
 
     [Test]
-    public void LinkToNonCentralClueIsNotBold()
+    public void CheckingCentralMarksSecretCentral()
     {
         using Fixture fixture = new();
+
         fixture.MarkSecretCentral(0);
-        fixture.ClickSecretLink(0);
-        fixture.ClickClueLink(3);
 
-        fixture.ClickSecretLink(0);
-
-        Assert.That(fixture.Connections.Single().CssClass, Is.EqualTo(CssClass.Faint));
+        Assert.That(fixture.Value.Secrets[fixture.SecretIdAt(0)].IsCentral, Is.True);
     }
-
-    [Test]
-    public void HighlightedCentralLinkIsBold()
-    {
-        using Fixture fixture = new();
-        fixture.MarkClueCentral(3);
-        fixture.MarkSecretCentral(0);
-        fixture.ClickSecretLink(0);
-
-        fixture.ClickClueLink(3);
-
-        Assert.That(fixture.Connections.Single().CssClass, Is.EqualTo(CssClass.Highlighted.With(CssClass.Bold)));
-    }
-
     [Test]
     public void ClickingOutsideLinkButtonsClearsSelection()
     {
@@ -232,15 +198,6 @@ internal sealed class EditorTests
     private static IEnumerable<string> AllLinkButtonLabels => Enumerable
         .Range(1, 10)
         .SelectMany(number => new[] { $"Link clue {number}", $"Link secret {number}" });
-
-    private static void AssertConnects(Connection connection, string? from, string? to)
-    {
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(connection.From.ToString(), Is.EqualTo(from), "from");
-            Assert.That(connection.To.ToString(), Is.EqualTo(to), "to");
-        }
-    }
 
     private static void AssertPressed(string? first, string? second)
     {
@@ -270,10 +227,9 @@ internal sealed class EditorTests
 
         public Model.CluesAndSecrets Value { get; private set; }
 
-        public IReadOnlyList<Connection> Connections => _component
-            .FindComponent<Stub<ConnectorLane>>()
-            .Instance.Parameters
-            .Get(lane => lane.Connections);
+        public IReadOnlySet<Link> HighlightedLinks => _component
+            .FindComponent<Columns>()
+            .Instance.HighlightedLinks;
 
         public IEnumerable<string?> ExcludedFromOutsideClicks => _component
             .FindAll(OutsideClickSelector)
@@ -317,6 +273,9 @@ internal sealed class EditorTests
 
         public Model.Id<Model.Secret> SecretIdAt(int index)
             => Value.Secrets.Keys.ElementAt(index);
+
+        public Link LinkBetween(int clueIndex, int secretIndex)
+            => new(ClueIdAt(clueIndex), SecretIdAt(secretIndex));
 
         public void Dispose()
             => _context.Dispose();

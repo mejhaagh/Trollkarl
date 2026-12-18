@@ -1,7 +1,6 @@
 using System.Reactive.Disposables;
 using Trollkarl.Components.Domain.Linking;
 using Trollkarl.Components.Platform;
-using Trollkarl.Components.Platform.Connectors;
 using Trollkarl.Components.Platform.Services;
 using Trollkarl.Components.Platform.Types;
 using Trollkarl.Model;
@@ -14,9 +13,9 @@ public sealed partial class Editor(Clicks clicks) : IDisposable
     private ClueOrSecretSelection _selection = new NoSelection();
     private IDisposable _deselections = Disposable.Empty;
 
-    private IReadOnlyList<Connection> Connections => Value.Links
-        .Select(link => link.Connection(LinkClass(link)))
-        .ToList();
+    private IReadOnlySet<Link> HighlightedLinks => Value.Links
+        .Where(link => link.Contains(_selection))
+        .ToHashSet();
 
     public void Dispose()
         => _deselections.Dispose();
@@ -28,27 +27,6 @@ public sealed partial class Editor(Clicks clicks) : IDisposable
                 .Outside(CssClass.LinkButton)
                 .Subscribe(_ => ClearSelection());
     }
-
-    private static string ClueLabel(int position)
-        => $"Clue {position + 1}";
-
-    private static string SecretLabel(int position)
-        => $"Secret {position + 1}";
-
-    private static string ClueLinkLabel(int position)
-        => $"Link clue {position + 1}";
-
-    private static string SecretLinkLabel(int position)
-        => $"Link secret {position + 1}";
-
-    private CssClass LinkClass(Link link)
-        => (IsSelected: link.Contains(_selection), IsCentral: Value.IsCentral(link)) switch
-        {
-            (IsSelected: true, IsCentral: true) => CssClass.Highlighted.With(CssClass.Bold),
-            (IsSelected: true, IsCentral: false) => CssClass.Highlighted,
-            (IsSelected: false, IsCentral: true) => CssClass.Bold,
-            (IsSelected: false, IsCentral: false) => CssClass.Faint
-        };
 
     private LinkState ClueLinkState(Id<Clue> clueId)
         => _selection switch

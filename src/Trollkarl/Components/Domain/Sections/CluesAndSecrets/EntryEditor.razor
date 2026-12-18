@@ -1,0 +1,13 @@
+@typeparam T where T : Model.IClueOrSecret
+
+<LinkableEntry Label="@Entry.Label"
+               CheckLabel="Central"
+               Text="@Entry.Value.Text"
+               TextChanged="@TextChanged"
+               IsChecked="@Entry.Value.IsCentral"
+               IsCheckedChanged="@IsCentralChanged"
+               LinkId="@Entry.AnchorId"
+               LinkLabel="@LinkLabel"
+               LinkState="@LinkState"
+               OnLinkClick="@OnLinkClick"
+               LinkSide="@LinkSide"/>
