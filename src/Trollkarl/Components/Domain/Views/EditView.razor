@@ -1,4 +1,3 @@
-@using Trollkarl.Components.Domain.Sections
 @inherits DocumentView
 
 <PageTitle>@TabTitle</PageTitle>
@@ -21,14 +20,16 @@
 
         @* mystery *@
         <Panel Title="Mystery">
-            <Mystery @bind-Value:get="Document.Mystery"
-                     @bind-Value:set="SetMystery"/>
+            <Trollkarl.Components.Domain.Sections.Mystery.Editor
+                @bind-Value:get="Document.Mystery"
+                @bind-Value:set="SetMystery"/>
         </Panel>
 
         @* clues and secrets *@
         <Panel Title="Clues & Secrets">
-            <CluesAndSecrets @bind-Value:get="Document.CluesAndSecrets"
-                             @bind-Value:set="SetCluesAndSecrets"/>
+            <Trollkarl.Components.Domain.Sections.CluesAndSecrets.Editor
+                @bind-Value:get="Document.CluesAndSecrets"
+                @bind-Value:set="SetCluesAndSecrets"/>
         </Panel>
     </Body>
 </ViewFrame>

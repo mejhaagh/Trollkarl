@@ -1,16 +1,15 @@
 using AngleSharp.Dom;
 using Bunit.TestDoubles;
-using Trollkarl.Components.Domain.Sections;
+using Trollkarl.Components.Domain.Sections.CluesAndSecrets;
 using Trollkarl.Components.Platform;
 using Trollkarl.Components.Platform.Connectors;
 using Trollkarl.Components.Platform.Services;
 using Trollkarl.Components.Platform.Types;
 using Trollkarl.Model;
-using CluesAndSecrets = Trollkarl.Components.Domain.Sections.CluesAndSecrets;
 
-namespace Trollkarl.Tests.Components.Domain.Sections;
+namespace Trollkarl.Tests.Components.Domain.Sections.CluesAndSecrets;
 
-internal sealed class CluesAndSecretsTests
+internal sealed class EditorTests
 {
     [Test]
     public void ClickingSecretLinkSelectsSecret()
@@ -256,7 +255,7 @@ internal sealed class CluesAndSecretsTests
     {
         private readonly BunitContext _context = new();
         private readonly BunitJSModuleInterop _clicks;
-        private readonly IRenderedComponent<CluesAndSecrets> _component;
+        private readonly IRenderedComponent<Editor> _component;
 
         public Fixture()
         {
@@ -265,7 +264,7 @@ internal sealed class CluesAndSecretsTests
             _clicks.SetupModule("observeOutside", _ => true);
             _context.Services.AddPlatformServices();
             _context.ComponentFactories.AddStub<ConnectorLane>();
-            _component = _context.Render<CluesAndSecrets>(parameters => parameters
+            _component = _context.Render<Editor>(parameters => parameters
                 .Bind(component => component.Value, Value, changed => Value = changed));
         }
 

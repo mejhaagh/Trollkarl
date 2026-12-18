@@ -8,7 +8,7 @@ using Trollkarl.Components.Platform.Services;
 using Trollkarl.Model;
 using Trollkarl.Storage;
 using Trollkarl.Tests.Pages;
-using CluesAndSecrets = Trollkarl.Components.Domain.Sections.CluesAndSecrets;
+using CluesAndSecretsEditor = Trollkarl.Components.Domain.Sections.CluesAndSecrets.Editor;
 
 namespace Trollkarl.Tests.Components.Domain.Views;
 
@@ -111,7 +111,7 @@ internal sealed class EditViewTests
             _context.Services.AddPlatformServices();
             _context.Services.AddSingleton(_activeDocument);
             _context.ComponentFactories.AddStub<FileActions>();
-            _context.ComponentFactories.AddStub<CluesAndSecrets>();
+            _context.ComponentFactories.AddStub<CluesAndSecretsEditor>();
             _view = _context.Render<EditView>();
         }
 
@@ -132,7 +132,7 @@ internal sealed class EditViewTests
 
         private Stub<FileActions> Actions => _view.FindComponent<Stub<FileActions>>().Instance;
 
-        private Stub<CluesAndSecrets> CluesAndSecrets => _view.FindComponent<Stub<CluesAndSecrets>>().Instance;
+        private Stub<CluesAndSecretsEditor> CluesAndSecrets => _view.FindComponent<Stub<CluesAndSecretsEditor>>().Instance;
 
         public void TypeTitle(string title)
             => _view.Find("#title").Input(title);

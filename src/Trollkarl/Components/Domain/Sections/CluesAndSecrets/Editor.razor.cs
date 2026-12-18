@@ -7,9 +7,9 @@ using Trollkarl.Components.Platform.Types;
 using Trollkarl.Model;
 using static Trollkarl.Components.Platform.Types.LinkState;
 
-namespace Trollkarl.Components.Domain.Sections;
+namespace Trollkarl.Components.Domain.Sections.CluesAndSecrets;
 
-public sealed partial class CluesAndSecrets(Clicks clicks) : IDisposable
+public sealed partial class Editor(Clicks clicks) : IDisposable
 {
     private ClueOrSecretSelection _selection = new NoSelection();
     private IDisposable _deselections = Disposable.Empty;

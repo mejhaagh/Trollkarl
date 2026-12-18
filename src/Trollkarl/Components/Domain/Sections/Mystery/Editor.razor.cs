@@ -1,6 +1,6 @@
-namespace Trollkarl.Components.Domain.Sections;
+namespace Trollkarl.Components.Domain.Sections.Mystery;
 
-public sealed partial class Mystery
+public sealed partial class Editor
 {
     private Task SetTitle(string value)
         => Change(Value with
