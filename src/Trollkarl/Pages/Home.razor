@@ -1,12 +1,10 @@
 @page "/"
 @using Trollkarl.Components.Domain.Views
 
-<div class="page">
-    <Navigator TView="View" Home="new Editing()" Context="navigator">
-        @(navigator.View switch
-        {
-            Editing => @<EditView OnOpenPrintout="() => navigator.Open(new Printout())"/>,
-            Printout => @<PrintoutView OnBack="navigator.Back"/>,
-        })
-    </Navigator>
-</div>
+<Navigator TView="View" Home="new Editing()" Context="navigator">
+    @(navigator.View switch
+    {
+        Editing => @<EditView OnOpenPrintout="() => navigator.Open(new Printout())"/>,
+        Printout => @<PrintoutView OnBack="navigator.Back"/>,
+    })
+</Navigator>
