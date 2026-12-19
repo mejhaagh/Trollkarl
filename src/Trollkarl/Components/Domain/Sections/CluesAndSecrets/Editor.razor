@@ -3,8 +3,6 @@
 
 <Columns Value="@Value"
          HighlightedLinks="@HighlightedLinks">
-
-    @* clue entry *@
     <ClueTemplate Context="entry">
         <ClueOrSecretEditor Entry="@entry"
                             TextChanged="text => SetClueText(entry.Id, text)"
@@ -14,7 +12,6 @@
                             LinkSide="LinkSide.End"/>
     </ClueTemplate>
 
-    @* secret entry *@
     <SecretTemplate Context="entry">
         <ClueOrSecretEditor Entry="@entry"
                             TextChanged="text => SetSecretText(entry.Id, text)"
