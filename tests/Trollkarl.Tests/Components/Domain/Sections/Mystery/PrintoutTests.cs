@@ -10,25 +10,6 @@ internal sealed class PrintoutTests
         "A letter from the widow.",
         "The brother pushed him.");
 
-    [Test]
-    public void TitleIsMainHeading()
-    {
-        using BunitContext context = new();
-
-        var printout = RenderPrintout(context, Mill);
-
-        Assert.That(printout.Find("h1").TextContent, Is.EqualTo("The Drowned Mill"));
-    }
-
-    [Test]
-    public void UntitledMysteryHasNoMainHeading()
-    {
-        using BunitContext context = new();
-
-        var printout = RenderPrintout(context, Mill with { Title = string.Empty });
-
-        Assert.That(printout.FindAll("h1"), Is.Empty);
-    }
 
     [Test]
     public void FilledFieldsAreShownUnderTheirLabels()
@@ -37,7 +18,7 @@ internal sealed class PrintoutTests
 
         var printout = RenderPrintout(context, Mill);
 
-        Assert.That(FieldLabels(printout), Is.EqualTo(new[] { "Description", "Invitation", "Misdeed" }));
+        Assert.That(FieldLabels(printout), Is.EqualTo(new[] { "Title", "Description", "Misdeed", "Invitation" }));
     }
 
     [Test]
@@ -47,7 +28,7 @@ internal sealed class PrintoutTests
 
         var printout = RenderPrintout(context, Mill);
 
-        Assert.That(printout.Find("h3 + p").TextContent, Is.EqualTo("A miller vanished."));
+        Assert.That(printout.Find("h3 + p").TextContent, Is.EqualTo("The Drowned Mill"));
     }
 
     [Test]
@@ -55,7 +36,7 @@ internal sealed class PrintoutTests
     {
         using BunitContext context = new();
 
-        var printout = RenderPrintout(context, Mill with { Description = string.Empty, Invitation = " " });
+        var printout = RenderPrintout(context, Mill with { Title = string.Empty, Description = string.Empty, Invitation = " " });
 
         Assert.That(FieldLabels(printout), Is.EqualTo(new[] { "Misdeed" }));
     }
