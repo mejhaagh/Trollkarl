@@ -1,0 +1,27 @@
+<section class="printout">
+    @if (IsFilled(Value.Title))
+    {
+        <h1>@Value.Title</h1>
+    }
+
+    @* description field *@
+    @if (IsFilled(Value.Description))
+    {
+        <h2 class="field-label">Description</h2>
+        <p>@Value.Description</p>
+    }
+
+    @* invitation field *@
+    @if (IsFilled(Value.Invitation))
+    {
+        <h2 class="field-label">Invitation</h2>
+        <p>@Value.Invitation</p>
+    }
+
+    @* misdeed field *@
+    @if (IsFilled(Value.Misdeed))
+    {
+        <h2 class="field-label">Misdeed</h2>
+        <p>@Value.Misdeed</p>
+    }
+</section>
