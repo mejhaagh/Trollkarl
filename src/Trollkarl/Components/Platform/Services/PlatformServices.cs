@@ -18,6 +18,7 @@ internal static class PlatformServices
                 .AddSingleton<Busy>()
                 .AddSingleton<Downloads>()
                 .AddSingleton<FilePickers>()
+                .AddSingleton<PrintDialogs>()
                 .AddSingleton<LocalStorage>();
     }
 }
