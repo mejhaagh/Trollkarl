@@ -7,7 +7,7 @@ namespace Trollkarl.Components.Domain.Sections.CluesAndSecrets;
 /// <summary>
 /// The editable entry of a clue or secret, with its central check box and link button.
 /// </summary>
-public sealed partial class EntryEditor<T>
+public sealed partial class ClueOrSecretEditor<T>
 {
     [Parameter, EditorRequired]
     public Entry<T> Entry { get; set; } = null!;

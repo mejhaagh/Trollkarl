@@ -6,21 +6,21 @@
 
     @* clue entry *@
     <ClueTemplate Context="entry">
-        <EntryEditor Entry="@entry"
-                     TextChanged="text => SetClueText(entry.Id, text)"
-                     IsCentralChanged="isCentral => SetClueCentral(entry.Id, isCentral)"
-                     LinkState="@ClueLinkState(entry.Id)"
-                     OnLinkClick="() => ClickClueLink(entry.Id)"
-                     LinkSide="LinkSide.End"/>
+        <ClueOrSecretEditor Entry="@entry"
+                            TextChanged="text => SetClueText(entry.Id, text)"
+                            IsCentralChanged="isCentral => SetClueCentral(entry.Id, isCentral)"
+                            LinkState="@ClueLinkState(entry.Id)"
+                            OnLinkClick="() => ClickClueLink(entry.Id)"
+                            LinkSide="LinkSide.End"/>
     </ClueTemplate>
 
     @* secret entry *@
     <SecretTemplate Context="entry">
-        <EntryEditor Entry="@entry"
-                     TextChanged="text => SetSecretText(entry.Id, text)"
-                     IsCentralChanged="isCentral => SetSecretCentral(entry.Id, isCentral)"
-                     LinkState="@SecretLinkState(entry.Id)"
-                     OnLinkClick="() => ClickSecretLink(entry.Id)"
-                     LinkSide="LinkSide.Start"/>
+        <ClueOrSecretEditor Entry="@entry"
+                            TextChanged="text => SetSecretText(entry.Id, text)"
+                            IsCentralChanged="isCentral => SetSecretCentral(entry.Id, isCentral)"
+                            LinkState="@SecretLinkState(entry.Id)"
+                            OnLinkClick="() => ClickSecretLink(entry.Id)"
+                            LinkSide="LinkSide.Start"/>
     </SecretTemplate>
 </Columns>

@@ -1,0 +1,13 @@
+<section class="printout">
+    <Columns Value="@Value"
+             HighlightedLinks="@HighlightedLinks">
+
+        <ClueTemplate Context="entry">
+            <ClueOrSecretPrintout Entry="@entry"/>
+        </ClueTemplate>
+
+        <SecretTemplate Context="entry">
+            <ClueOrSecretPrintout Entry="@entry"/>
+        </SecretTemplate>
+    </Columns>
+</section>
