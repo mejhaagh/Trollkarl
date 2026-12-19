@@ -5,7 +5,7 @@ namespace Trollkarl.Pages;
 [UsedImplicitly]
 public sealed partial class Home
 {
-    private union View(Editing, Placeholder);
+    private union View(Editing, Printout);
     private sealed record Editing;
-    private sealed record Placeholder;
+    private sealed record Printout;
 }

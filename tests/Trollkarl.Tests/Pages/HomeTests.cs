@@ -15,20 +15,20 @@ internal sealed class HomeTests
     }
 
     [Test]
-    public void OpeningViewFromEditViewShowsIt()
+    public void OpeningPrintoutFromEditViewShowsIt()
     {
         using Fixture fixture = new();
 
-        fixture.OpenPlaceholder();
+        fixture.OpenPrintout();
 
-        Assert.That(fixture.IsShowingPlaceholder, Is.True);
+        Assert.That(fixture.IsShowingPrintout, Is.True);
     }
 
     [Test]
     public void GoingBackShowsEditView()
     {
         using Fixture fixture = new();
-        fixture.OpenPlaceholder();
+        fixture.OpenPrintout();
 
         fixture.GoBack();
 
@@ -43,27 +43,27 @@ internal sealed class HomeTests
         public Fixture()
         {
             _context.ComponentFactories.AddStub<EditView>();
-            _context.ComponentFactories.AddStub<PlaceholderView>();
+            _context.ComponentFactories.AddStub<PrintoutView>();
             _home = _context.Render<Home>();
         }
 
         public bool IsEditing => _home.HasComponent<Stub<EditView>>();
 
-        public bool IsShowingPlaceholder => _home.HasComponent<Stub<PlaceholderView>>();
+        public bool IsShowingPrintout => _home.HasComponent<Stub<PrintoutView>>();
 
-        public void OpenPlaceholder()
+        public void OpenPrintout()
         {
             var open = _home
                 .FindComponent<Stub<EditView>>()
                 .Instance.Parameters
-                .Get(view => view.OnOpenPlaceholder);
+                .Get(view => view.OnOpenPrintout);
             _home.InvokeAsync(() => open.InvokeAsync()).Wait();
         }
 
         public void GoBack()
         {
             var goBack = _home
-                .FindComponent<Stub<PlaceholderView>>()
+                .FindComponent<Stub<PrintoutView>>()
                 .Instance.Parameters
                 .Get(view => view.OnBack);
             _home.InvokeAsync(() => goBack.InvokeAsync()).Wait();

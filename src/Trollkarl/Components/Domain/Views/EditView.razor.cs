@@ -9,7 +9,7 @@ namespace Trollkarl.Components.Domain.Views;
 public sealed partial class EditView() : DocumentView("Editing")
 {
     [Parameter, EditorRequired]
-    public EventCallback OnOpenPlaceholder { get; set; }
+    public EventCallback OnOpenPrintout { get; set; }
 
     private string MysteryTitle => Document.Mystery.ShownTitle;
 

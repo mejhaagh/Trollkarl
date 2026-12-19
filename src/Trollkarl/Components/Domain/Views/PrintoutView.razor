@@ -1,0 +1,17 @@
+@inherits DocumentView
+
+<PageTitle>@TabTitle</PageTitle>
+
+<ViewFrame>
+    <Toolbar>
+        <Toolbar Label="Printout" OnBack="OnBack"/>
+    </Toolbar>
+
+    <Body>
+        <Trollkarl.Components.Domain.Sections.Mystery.Printout
+            Value="@Document.Mystery"/>
+
+        <Trollkarl.Components.Domain.Sections.CluesAndSecrets.Printout
+            Value="@Document.CluesAndSecrets"/>
+    </Body>
+</ViewFrame>

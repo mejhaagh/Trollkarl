@@ -10,7 +10,7 @@ public sealed partial class Toolbar
     [Parameter, EditorRequired]
     public string Label { get; set; } = string.Empty;
 
-    [Parameter, EditorRequired]
+    [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
     /// <summary>

@@ -5,8 +5,8 @@
     <Navigator TView="View" Home="new Editing()" Context="navigator">
         @(navigator.View switch
         {
-            Editing => @<EditView OnOpenPlaceholder="() => navigator.Open(new Placeholder())"/>,
-            Placeholder => @<PlaceholderView OnBack="navigator.Back"/>,
+            Editing => @<EditView OnOpenPrintout="() => navigator.Open(new Printout())"/>,
+            Printout => @<PrintoutView OnBack="navigator.Back"/>,
         })
     </Navigator>
 </div>
