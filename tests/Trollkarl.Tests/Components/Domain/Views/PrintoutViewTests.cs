@@ -2,6 +2,7 @@ using Bunit.TestDoubles;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
 using Trollkarl.Components.Domain.Views;
+using Trollkarl.Components.Platform;
 using Trollkarl.Model;
 using Trollkarl.Storage;
 using Trollkarl.Tests.Pages;
@@ -27,6 +28,14 @@ internal sealed class PrintoutViewTests
         using Fixture fixture = new();
 
         Assert.That(fixture.TabTitle, Is.EqualTo("Printout: The Drowned Mill"));
+    }
+
+    [Test]
+    public void ToolbarOffersExport()
+    {
+        using Fixture fixture = new();
+
+        Assert.That(fixture.PrintButtonLabel, Is.EqualTo("Export"));
     }
 
     [Test]
@@ -56,6 +65,7 @@ internal sealed class PrintoutViewTests
             _activeDocument = new ActiveDocument(new StubAutosave(new Restored(Mill)));
             _activeDocument.Restore().Wait();
             _context.Services.AddSingleton(_activeDocument);
+            _context.ComponentFactories.AddStub<PrintButton>();
             _context.ComponentFactories.AddStub<MysteryPrintout>();
             _context.ComponentFactories.AddStub<CluesAndSecretsPrintout>();
             _view = _context.Render<PrintoutView>();
@@ -69,6 +79,11 @@ internal sealed class PrintoutViewTests
                 return _context.Render(pageTitle.ChildContent!).Markup;
             }
         }
+
+        public string PrintButtonLabel => _view
+            .FindComponent<Stub<PrintButton>>()
+            .Instance.Parameters
+            .Get(button => button.Label);
 
         public Mystery PrintedMystery => _view
             .FindComponent<Stub<MysteryPrintout>>()
