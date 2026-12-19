@@ -1,7 +1,3 @@
-.printout {
-    break-inside: avoid;
-}
-
 /* on paper a faint arrow would barely show, so links that are not central print as a plain thin line */
 .printout ::deep .connector-lane g.faint {
     opacity: 1;

@@ -1,13 +1,6 @@
-.printout {
-    break-inside: avoid;
-}
-
-h1 {
-    margin: 0 0 0.5rem;
-}
-
-h2 {
-    margin: 0.75rem 0 0.25rem;
+h1,
+h3 {
+    margin: 0;
 }
 
 p {

@@ -3,8 +3,10 @@
     margin: 15mm;
 }
 
-/* as wide as the printable area of the page, so the arrows measured on screen fit the paper */
+/* as wide as the printable area of the page, so the arrows measured on screen fit the paper; white like paper, its
+   panels included */
 .sheet {
+    --panel: var(--surface);
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -14,6 +16,10 @@
     padding: 1rem;
     border: 1px solid var(--border);
     background: var(--surface);
+}
+
+.sheet ::deep .panel {
+    break-inside: avoid;
 }
 
 @media print {

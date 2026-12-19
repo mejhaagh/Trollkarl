@@ -11,11 +11,18 @@
 
     <Body>
         <div class="sheet">
-            <Trollkarl.Components.Domain.Sections.Mystery.Printout
-                Value="@Document.Mystery"/>
 
-            <Trollkarl.Components.Domain.Sections.CluesAndSecrets.Printout
-                Value="@Document.CluesAndSecrets"/>
+            @* mystery *@
+            <Panel Title="Mystery">
+                <Trollkarl.Components.Domain.Sections.Mystery.Printout
+                    Value="@Document.Mystery"/>
+            </Panel>
+
+            @* clues and secrets *@
+            <Panel Title="Clues & Secrets">
+                <Trollkarl.Components.Domain.Sections.CluesAndSecrets.Printout
+                    Value="@Document.CluesAndSecrets"/>
+            </Panel>
         </div>
     </Body>
 </ViewFrame>

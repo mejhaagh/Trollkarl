@@ -47,7 +47,7 @@ internal sealed class PrintoutTests
 
         var printout = RenderPrintout(context, Mill);
 
-        Assert.That(printout.Find("h2 + p").TextContent, Is.EqualTo("A miller vanished."));
+        Assert.That(printout.Find("h3 + p").TextContent, Is.EqualTo("A miller vanished."));
     }
 
     [Test]
@@ -65,6 +65,6 @@ internal sealed class PrintoutTests
             .Add(printout => printout.Value, mystery));
 
     private static IEnumerable<string> FieldLabels(IRenderedComponent<Printout> printout) => printout
-        .FindAll("h2")
+        .FindAll("h3")
         .Select(heading => heading.TextContent);
 }
