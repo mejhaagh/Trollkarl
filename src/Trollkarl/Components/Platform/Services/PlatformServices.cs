@@ -9,8 +9,7 @@ internal static class PlatformServices
         /// <summary>
         /// Registers the services the Platform components use to work with the browser.
         /// </summary>
-        public IServiceCollection AddPlatformServices()
-            => services
+        public IServiceCollection AddPlatformServices() => services
                 .AddSingleton<JsModuleFactory>()
                 .AddSingleton<Tracker>()
                 .AddSingleton<Clicks>()
