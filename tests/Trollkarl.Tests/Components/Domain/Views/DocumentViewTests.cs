@@ -53,12 +53,12 @@ internal sealed class DocumentViewTests
     private sealed class Fixture : IDisposable
     {
         private readonly BunitContext _context = new();
-        private readonly ActiveDocument _activeDocument;
+        private readonly Persistent<WorkingCopy> _activeDocument;
         private readonly IRenderedComponent<TitleView> _view;
 
         public Fixture(WorkingCopy active)
         {
-            _activeDocument = new ActiveDocument(new StubAutosave(new Restored<WorkingCopy>(active)));
+            _activeDocument = new Persistent<WorkingCopy>(new StubAutosave(new Restored<WorkingCopy>(active)), WorkingCopy.Empty);
             _activeDocument.Restore().Wait();
             _context.Services.AddSingleton(_activeDocument);
             _view = _context.Render<TitleView>();
@@ -66,7 +66,7 @@ internal sealed class DocumentViewTests
 
         public string ShownTitle => _view.Find("p").TextContent;
 
-        public WorkingCopy ActiveWorkingCopy => _activeDocument.WorkingCopies.FirstAsync().Wait();
+        public WorkingCopy ActiveWorkingCopy => _activeDocument.Values.FirstAsync().Wait();
 
         public void ChangeActiveDocument(WorkingCopy workingCopy)
             => _view.InvokeAsync(() => _activeDocument.Change(workingCopy)).Wait();

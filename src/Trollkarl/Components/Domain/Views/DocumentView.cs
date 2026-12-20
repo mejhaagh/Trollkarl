@@ -14,7 +14,7 @@ public abstract class DocumentView(string activity) : ComponentBase, IDisposable
     private IDisposable _subscription = Disposable.Empty;
 
     [Inject]
-    private ActiveDocument ActiveDocument { get; set; } = null!;
+    private Persistent<WorkingCopy> ActiveDocument { get; set; } = null!;
 
     protected WorkingCopy WorkingCopy { get; private set; } = WorkingCopy.Empty;
 
@@ -27,7 +27,7 @@ public abstract class DocumentView(string activity) : ComponentBase, IDisposable
         => _subscription.Dispose();
 
     protected override void OnInitialized()
-        => _subscription = ActiveDocument.WorkingCopies.Subscribe(Show);
+        => _subscription = ActiveDocument.Values.Subscribe(Show);
 
     protected Task Change(WorkingCopy value)
         => ActiveDocument.Change(value);

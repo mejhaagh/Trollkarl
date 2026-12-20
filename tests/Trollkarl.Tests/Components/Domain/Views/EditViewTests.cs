@@ -100,12 +100,12 @@ internal sealed class EditViewTests
     private sealed class Fixture : IDisposable
     {
         private readonly BunitContext _context = new();
-        private readonly ActiveDocument _activeDocument;
+        private readonly Persistent<WorkingCopy> _activeDocument;
         private readonly IRenderedComponent<EditView> _view;
 
         public Fixture(WorkingCopy active)
         {
-            _activeDocument = new ActiveDocument(new StubAutosave(new Restored<WorkingCopy>(active)));
+            _activeDocument = new Persistent<WorkingCopy>(new StubAutosave(new Restored<WorkingCopy>(active)), WorkingCopy.Empty);
             _activeDocument.Restore().Wait();
             _context.JSInterop.Mode = JSRuntimeMode.Loose;
             _context.Services.AddPlatformServices();
@@ -115,7 +115,7 @@ internal sealed class EditViewTests
             _view = _context.Render<EditView>();
         }
 
-        public WorkingCopy ActiveWorkingCopy => _activeDocument.WorkingCopies.FirstAsync().Wait();
+        public WorkingCopy ActiveWorkingCopy => _activeDocument.Values.FirstAsync().Wait();
 
         public string TabTitle
         {

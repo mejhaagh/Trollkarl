@@ -9,7 +9,8 @@ namespace Trollkarl.Storage.Autosaves;
 /// <summary>
 /// Autosaves the working copy in the browser's local storage.
 /// </summary>
-internal sealed class InLocalStorage(IDocumentSerializer serializer, LocalStorage localStorage) : IAutosave<WorkingCopy>
+internal sealed class SaveWorkingCopy(IDocumentSerializer serializer, LocalStorage localStorage)
+    : IAutosave<WorkingCopy>
 {
     private const string DocumentKey = "trollkarl/document";
     private const string FileNameKey = "trollkarl/file-name";

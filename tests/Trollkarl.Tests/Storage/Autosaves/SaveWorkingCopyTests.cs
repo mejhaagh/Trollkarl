@@ -6,7 +6,7 @@ using Trollkarl.Storage.Autosaves;
 
 namespace Trollkarl.Tests.Storage.Autosaves;
 
-internal sealed class InLocalStorageTests
+internal sealed class SaveWorkingCopyTests
 {
     private const string DocumentKey = "trollkarl/document";
     private const string FileNameKey = "trollkarl/file-name";
@@ -90,13 +90,13 @@ internal sealed class InLocalStorageTests
             _localStorage = _context.JSInterop.SetupModule("./js/local-storage.js");
             _context.Services.AddPlatformServices();
             _context.Services.AddSingleton<IDocumentSerializer>(Serializer);
-            _context.Services.AddSingleton<InLocalStorage>();
-            Autosave = _context.Services.GetRequiredService<InLocalStorage>();
+            _context.Services.AddSingleton<SaveWorkingCopy>();
+            Autosave = _context.Services.GetRequiredService<SaveWorkingCopy>();
         }
 
         public StubDocumentSerializer Serializer { get; } = new();
 
-        public InLocalStorage Autosave { get; }
+        public SaveWorkingCopy Autosave { get; }
 
         public void Keep(string key, string text)
             => _localStorage.Setup<string?>("read", key).SetResult(text);

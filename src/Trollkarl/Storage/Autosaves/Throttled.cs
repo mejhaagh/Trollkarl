@@ -5,7 +5,7 @@ using System.Reactive.Subjects;
 namespace Trollkarl.Storage.Autosaves;
 
 /// <summary>
-/// Autosaves through another autosave, but only once the working copy has stopped changing for the given delay, so a
+/// Autosaves through another autosave, but only once the value has stopped changing for the given delay, so a
 /// burst of edits is stored once.
 /// </summary>
 internal sealed class Throttled<T> : IAutosave<T>

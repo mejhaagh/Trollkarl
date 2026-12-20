@@ -57,12 +57,12 @@ internal sealed class PrintoutViewTests
     private sealed class Fixture : IDisposable
     {
         private readonly BunitContext _context = new();
-        private readonly ActiveDocument _activeDocument;
+        private readonly Persistent<WorkingCopy> _activeDocument;
         private readonly IRenderedComponent<PrintoutView> _view;
 
         public Fixture()
         {
-            _activeDocument = new ActiveDocument(new StubAutosave(new Restored<WorkingCopy>(Mill)));
+            _activeDocument = new Persistent<WorkingCopy>(new StubAutosave(new Restored<WorkingCopy>(Mill)), WorkingCopy.Empty);
             _activeDocument.Restore().Wait();
             _context.Services.AddSingleton(_activeDocument);
             _context.ComponentFactories.AddStub<PrintButton>();
