@@ -19,7 +19,7 @@ internal sealed class ActiveDocumentTests
     [Test]
     public async Task RestoringGivesAutosavedWorkingCopy()
     {
-        using Fixture fixture = new(new Restored(Mill));
+        using Fixture fixture = new(new Restored<WorkingCopy>(Mill));
 
         await fixture.ActiveDocument.Restore();
 
@@ -39,7 +39,7 @@ internal sealed class ActiveDocumentTests
     [Test]
     public async Task ChangingGivesNewWorkingCopy()
     {
-        using Fixture fixture = new(new Restored(WorkingCopy.Empty));
+        using Fixture fixture = new(new Restored<WorkingCopy>(WorkingCopy.Empty));
 
         await fixture.ActiveDocument.Change(Mill);
 
@@ -49,7 +49,7 @@ internal sealed class ActiveDocumentTests
     [Test]
     public async Task ChangingAutosavesNewWorkingCopy()
     {
-        using Fixture fixture = new(new Restored(WorkingCopy.Empty));
+        using Fixture fixture = new(new Restored<WorkingCopy>(WorkingCopy.Empty));
 
         await fixture.ActiveDocument.Change(Mill);
 
@@ -58,7 +58,7 @@ internal sealed class ActiveDocumentTests
 
     private sealed class Fixture : IDisposable
     {
-        public Fixture(RestoreResult autosaved)
+        public Fixture(RestoreResult<WorkingCopy> autosaved)
         {
             Autosave = new StubAutosave(autosaved);
             ActiveDocument = new ActiveDocument(Autosave);

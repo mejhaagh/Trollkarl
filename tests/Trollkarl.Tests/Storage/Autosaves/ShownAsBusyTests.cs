@@ -32,7 +32,7 @@ internal sealed class ShownAsBusyTests
 
         var restored = await fixture.Autosave.Restore();
 
-        Assert.That(restored, Is.EqualTo((RestoreResult)new Restored(autosaved)));
+        Assert.That(restored, Is.EqualTo((RestoreResult<WorkingCopy>)new Restored<WorkingCopy>(autosaved)));
     }
 
     [Test]
@@ -62,15 +62,15 @@ internal sealed class ShownAsBusyTests
 
         public Fixture(WorkingCopy autosaved)
         {
-            Inner = new StubAutosave(new Restored(autosaved));
+            Inner = new StubAutosave(new Restored<WorkingCopy>(autosaved));
             Busy busy = new();
-            Autosave = new ShownAsBusy(Inner, busy);
+            Autosave = new ShownAsBusy<WorkingCopy>(Inner, busy);
             _runs = busy.Runs.Subscribe(_ => IsBusy = true);
         }
 
         public StubAutosave Inner { get; }
 
-        public ShownAsBusy Autosave { get; }
+        public ShownAsBusy<WorkingCopy> Autosave { get; }
 
         public bool IsBusy { get; private set; }
 

@@ -39,11 +39,11 @@ internal sealed class ThrottledTests
         private readonly TestScheduler _scheduler = new();
 
         public Fixture()
-            => Autosave = new Throttled(Inner, TimeSpan.FromMilliseconds(500), _scheduler);
+            => Autosave = new Throttled<WorkingCopy>(Inner, TimeSpan.FromMilliseconds(500), _scheduler);
 
-        public StubAutosave Inner { get; } = new(new Restored(WorkingCopy.Empty));
+        public StubAutosave Inner { get; } = new(new Restored<WorkingCopy>(WorkingCopy.Empty));
 
-        public Throttled Autosave { get; }
+        public Throttled<WorkingCopy> Autosave { get; }
 
         public void WaitUntilQuiet()
             => _scheduler.Start();

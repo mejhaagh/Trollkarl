@@ -9,16 +9,16 @@ namespace Trollkarl.Storage.Autosaves;
 /// <summary>
 /// Autosaves the working copy in the browser's local storage.
 /// </summary>
-internal sealed class InLocalStorage(IDocumentSerializer serializer, LocalStorage localStorage) : IAutosave
+internal sealed class InLocalStorage(IDocumentSerializer serializer, LocalStorage localStorage) : IAutosave<WorkingCopy>
 {
     private const string DocumentKey = "trollkarl/document";
     private const string FileNameKey = "trollkarl/file-name";
     private const string SaveStateKey = "trollkarl/unsaved-changes-flag";
 
-    public async Task<RestoreResult> Restore()
+    public async Task<RestoreResult<WorkingCopy>> Restore()
         => await RestoreDocument() switch
         {
-            Loaded loaded => new Restored(new WorkingCopy(
+            Loaded loaded => new Restored<WorkingCopy>(new WorkingCopy(
                 loaded.Document,
                 await RestoreFileName(),
                 await RestoreSavedState())),

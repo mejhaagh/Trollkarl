@@ -8,27 +8,27 @@ namespace Trollkarl.Storage.Autosaves;
 /// Autosaves through another autosave, but only once the working copy has stopped changing for the given delay, so a
 /// burst of edits is stored once.
 /// </summary>
-internal sealed class Throttled : IAutosave
+internal sealed class Throttled<T> : IAutosave<T>
 {
-    private readonly IAutosave _autosave;
-    private readonly Subject<WorkingCopy> _changes = new();
+    private readonly IAutosave<T> _autosave;
+    private readonly Subject<T> _changes = new();
 
-    public Throttled(IAutosave autosave, TimeSpan delay, IScheduler scheduler)
+    public Throttled(IAutosave<T> autosave, TimeSpan delay, IScheduler scheduler)
     {
         _autosave = autosave;
         _ = _changes
             .Throttle(delay, scheduler)
-            .Select(workingCopy => Observable.FromAsync(() => autosave.Store(workingCopy)))
+            .Select(value => Observable.FromAsync(() => autosave.Store(value)))
             .Concat()
             .Subscribe();
     }
 
-    public Task<RestoreResult> Restore()
+    public Task<RestoreResult<T>> Restore()
         => _autosave.Restore();
 
-    public Task Store(WorkingCopy workingCopy)
+    public Task Store(T value)
     {
-        _changes.OnNext(workingCopy);
+        _changes.OnNext(value);
         return Task.CompletedTask;
     }
 }

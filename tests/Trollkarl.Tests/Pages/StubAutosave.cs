@@ -3,7 +3,7 @@ using Trollkarl.Storage;
 
 namespace Trollkarl.Tests.Pages;
 
-internal sealed class StubAutosave(RestoreResult restored) : IAutosave
+internal sealed class StubAutosave(RestoreResult<WorkingCopy> restored) : IAutosave<WorkingCopy>
 {
     public WorkingCopy? StoredWorkingCopy { get; private set; }
 
@@ -11,17 +11,17 @@ internal sealed class StubAutosave(RestoreResult restored) : IAutosave
 
     public bool IsStorageFailing { get; set; }
 
-    public Task<RestoreResult> Restore()
+    public Task<RestoreResult<WorkingCopy>> Restore()
         => IsStorageFailing
-            ? Task.FromException<RestoreResult>(new JSException("Storage is blocked."))
+            ? Task.FromException<RestoreResult<WorkingCopy>>(new JSException("Storage is blocked."))
             : Task.FromResult(restored);
 
-    public Task Store(WorkingCopy workingCopy)
+    public Task Store(WorkingCopy value)
     {
         if (IsStorageFailing)
             return Task.FromException(new JSException("Storage is blocked."));
 
-        StoredWorkingCopy = workingCopy;
+        StoredWorkingCopy = value;
         StoreCount++;
         return Task.CompletedTask;
     }

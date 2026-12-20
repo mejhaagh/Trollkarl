@@ -58,7 +58,7 @@ internal sealed class DocumentViewTests
 
         public Fixture(WorkingCopy active)
         {
-            _activeDocument = new ActiveDocument(new StubAutosave(new Restored(active)));
+            _activeDocument = new ActiveDocument(new StubAutosave(new Restored<WorkingCopy>(active)));
             _activeDocument.Restore().Wait();
             _context.Services.AddSingleton(_activeDocument);
             _view = _context.Render<TitleView>();

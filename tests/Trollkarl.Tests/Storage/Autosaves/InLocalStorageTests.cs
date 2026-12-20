@@ -21,7 +21,7 @@ internal sealed class InLocalStorageTests
 
         var restored = await fixture.Autosave.Restore();
 
-        Assert.That(restored, Is.EqualTo((RestoreResult)new RestoreFailed()));
+        Assert.That(restored, Is.EqualTo((RestoreResult<WorkingCopy>)new RestoreFailed()));
     }
 
     [Test]
@@ -32,7 +32,7 @@ internal sealed class InLocalStorageTests
 
         var restored = await fixture.Autosave.Restore();
 
-        Assert.That(restored, Is.EqualTo((RestoreResult)new Restored(WorkingCopy.Empty with
+        Assert.That(restored, Is.EqualTo((RestoreResult<WorkingCopy>)new Restored<WorkingCopy>(WorkingCopy.Empty with
         {
             FileName = new KnownFileName("mill.vson")
         })));
@@ -56,7 +56,7 @@ internal sealed class InLocalStorageTests
 
         var restored = await fixture.Autosave.Restore();
 
-        Assert.That(restored, Is.EqualTo((RestoreResult)new Restored(WorkingCopy.Empty with { HasUnsavedChanges = true })));
+        Assert.That(restored, Is.EqualTo((RestoreResult<WorkingCopy>)new Restored<WorkingCopy>(WorkingCopy.Empty with { HasUnsavedChanges = true })));
     }
 
     [Test]

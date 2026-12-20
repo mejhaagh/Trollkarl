@@ -105,7 +105,7 @@ internal sealed class EditViewTests
 
         public Fixture(WorkingCopy active)
         {
-            _activeDocument = new ActiveDocument(new StubAutosave(new Restored(active)));
+            _activeDocument = new ActiveDocument(new StubAutosave(new Restored<WorkingCopy>(active)));
             _activeDocument.Restore().Wait();
             _context.JSInterop.Mode = JSRuntimeMode.Loose;
             _context.Services.AddPlatformServices();

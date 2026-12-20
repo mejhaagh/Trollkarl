@@ -62,7 +62,7 @@ internal sealed class PrintoutViewTests
 
         public Fixture()
         {
-            _activeDocument = new ActiveDocument(new StubAutosave(new Restored(Mill)));
+            _activeDocument = new ActiveDocument(new StubAutosave(new Restored<WorkingCopy>(Mill)));
             _activeDocument.Restore().Wait();
             _context.Services.AddSingleton(_activeDocument);
             _context.ComponentFactories.AddStub<PrintButton>();

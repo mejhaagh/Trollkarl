@@ -5,7 +5,7 @@ namespace Trollkarl.Storage;
 /// <summary>
 /// The working copy the user works on, shared by the views that need it and autosaved on every change.
 /// </summary>
-public sealed class ActiveDocument(IAutosave autosave) : IDisposable
+public sealed class ActiveDocument(IAutosave<WorkingCopy> autosave) : IDisposable
 {
     private readonly BehaviorSubject<WorkingCopy> _workingCopies = new(WorkingCopy.Empty);
 
@@ -20,7 +20,7 @@ public sealed class ActiveDocument(IAutosave autosave) : IDisposable
     public async Task Restore()
         => _workingCopies.OnNext(await autosave.Restore() switch
         {
-            Restored restored => restored.WorkingCopy,
+            Restored<WorkingCopy> restored => restored.Value,
             RestoreFailed => WorkingCopy.Empty,
         });
 

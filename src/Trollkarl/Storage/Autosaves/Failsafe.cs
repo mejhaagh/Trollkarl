@@ -6,9 +6,9 @@ namespace Trollkarl.Storage.Autosaves;
 /// Autosaves through another autosave, but keeps the app working when the browser's storage fails, for example when
 /// the user blocks it: restoring then fails and storing does nothing.
 /// </summary>
-internal sealed class Failsafe(IAutosave autosave) : IAutosave
+internal sealed class Failsafe<T>(IAutosave<T> autosave) : IAutosave<T>
 {
-    public async Task<RestoreResult> Restore()
+    public async Task<RestoreResult<T>> Restore()
     {
         try
         {
@@ -20,11 +20,11 @@ internal sealed class Failsafe(IAutosave autosave) : IAutosave
         }
     }
 
-    public async Task Store(WorkingCopy workingCopy)
+    public async Task Store(T value)
     {
         try
         {
-            await autosave.Store(workingCopy);
+            await autosave.Store(value);
         }
         catch (JSException)
         {
